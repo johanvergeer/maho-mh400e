@@ -58,6 +58,9 @@ domain label and `question` or `task`. Add `safety` or `at-machine` where it app
 - Code lives in `apps/` and `libs/`; domain folders hold data and docs.
 - Set third-party versions in the root `pyproject.toml` (`constraint-dependencies`). Members list
   the bare package name.
+- Kotlin code is built by Gradle from the root. Set its versions in `gradle/libs.versions.toml`, and
+  list each Kotlin member in `settings.gradle.kts` and in `workspace.exclude` of the root
+  `pyproject.toml`.
 - Build command line tools with Typer. Give each purpose its own app, named after what it does.
 
 ## Data folder

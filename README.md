@@ -30,3 +30,6 @@ Run the tests with `uv run pytest`. `repo-guard` holds the checks that `prek` ru
 
 A monorepo with one uv workspace: `apps/` holds what you run, `libs/` what apps share. The root
 `pyproject.toml` owns all dependency versions, so members list only package names.
+
+Kotlin code is built by Gradle, also from the root: `./gradlew check` runs its tests. Its versions are
+in `gradle/libs.versions.toml`.
