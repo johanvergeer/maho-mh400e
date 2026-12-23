@@ -1,0 +1,150 @@
+strip,terminal,voltage,front_to,front_color,bridge,rear_color,door_strip,door_terminal,door_color,door_bridge,rear_or_door_to,note,status,sheets,check
+X2,1-3,380V,1M1,black,,black,,,,,1Q1,,matches,"01, 17",
+X2,4-6,,,none,,none,,,,,,,differs,17,"On the strip, but in no circuit."
+X2,PE,,1M1,green-yellow,,none,,,,,,,matches,17,
+X2,7-9,380V,2M1,black,,black,,,,,2K1,,matches,"02, 17",
+X2,PE,,2M1,green-yellow,,none,,,,,,,matches,17,
+X2,10-12,380V,3M1,black,,black,,,,,3K1,,matches,"02, 17",
+X2,PE,,3M1,green-yellow,,none,,,,,,,matches,17,
+X2,13,,,none,,none,,,,,,,matches,17,"On the strip, in no circuit."
+X2,14,,,none,,none,,,,,,,matches,17,"On the strip, in no circuit."
+X2,15,,,none,,none,,,,,,,matches,17,"On the strip, in no circuit."
+X2,PE,,,none,,none,,,,,,,differs,17,"Notes said ""PR"". The strip has a PE there, to 19X5 pin 8."
+X2,38,220V,,none,,black,,,,,29F1,For the cooling unit. Not in use.,matches,"02, 17",
+X2,39,220V N,,none,,blue,,,,,,For the cooling unit. Not in use.,matches,"02, 17",
+X2,PE,,,none,,green-yellow,,,,,,For the cooling unit. Not in use.,matches,17,Goes to strip X3.
+X2,50,0V,,none,first,red,,,,,,For the machine light. Not in use.,matches,"03, 17",
+X2,PE,PE,,none,last,green-yellow,,,,,,For the machine light. Not in use.,matches,"03, 17",Earth bridge to terminal 50.
+X2,51,24V,,none,,red,,,,,6F4,For the machine light. Not in use.,matches,"03, 17",
+X2,52,220V N,29M1,none,first,red,,,,,6T1,Heat exchanger in the door.,differs,"03, 17",The heat exchanger is 29M2. 29M1 is the cooling unit on terminals 38 and 39.
+X2,52,220V N,19X1,none,middle,none,,,,,,Socket on the side of the cabinet. Not connected.,matches,"03, 17",
+X2,PE,PE,,none,last,none,,,,,,,matches,17,Earth bridge to terminal 52.
+X2,53,220V,29M1,none,first,red,,,,,6F5,Heat exchanger in the door.,differs,"03, 17",The heat exchanger is 29M2. 29M1 is the cooling unit on terminals 38 and 39.
+X2,53,220V,19X1,none,last,none,,,,,6F5,Socket on the side of the cabinet. Not connected.,matches,"03, 17",
+X2,80,,,brown,,brown,,,,,,,matches,"05, 17, 19","Tachogenerator 8B1, X axis. Colors only in the notes."
+X2,81,,,white,,white,,,,,,,matches,"05, 17, 19","Tachogenerator 8B1, X axis. Colors only in the notes."
+X2,S,,,shield,,shield,,,,,,,matches,"05, 17, 19","Tachogenerator 8B1, X axis. Colors only in the notes."
+X2,82,,,brown,,brown,,,,,,,matches,"05, 17, 19","Tachogenerator 9B1, Y (vertical) axis. Colors only in the notes."
+X2,83,,,white,,white,,,,,,,matches,"05, 17, 19","Tachogenerator 9B1, Y (vertical) axis. Colors only in the notes."
+X2,S,,,shield,,shield,,,,,,,matches,"05, 17, 19","Tachogenerator 9B1, Y (vertical) axis. Colors only in the notes."
+X2,84,,,brown,,brown,,,,,,,matches,"05, 17, 19","Tachogenerator 10B1, Z axis. Colors only in the notes."
+X2,85,,,white,,white,,,,,,,matches,"05, 17, 19","Tachogenerator 10B1, Z axis. Colors only in the notes."
+X2,S,,,shield,,shield,,,,,,,matches,"05, 17, 19","Tachogenerator 10B1, Z axis. Colors only in the notes."
+X2,90,,,black,,black,,,,,,,matches,"05, 17, 19","Motor 8M1, X axis. Colors only in the notes."
+X2,91,,,black,,black,,,,,,,matches,"05, 17, 19","Motor 9M1, Y axis (vertical). Colors only in the notes."
+X2,92,,,black,,black,,,,,,,matches,"05, 17, 19","Motor 10M1, Z axis. Colors only in the notes."
+X2,93,,,black,first,black,,,,,,,matches,"05, 17, 19","Motor 8M1, X axis, return. Colors only in the notes."
+X2,94,,,black,middle,none,,,,,,,matches,"05, 17, 19","Motor 10M1, Z axis, return. Colors only in the notes."
+X2,95,,,black,last,black,,,,,,,matches,"05, 17, 19","Motor 9M1, Y axis (vertical), return. Colors only in the notes."
+X2,PE,,,green-yellow,,green-yellow,,,,,,,matches,17,Goes to 8M1 and mounting plate.
+X2,PE,,,none,,green-yellow,,,,,,,matches,17,Goes to 9M1 and cabinet.
+X2,PE,,,green-yellow,,green-yellow,,,,,,,matches,17,Goes to 10M1 and transformer space.
+X2,PE,,,green-yellow,,green-yellow,,,,,,,matches,17,Goes to 19A1 and 7A1.
+X2,PE,,,green-yellow,,green-yellow,,,,,,,matches,17,Goes to X1 and main switch.
+X2,PE,,,green-yellow,,,,,,,,,matches,17,Goes to housing of the control station.
+X3,150,0V,,black,first,red,,,,,6T1,To find out: where do the black wires go?,matches,"03, 17","Answer: 0 V AC goes to brake 1Y1, lubrication unit 4A1, screen 19A2 and lamp 3SH1 (sheets 19, 21). Which black wire is which is unknown."
+X3,150,0V,,black,middle,red,,,,,6T1,,matches,"03, 17",0 V AC of the 110 V circuit.
+X3,150,0V,,none,middle,none,,,,,6T1,,matches,"03, 17",0 V AC of the 110 V circuit.
+X3,150,0V,,none,last,none,,,,,6T1,,matches,"03, 17",0 V AC of the 110 V circuit.
+X3,PE,PE,,green-yellow,,green-yellow,,,,,,,matches,17,Goes to 3F1 (as printed) and 19A2.
+X3,PE,PE,,none,,green-yellow,,,,,,,matches,17,Goes to control station and 28A1.
+X3,PE,PE,,none,,green-yellow,,,,,,,matches,17,Goes to 4A1 and 28A1.
+X3,PE,PE,,none,,none,,,,,,,matches,17,Goes to 19A1 and X2.
+X3,151,110V,S1,none,first,red,,,,,6F6,Emergency stop. Not connected at the time.,matches,"03, 07, 17",
+X3,151,110V,,none,middle,none,,,,,,,matches,17,
+X3,151,110V,,none,last,none,,,,,,,matches,17,
+X3,152,110V,S1,none,,red,28X3,152,red,,19K1 / 3SH1,Emergency stop. Not connected at the time. Sheet 07 suggests that the hydraulics button is wired to terminal 152; in reality it is wired directly to the emergency stop.,matches,"07, 17, 18, 21",Sheet 21 agrees with the note: S1 and 3SH1 share terminal 152 in the control station.
+,,110V,7K1,,,,28X3,153,red,,19K1,,matches,"07, 18",
+X3,154,110V,7K1 / 3SH1,none,,red,28X3,154,red,,K1,Sheet 07 suggests that 7K1 and K1 are connected through terminal 154; in reality they are wired directly to each other. The hydraulics button must go back on terminal 154.,only in notes,"07, 17, 18, 21",The connection exists as noted. That it bypasses the terminal is only in the notes.
+,,110V,1Q1,,,red,28X3,155,red,,K1,,matches,"07, 18",
+X3,156,110V,,none,first,red,28X3,156,red,,7K2 / 7K3 / 2K2 / 3Q1 / 11K9 / 1K1 / 1K2 / 4K1,"3SH1 is not connected at the time. It is normally a lamp under the hydraulics button. 3Q1 is wired directly to 1Q1, not through the terminals.",differs,"07, 08, 17, 18","156 feeds 11K8, not 11K9. The rest of the list matches. Direct wiring is only in the notes."
+X3,156,110V,,none,last,red,,,,,1Q1,,matches,"07, 17",
+,,110V,2Q1,,,,28X3,157,red,,2K2,"2K2 and 2Q1 are wired directly, without a terminal.",matches,"07, 18","157 is not on strip X3, as noted."
+X3,158,,,none,,none,,,,,,,matches,17,"On the strip, in no circuit."
+X3,159,110V,3Q1,red,,red,28X3,159,red,first,5K1,,matches,"07, 17, 18",
+X3,160,110V,5K1,red,,red,28X3,160,red,last,3K1,,differs,"07, 17, 18",Strip X3 on sheet 17 reads 161 here; sheets 07 and 18 read 160.
+,,,,,,,28X3,162,none,,,,matches,"08, 18","After 11K8, before 1K8."
+,,,,,,,28X3,163,red,,,,matches,"08, 18","After 1K8, before 11K1."
+,,,,,,,28X3,164,red,,,,matches,"08, 18","After 11K2, before 1K9 and 1K10."
+,,,,,,,28X3,165,red,,,,matches,"08, 18","Coil of 1K1, clockwise."
+,,,,,,,28X3,166,red,,,,matches,"08, 18","Coil of 1K2, counterclockwise."
+,,,,,,,28X3,167,red,,,,matches,"08, 18","Coil of 11K1, jog right."
+,,,,,,,28X3,168,red,,,,matches,"08, 18","Coil of 11K2, jog left."
+,,,,,,,28X3,169,red,,,,matches,"08, 18",Contacts of 1K1 and 1K2 to 1K6 and to 11K8.
+X3,170,,,black,,red,28X3,170,red,,,,differs,"08, 17, 18, 19","Spindle brake 1Y1. Strip X3 on sheet 17 reads 171 here; sheets 08, 18 and 19 read 170."
+X3,172,,,black,,red,,,,,,,matches,"08, 17, 19","Lubrication unit 4A1, from 4K1."
+X3,180,,,none,,none,,,,,,,matches,17,"On the strip, in no circuit."
+X3,181,,,none,,none,,,,,,,matches,17,"On the strip, in no circuit."
+X3,200,24V,,black,first,blue,28X3,200,black,first,,"To find out: where do the wires of 200 go, and why do their colors differ?",matches,"03, 17, 18, 20, 25","Partly answered: +24 V from 7K2 goes to the relay board, 4A1, the gearbox switches 11S1-15 and 19X5 pin 2."
+X3,200,24V,,none,last,blue,28X3,200,black,middle,,,matches,"17, 18",
+,,24V,,,,,28X3,200,black,middle,,,matches,18,
+,,24V,,,,,28X3,200,blue,middle,,,matches,18,
+,,24V,,,,,28X3,200,white,last,,,matches,"18, 25",White is the color of 19X5 pin 2 on sheet 25.
+,,PE,,,,,28X3,PE,,jumper,,,matches,"03, 18, 27",Jumper STP between PE and 201.
+X3,201,0V,6V1,none,,blue,28X3,201,"brown (19X5), blue",jumper,,,matches,"03, 17, 18, 25",Brown is the color of 19X5 pin 3 on sheet 25. Sheet 18 draws two terminals 201.
+X3,202,24V,,none,,blue,28X3,202,blue,,,,matches,"03, 17, 18","+24 V/b, from 7K3."
+,,PE,,,,,28X3,PE,,jumper,,,matches,"03, 18, 27",Jumper STP between PE and 203.
+X3,203,0V,6V2,none,first,blue,28X3,203,blue,jumper,,,matches,"03, 17, 18",
+X3,203,,,none,last,blue,,,,,,,matches,17,
+X3,204,24V,,none,first,blue,28X3,204,blue,,19S1 / 19S2 / 19A3 / S3,"19A3 is the hand control unit, which is missing. S3 is its emergency stop.",matches,"03, 14, 15, 17, 18",Also feeds 19S3.
+X3,204,,,none,last,blue,,,,,,,matches,17,
+X3,205,,,black,first,blue,,,,,,,matches,"06, 17, 19","0 V of the drive, to brake 9Y1."
+X3,205,,,none,last,none,,,,,,,matches,"06, 17, 19","0 V of the drive, to brake 9Y1."
+X3,206,,,none,first,blue,28X3,206,blue,,,,matches,"06, 17, 18",+UL of drive 7A1.
+X3,206,,,none,last,none,,,,,,,matches,17,
+X3,207,,,black,,blue,28X3,207,blue,,,,matches,"06, 17, 18, 19",Brake 9Y1 and the drive enables.
+,,,,,,,28X3,208,blue,,,,matches,"09, 12, 18",NC start.
+X3,209,,,black,,blue,28X3,209,blue,,,,matches,"09, 17, 18, 19","Thermal contact 8B2, X axis."
+X3,210,,,black,,black,,,,,,,matches,"09, 17, 19",Between 8B2 and 9B2.
+X3,211,,,black,,black,,,,,,,matches,"09, 17, 19",Between 9B2 and 10B2.
+X3,212,,,black,first,none,,,,,,,matches,"09, 17, 19",After 10B2.
+X3,213,,,none,last,blue,,,,,,,matches,"09, 17","Drive 7A1, Bb2."
+,,,,,,,28X3,214,blue,,,,matches,"09, 18","Drive 7A1, Bb1, to 7S1 and 19K1."
+,,,,,,,28X3,215,none,,,,matches,"09, 18",Manual mode.
+,,,,,,,28X3,216,none,,,,matches,"09, 18",Program running.
+,,,,,,,28X3,217,none,,,,matches,"09, 18","Move command M11, B axis."
+,,,,,,,28X3,218,blue,,,,matches,"09, 18","Lubrication pump motor, 4K1."
+,,,,,,,28X3,219,none,jumper,,,matches,"09, 18, 27",Release tool clamp.
+,,,,,,,28X3,220,none,jumper,,,matches,"09, 18, 27","Release tool clamp, to 1K7 and 5K1."
+,,,,,,,28X3,221-239,none,,,,matches,"10, 11, 12, 18",See relay_board.csv.
+X3,240,,,black,,blue,28X3,240,blue,,,,matches,"12, 17, 18, 19",Lubrication pressure switch 4F1.
+,,,,,,,28X3,241,black,,,,matches,"13, 18, 20","Switch 11S2, back gear, left."
+,,,,,,,28X3,242,black,,,,matches,"13, 18, 20","Switch 11S1, back gear, right."
+,,,,,,,28X3,243,black,,,,matches,"13, 18, 20","Switch 11S3, back gear, middle."
+,,,,,,,28X3,250,black,,,,matches,"13, 18, 20","Switch 11S11, input stage, right."
+,,,,,,,28X4,251,black,,,,matches,"13, 18, 20","Switch 11S13, input stage, middle."
+,,,,,,,28X4,252,black,,,,matches,"13, 18, 20","Switch 11S15, input stage, left-middle."
+X3,253,,,black,,blue,28X4,253,blue,,,,matches,"14, 17, 18, 19",Lubrication oil level switch 4S1.
+,,,,,,,28X4,254,none,,,,matches,"14, 18",
+,,,,,,,28X4,255,none,,,,matches,"14, 18",
+X3,256,,,none,,none,28X4,256,none,,,,matches,"14, 17, 18, 21","Key switch 19S3, optional."
+,,,,,,,28X4,257,green (19X5),,,,matches,"14, 18, 25",19X5 pin 4.
+,,,,,,,28X4,258,yellow (19X5),,,,matches,"14, 18, 25",19X5 pin 5.
+,,,,,,,28X4,259,purple (19X5),,,,differs,"14, 18, 25","19X5 pin 6. Sheet 25 gives grey, not purple."
+,,,,,,,28X4,260,pink (19X5),,,,matches,"14, 18, 25",19X5 pin 7.
+X3,261,,,none,,none,,,,,,,matches,17,"On the strip, in no circuit."
+X3,262,,,none,,none,,,,,,,matches,17,"On the strip, in no circuit."
+,,,,,,,28X4,263,blue,,,,matches,"15, 18",1K6 to 1K7.
+X3,264,,S3,none,first,blue,,,,,,Emergency stop of the hand control unit. Not connected at the time. To find out: where does the blue wire go?,matches,"15, 17, 25","Answer: to 19X5 pin 10. Without the hand control unit, a bridge in 19X5 joins it to 204."
+X3,265,,,black,last,none,,,,,,To find out: which wire goes to which limit switch?,matches,"15, 17, 20","Answer: 8S1, X axis. Path: 264, 265, 8S1 (X), 266, 9S1 (Y, vertical), 267, 10S1 (Z), 268."
+X3,266,,,black,,black,,,,,,To find out: which wire goes to which limit switch?,matches,"15, 17, 20","Answer: 8S1 (X) and 9S1 (Y, vertical)."
+X3,267,,,black,,black,,,,,,To find out: which wire goes to which limit switch?,matches,"15, 17, 20","Answer: 9S1 (Y, vertical) and 10S1 (Z)."
+X3,268,,,black,first,none,,,,,,,matches,"15, 17, 20","From 10S1, Z axis. Bridged to 269 on sheet 17. Handwriting on sheet 15 puts the spindle guard switch in this place."
+X3,269,,,none,last,blue,,,,,,,differs,"15, 17",To 7B1. The notes have both this bridge and the guard switch on 271. With the bridge in place the switch does nothing. Which was true is unknown.
+,,,,,,,28X4,270,blue,,,,matches,"15, 18",7B1 to K1.
+X3,271,,,blue,,blue,,,,,,Switch on top of the vertical spindle.,differs,"15, 17",Unused on the printed sheet 15. The guard switch was added by hand.
+,,,,,,,28X4,300,none,,,,matches,"16, 18",Joined to 202 by jumper STP.
+,,,,,,,28X4,301,black,first,,,matches,"16, 18, 20","Common of the middle position switches 11S4, 11S9 and 11S14."
+,,,,,,,28X4,301,black,middle,,,matches,"16, 18, 20","Common of the middle position switches 11S4, 11S9 and 11S14."
+,,,,,,,28X4,301,black,last,,,matches,"16, 18, 20","Common of the middle position switches 11S4, 11S9 and 11S14."
+,,,,,,,28X4,302,black,first,,,matches,"16, 18, 20","Motor 11M1, back gear, and 11S4."
+,,,,,,,28X4,302,black,last,,,matches,"16, 18, 20","Motor 11M1, back gear, and 11S4."
+,,,,,,,28X4,303,black,,,,matches,"16, 18, 20","Motor 11M1, back gear."
+,,,,,,,28X4,304,black,first,,,matches,"16, 18, 20","Motor 11M2, middle stage, and 11S9."
+,,,,,,,28X4,304,black,last,,,matches,"16, 18, 20","Motor 11M2, middle stage, and 11S9."
+,,,,,,,28X4,305,black,,,,matches,"16, 18, 20","Motor 11M2, middle stage."
+,,,,,,,28X4,306,black,first,,,matches,"16, 18, 20","Motor 11M3, input stage, and 11S14."
+,,,,,,,28X4,306,black,last,,,matches,"16, 18, 20","Motor 11M3, input stage, and 11S14."
+,,,,,,,28X4,307,black,,,,matches,"16, 18, 20","Motor 11M3, input stage."
+X3,308,,,none,,none,28X4,308,none,,,,matches,"17, 18","On the strip, in no circuit."
+X3,309,,,none,,none,,,,,,,matches,17,"On the strip, in no circuit."

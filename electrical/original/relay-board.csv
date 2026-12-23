@@ -1,0 +1,97 @@
+strip,terminal,direction,voltage,label_original,label,status,sheets,check
+28X3,152,in,110V,S1 NOT-AUS,Emergency stop S1,matches,07,S1 to 19K1.
+28X3,153,out,110V,S1 NOT-AUS,Emergency stop S1,differs,07,"Between 19K1 and 7K1, not S1."
+28X3,154,in,110V,Betriebsbereitschaft,System ready,matches,07,7K1 and 3SH1 to K1.
+28X3,155,in,110V,Betriebsbereitschaft,System ready,matches,07,K1 to 1Q1.
+28X3,156,in,110V,von 1Q1,110V~ from 1Q1,matches,07,110 V AC from 1Q1.
+28X3,157,out,110V,Kühlmittelpumpe zu 2K1,Coolant pump to 2K1,matches,07,"2K2 to 2Q1, then 2K1."
+28X3,159,,110V,Hydrauliekpumpe,Hydraulic pump,matches,07,3Q1 to 5K1.
+28X3,160,,110V,Hydrauliekpumpe,Hydraulic pump,matches,07,5K1 to 3K1.
+28X3,162,,110V,Hauptantrieb EIN,Main drive ON,matches,08,11K8 to 1K8.
+28X3,163,,110V,Hauptantrieb EIN,Main drive ON,matches,08,1K8 to 11K1.
+28X3,164,in,110V,Von 11K2 für 166-170,From 11K2 for 166–170,differs,08,"From 11K2, but only for 165 and 166."
+28X3,165,out,,Hauptspindel rechtslauf,Main spindle CW rotation,matches,08,1K9 to 1K1.
+28X3,166,out,,Hauptspindel linkslauf 1K2,Main spindle CCW rotation 1K2,matches,08,1K10 to 1K2.
+28X3,167,out,,Takt rechts 11K1,Jog right 11K1,matches,08,11K9 to 11K1.
+28X3,168,out,,Takt links 11K2,Jog left 11K2,matches,08,11K10 to 11K2.
+28X3,169,out,,Stern 1K3,Star (Y) 1K3,differs,08,"Contacts of 1K1 and 1K2, to 1K6 and 11K8. There is no star-delta circuit and no 1K3."
+28X3,170,out,,Dreieck 1K4,Delta (Δ) 1K4,differs,08,Spindle brake 1Y1. There is no star-delta circuit and no 1K4.
+28X3,200,,,,,matches,03,Bridged.
+28X3,200,,,,,matches,03,Bridged.
+28X3,200,in,24V,7K1,7K1,differs,03,"+24 V from 7K2, not 7K1."
+28X3,200,,,,,matches,03,Bridged.
+28X3,200,,,,,matches,03,Bridged.
+28X3,PE,,,,,matches,"03, 18",
+28X3,201,in,0V,6V2,6V2,differs,03,"0 V from 6V1, not 6V2."
+28X3,201,in,0V,6V2,6V2,differs,03,"0 V from 6V1, not 6V2."
+28X3,202,in,24V/b,7K2,7K2,differs,03,"+24 V/b from 7K3, not 7K2."
+28X3,PE,,,,,matches,"03, 18",
+28X3,203,in,0V,6V2,6V2,matches,03,
+28X3,204,in,24V/a,6F2 (immer),24V/a from 6F2 (always),matches,03,
+28X3,206,in,,Motorbremse,Motor brake,matches,06,+UL of drive 7A1.
+28X3,207,out,,9Y1 Motorbremse,9Y1 motor brake,matches,06,
+28X3,208,out,24V,NC Start,NC start,matches,09,
+28X3,209,out,24V,NC Betriebsbereitschaft (Temp/Druckschalter),NC system ready (temp/pressure switch),matches,09,"Starts the chain of thermal contacts 8B2, 9B2, 10B2."
+28X3,214,in,,19K1 NC Betriebsbereitschaft (Temp/Druckschalter),19K1 NC system ready (temp/pressure switch),matches,09,"Drive 7A1 ready, to 7S1 and 19K1."
+28X3,215,out,24V,Handbetrieb,Manual mode,matches,09,
+28X3,216,out,24V,Programm läuft,Program running,matches,09,
+28X3,217,out,,Fahrbefehl M11 (14K1),Travel command M11 (14K1),differs,09,Move command M11 of the B axis. There is no 14K1.
+28X3,218,out,24V,Fahrbefehl 5. Achse,Travel command 5th axis,differs,09,"Lubrication pump motor, 4K1."
+28X3,219,out,24V,WZ Spanner lösen Fußpedal,Tool unclamp foot pedal,differs,09,"Release tool clamp. No foot pedal, but jumper STP 219-220 leaves room for a contact."
+28X3,220,out,24V,WZ Spanner lösen,Tool unclamp,matches,09,
+28X3,221,out,24V,Kühlmittelpumpe M7,Coolant pump M7,matches,10,
+28X3,222,out,24V,Adresse T,Address T,matches,11,
+28X3,223,out,24V,M30,M30,matches,11,
+28X3,224,out,24V,Fehlermeldung,Error message,matches,11,
+28X3,225,out,24V,BCD-Zahlen 1,BCD digit 1,matches,11,
+28X3,226,out,24V,BCD-Zahlen 2,BCD digit 2,matches,11,
+28X3,227,out,24V,BCD-Zahlen 4,BCD digit 4,matches,11,
+28X3,228,out,24V,BCD-Zahlen 8,BCD digit 8,matches,11,
+28X3,229,out,24V,BCD-Zahlen 10,BCD digit 10,matches,11,
+28X3,230,out,24V,BCD-Zahlen 20,BCD digit 20,matches,11,
+28X3,231,out,24V,BCD-Zahlen 40,BCD digit 40,matches,11,
+28X3,232,out,24V,BCD-Zahlen 80,BCD digit 80,matches,11,
+28X3,233,out,24V,Rückmeldung M&T,Feedback M&T (output),matches,12,
+28X3,234,in,24V,Rückmeldung M&T,Feedback M&T (input),matches,12,
+28X3,235,in,24V,NC Start,NC start,matches,12,
+28X3,236,in,24V,Einlesefreigabe,Read enable,matches,12,
+28X3,237,in,24V,Vorschubfreigabe X-Y-Z,Feed enable X-Y-Z,matches,12,
+28X3,238,in,24V,Vorschubfreigabe 4. Achse,Feed enable 4th axis,differs,12,"Feed enable B. Same function, other name."
+28X3,239,in,24V,Vorschubfreigabe 5. Achse,Feed enable 5th axis,matches,12,
+28X3,240,,,Frei,Unused,differs,12,"Lubrication feedback, pressure switch 4F1."
+28X3,241,in,24V,Erkennung Vorgelege vorne,Detection back gear front,differs,13,"Back gear left, not front."
+28X3,242,in,24V,Erkennung Vorgelege hinten,Detection back gear rear,differs,13,"Back gear right, not rear."
+28X3,243,in,24V,Erkennung Vorgelege mitte,Detection back gear center,matches,13,
+28X3,244,in,24V,Erkennung Vorgelege links/mitte,Detection back gear left/center,matches,13,
+28X3,245,in,24V,Erkennung Mittelstufe links,Detection middle stage left,matches,13,
+28X3,246,in,24V,Erkennung Mittelstufe rechts,Detection middle stage right,matches,13,
+28X3,247,in,24V,Erkennung Mittelstufe mitte,Detection middle stage center,matches,13,
+28X3,248,in,24V,Erkennung Mittelstufe links/mitte,Detection middle stage left/center,matches,13,
+28X3,249,in,24V,Erkennung Eingangsstufe links,Detection input stage left,matches,13,
+28X3,250,in,24V,Erkennung Eingangsstufe rechts,Detection input stage right,matches,13,
+28X4,251,in,24V,Erkennung Eingangsstufe mitte,Detection input stage center,matches,13,
+28X4,252,in,24V,Erkennung Eingangsstufe links/mitte,Detection input stage left/center,matches,13,
+28X4,253,in,,Spindel/Vorschub HALT,Spindle/feed HALT,matches,14,From oil level switch 4S1.
+28X4,254,in,,Spindel/Vorschub HALT,Spindle/feed HALT,matches,14,
+28X4,255,,,Frei,,matches,14,
+28X4,256,in,,Speichersperre Schalter 19S1,Memory lock switch 19S1,differs,14,"Key switch 19S3, not 19S1."
+28X4,257,in,,Vorschubschalter Bit 1,Feed switch bit 1,matches,14,
+28X4,258,in,,Vorschubschalter Bit 2,Feed switch bit 2,matches,14,
+28X4,259,in,,Vorschubschalter Bit 3,Feed switch bit 3,matches,14,
+28X4,260,in,,Vorschubschalter Bit 4,Feed switch bit 4,matches,14,
+28X4,263,in,,Frässpindel steht,Milling spindle stopped,differs,15,Coil of 1K7: energized while the spindle is not reported as stopped.
+28X4,270,in,,NOTAUS Endschalter/Temp Überwachung,Emergency stop limit switch / temperature monitoring,matches,15,7B1 to K1.
+28X4,300,in,,STP202 Option Getriebeunterbrechung?,STP202 optional gearbox disconnect?,matches,16,Joined to 202 by jumper STP.
+28X4,301,,,,,matches,16,"Common of 11S4, 11S9 and 11S14."
+28X4,301,,,,,matches,16,"Common of 11S4, 11S9 and 11S14."
+28X4,301,in,,,,matches,16,"Common of 11S4, 11S9 and 11S14."
+28X4,302,out,,Vorgelege Motor,Back gear motor,matches,16,
+28X4,302,out,,Vorgelege Motor,Back gear motor,matches,16,
+28X4,303,out,,Vorgelege Motor,Back gear motor,matches,16,
+28X4,304,out,,Mittelstufe Motor,Middle stage motor,matches,16,
+28X4,304,out,,Mittelstufe Motor,Middle stage motor,matches,16,
+28X4,305,out,,Mittelstufe Motor,Middle stage motor,matches,16,
+28X4,306,out,,Eingangsstufe Motor,Input stage motor,matches,16,
+28X4,306,out,,Eingangsstufe Motor,Input stage motor,matches,16,
+28X4,307,out,,Eingangsstufe Motor,Input stage motor,matches,16,
+28X4,308,out,,,,matches,18,In no circuit.

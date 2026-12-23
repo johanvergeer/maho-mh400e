@@ -1,0 +1,148 @@
+quantity,designation,name_original,name,type,manufacturer,ident_no,circuit_paths,layout_sheets,fitted,remark,status,check
+1,4A1,Zahnradpumpenaggregat,Central Lubrication Unit,122 049 306 110V 50/60Hz,Vogel,27.70580,"157, 237, 265","19:B7, 32:D5",,,matches,
+1,7A1,Thyristorverstaerker,Thyristor amplifier,3TRM2-G11-WO/Z55,Indramat,27.69155,"062 (in), 081 (out), 102 (out), 167","23:E3, 28:B3",,,matches,
+3,7A1,Thyristorverst.Modul,"Thyristor amplifier module, X, Y and Z axis","TSS11/?47, one digit faint",Indramat,unreadable,,,,,corrected,Notes left the name and type empty.
+1,8A1,Messystem LS 403 f. X-Achse,Measurement system X-axis,"Measuring length faint, looks like 520 mm",Heidenhain,unreadable,,24:E1,,,corrected,Type LS 403 from sheet 24. Length and ident number are faint in the parts list.
+2,9A1,"Messystem LS 403 f. Y,Z-Achse","Measurement system Y,Z-axis",Messlaenge 370 mm,Heidenhain,,,"24:E3, 31:C4, 32:D4",,,matches,
+,10A1,"Messystem LS 403 f. Y,Z-Achse","Measurement system Y,Z-axis",Messlaenge 370 mm,Heidenhain,,,"24:E5, 31:B5, 32:C4",,,matches,
+1,19A1,Steuerung CNC-432/10E,CNC-432/10E Control System,9418 830 00291 Farbe,Philips,27.70194,"102, 122, 162, 203, 224, 243, 263","21:A4, 22:A1, 23:A1, 24:A1, 26:D2, 28:D3",,,matches,
+,19A2,Steuerung CNC-432/10E,CNC-432/10E Control System,9418 830 00291 Farbe,Philips,27.70194,122,"21:C1, 23:F7, 26:B1, 30:C4",,,matches,
+1,19A4,Impulsformer 3 Achsen,3-Axis Encoder Interface,"Aufl. 0,001",Heidenhain,27.69658,,24:C1,,,matches,
+1,28A1,Platine,Relay Interface Board,8505.131 A,El. Product,27.69923,,"18, 22:E2, 28:C7",,,corrected,"Notes also gave p31:C5, but that is 8A1."
+1,6F1,Sicherungsautomat,MCB (Miniature Circuit Breaker),E83 U 3 pol. 3A,AEG,27.68547,042,28:C2,,,matches,
+4,6F2,Sicherungsautomat,MCB (Miniature Circuit Breaker),E81 U 1 pol. 2A,AEG,27.68536,045,28:C2,,,matches,
+,6F3,Sicherungsautomat,MCB (Miniature Circuit Breaker),E81 U 1 pol. 2A,AEG,27.68536,045,28:C2,,,matches,
+,6F4,Sicherungsautomat,MCB (Miniature Circuit Breaker),E81 U 1 pol. 2A,AEG,27.68536,051,28:C2,,,matches,
+,6F5,Sicherungsautomat,MCB (Miniature Circuit Breaker),E81 U 1 pol. 2A,AEG,27.68536,054,28:C2,,,matches,
+1,6F6,Sicherungsautomat,MCB (Miniature Circuit Breaker),E81 U 1 pol. 4A,AEG,27.68538,059,28:C3,,,matches,
+1,6H1,Maschinenleuchte,Machine light,ST 204 24V 50Hz,Waldmann,93.16911,051,"20:B8, 32:B3",,,matches,For 50Hz.
+1,6H1,Maschinenleuchte,Machine light,ST 204 24V 60Hz,Waldmann,27.69492,051,"20:B8, 32:B3",,,matches,For 60Hz.
+2,1K1,Luftschuetz,Motor Contactor,3TB 4017 OAG1 110V 50/60Hz,Siemens,27.59087,"013, 143, 144, 148",28:C1,,,matches,
+,1K2,Luftschuetz,Motor Contactor,3TB 4017 OAG1 110V 50/60Hz,Siemens,27.59087,"015, 143, 144, 149",28:C2,,,corrected,Contact at 149 (spindle brake) added.
+1,1K6,Zeitrelais,Off-delay relay,ZFS 10/110V 50/60Hz 1UZ,Pilz,27.59629,"150, 284",28:C3,,,corrected,"Drawn on sheet 08 as delayed on release. Notes said ""time delay relay""."
+2,2K1,Luftschuetz,Motor Contactor,3TB 4010 OAG1 110V 50/60Hz,Siemens,27.70656,"023, 136",28:D2,,,matches,
+,3K1,Luftschuetz,Motor Contactor,3TB 4010 OAG1 110V 50/60Hz,Siemens,27.70656,"026, 138",28:D2,,,matches,
+1,7K1,Luftschuetz,Motor Contactor,LC1-D 254 F / A65 110V 50/60Hz,Telemecanique,unreadable,"065, 067, 116, 127, 131",28:B2,,,matches,
+2,7K2,Luftschuetz,Motor Contactor,LC1-D 258 F A65 110V 50/60Hz,Telemecanique,27.64632,"045, 082, 086, 131, 133",28:C2,,,matches,
+,7K3,Luftschuetz,Motor Contactor,LC1-D 258 F A65 110V 50/60Hz,Telemecanique,27.64632,"045, 090, 131, 134",28:C2,,,matches,
+2,11K1,Luftschuetz,Motor Contactor,3TB 4317 OAG1 110V 50/60Hz,Siemens,27.63460,"017, 143, 145, 146",28:D1,,,matches,
+,11K2,Luftschuetz,Motor Contactor,3TB 4317 OAG1 110V 50/60Hz,Siemens,27.63460,"019, 143, 145, 146",28:D2,,,corrected,"Notes also gave 149, but that contact is 1K2."
+18,K1,Schaltrelais,Switching Relay,24V GS 10A RL 301 024,Schrack,27.67423,"127, 299",27:D2,,,matches,
+,1K7,Schaltrelais,Switching Relay,24V GS 10A RL 301 024,Schrack,27.67423,"145, 178, 263, 284",27:B4,,,matches,
+,1K8,Schaltrelais,Switching Relay,24V GS 10A RL 301 024,Schrack,27.67423,"143, 192",27:D3,,,matches,
+,1K9,Schaltrelais,Switching Relay,24V GS 10A RL 301 024,Schrack,27.67423,"143, 193",27:C3,,,matches,
+,1K10,Schaltrelais,Switching Relay,24V GS 10A RL 301 024,Schrack,27.67423,"144, 194",27:C3,,,matches,
+,2K2,Schaltrelais,Switching Relay,24V GS 10A RL 301 024,Schrack,27.67423,"136, 195",27:C2,,,matches,
+,4K1,Schaltrelais,Switching Relay,24V GS 10A RL 301 024,Schrack,27.67423,"156, 174",28:D3,,,matches,
+,5K1,Schaltrelais,Switching Relay,24V GS 10A RL 301 024,Schrack,27.67423,"138, 178, 192",27:B1,,,corrected,Contact at 192 (spindle on) added.
+,11K3,Schaltrelais,Switching Relay,24V GS 10A RL 301 024,Schrack,27.67423,"183, 308, 313, 318",27:C5,,,matches,
+,11K4,Schaltrelais,Switching Relay,24V GS 10A RL 301 024,Schrack,27.67423,"184, 304",27:B4,,,matches,
+,11K5,Schaltrelais,Switching Relay,24V GS 10A RL 301 024,Schrack,27.67423,"185, 309",27:B5,,,matches,
+,11K6,Schaltrelais,Switching Relay,24V GS 10A RL 301 024,Schrack,27.67423,"186, 314",27:B5,,,matches,
+,11K7,Schaltrelais,Switching Relay,24V GS 10A RL 301 024,Schrack,27.67423,"187, 302",27:C5,,,matches,
+,11K8,Schaltrelais,Switching Relay,24V GS 10A RL 301 024,Schrack,27.67423,"143, 149, 188, 302",27:C4,,,matches,
+,11K9,Schaltrelais,Switching Relay,24V GS 10A RL 301 024,Schrack,27.67423,"145, 189",27:C3,,,matches,
+,11K10,Schaltrelais,Switching Relay,24V GS 10A RL 301 024,Schrack,27.67423,"146, 190",27:C4,,,matches,
+,19K1,Schaltrelais,Switching Relay,24V GS 10A RL 301 024,Schrack,27.67423,"127, 169",27:D2,,,matches,
+,35K1,Schaltrelais,Switching Relay,24V GS 10A RL 301 024,Schrack,27.67423,"204, 224, 289",27:D3,,,matches,
+1,7K1,Hilfsschalterblock,Auxiliary Contact Block,LA1-D229,Telemecanique,27.56613,127,,,,matches,
+3,8L1,Glaettungsdrossel,Motor Choke,GLD 2,Schuster,27.57603,082,29:B3,,,matches,
+,9L1,Glaettungsdrossel,Motor Choke,GLD 2,Schuster,27.57603,087,29:B4,,,matches,
+,10L1,Glaettungsdrossel,Motor Choke,GLD 2,Schuster,27.57603,091,29:B4,,,matches,
+1,1M1,Drehstrommotor Br. 110V,Spindle motor,"380/660 50/60Hz 2,2kW",Siemens,27.69825,013,"19:B3, 31:B4, 32:B5",,,corrected,Notes gave p19:B3 to 11M1.
+,1Y1,,Brake of the spindle motor,110 V AC,,,"013, 149","19:B2, 31:B4, 32:B5",,,corrected,"Function from sheets 08 and 19. The parts list gives it as part of motor 1M1 (""Br. 110V"")."
+1,2M1,Kuehlmittelpumpe,Flood Coolant Pump,PRT 5B TT120 220-440V 50/60Hz,Spandau,27.55656,023,"19:B5, 31:E3",,,matches,
+1,3M1,Hydraulikpumpe,Hydraulic Pump,380-440V 50/60Hz,Hawe,27.70463,026,"19:B6, 32:C5",,,matches,
+2,8M1,Gleichstromantrieb,Servo Motor,MDC 10.20F/MMA-0/SO6,Indramat,27.63207,084,"19:E3, 31:D3",,,matches,
+,10M1,Gleichstromantrieb,Servo Motor,MDC 10.20F/MMA-0/SO6,Indramat,27.63207,092,"19:E7, 31:C4",,,matches,
+1,9M1,Gleichstromantrieb,Servo Motor,MDC 10.20F/MMA-1/SO6,Indramat,27.63041,088,"19:E5, 32:E5",,,matches,
+,8B1,,"Tachogenerator, X axis",,,,084,"19:E2, 31:D3",,,corrected,Function from sheets 05 and 19.
+,9B1,,"Tachogenerator, Y (vertical) axis",,,,088,"19:E5, 32:E5",,,corrected,Function from sheets 05 and 19.
+,10B1,,"Tachogenerator, Z axis",,,,092,"19:E7, 31:B4",,,corrected,Function from sheets 05 and 19.
+,8B2,,"Thermal contact in the motor, X axis",,,,"084, 165","19:E3, 31:D3",,,corrected,Function from sheets 05 and 09.
+,9B2,,"Thermal contact in the motor, Y (vertical) axis",,,,"088, 165","19:E5, 32:E5",,,corrected,Function from sheets 05 and 09.
+,10B2,,"Thermal contact in the motor, Z axis",,,,"092, 165","19:E8, 31:B4",,,corrected,Function from sheets 05 and 09.
+,9Y1,,Brake of the motor on the vertical axis (Y in the original),,,,"088, 116","19:E6, 32:E5",,,corrected,Function from sheet 06. No type in the parts list.
+3,11M1,Getriebemotor,Gear Motor,24V 402-901 SWF,SWF,27.67361,305,"20:B5, 32:B5",,,corrected,"Notes also gave p19:B3, but that is 1M1."
+,11M2,Getriebemotor,Gear Motor,24V 402-901 SWF,SWF,27.67361,310,"20:B5, 32:B5",,,matches,
+,11M3,Getriebemotor,Gear Motor,24V 402-901 SWF,SWF,27.67361,315,"20:B6, 32:B6",,,matches,
+1,29M2,Waermetauscher,Heat Exchanger,Wb300 220V 50/60Hz,Bader,27.70756,052,28:B5,,,matches,
+1,Q1,Hauptschalter,Main Disconnect Switch,C26 C11241 VE,Kr. Naimer,27.66061,002,"28:B1, 32:C6",,,matches,
+1,Q2,Motorschutzschalter,Motor Protection Circuit Breaker (MPCB),3VE 3000-2MA00 10-16A,Siemens,27.64170,009,28:C2,,,matches,
+1,1Q1,Motorschutzschalter,Motor Protection Circuit Breaker (MPCB),"3VE 3000-2KA00 4-6,3A",Siemens,27.64901,"013, 127",28:C1,,,matches,
+1,1Q1,Hilfsschalterblock,Auxiliary Contact Block,3VE 9301-1AA00,Siemens,27.61664,,,,,matches,
+1,2Q1,Motorschutzschalter,Motor Protection Circuit Breaker (MPCB),"3VE 1010 2D 0,25-0,4A",Siemens,27.56814,"023, 136",28:C2,,,matches,
+1,3Q1,Motorschutzschalter,Motor Protection Circuit Breaker (MPCB),"3VE 1010 2G 1-1,6A",Siemens,27.56817,"026, 138",28:C2,,,matches,
+1,7Q1,Motorschutzschalter,Motor Protection Circuit Breaker (MPCB),3VE 3000 2NA00 16-25A,Siemens,27.61667,066,28:C2,,,matches,
+3,8R1,Widerstand,Braking Resistor,GRVF 20/165-S 1 Ohm,Danotherm,27.59419,082,29:B3,,,matches,
+,9R1,Widerstand,Braking Resistor,GRVF 20/165-S 1 Ohm,Danotherm,27.59419,086,29:B4,,,matches,
+,10R1,Widerstand,Braking Resistor,GRVF 20/165-S 1 Ohm,Danotherm,27.59419,090,29:B4,,,matches,
+3,11R1,Widerstand,Motor Resistor,100 Ohm GRV 10/055-L,Danotherm,27.59944,305,27:B4,,,matches,
+,11R2,Widerstand,Motor Resistor,100 Ohm GRV 10/055-L,Danotherm,27.59944,310,27:B5,,,matches,
+,11R3,Widerstand,Motor Resistor,100 Ohm GRV 10/055-L,Danotherm,27.59944,315,27:B5,,,matches,
+3,11R4,Varistor,Surge Protection Varistor,VDR 2322 5520 2281,Sasco,27.51895,304,27:C6,,,corrected,Sheet 27 added.
+,11R5,Varistor,Surge Protection Varistor,VDR 2322 5520 2281,Sasco,27.51895,309,27:C6,,,corrected,Sheet 27 added.
+,11R6,Varistor,Surge Protection Varistor,VDR 2322 5520 2281,Sasco,27.51895,314,27:B6,,,corrected,Sheet 27 added.
+7,1RC3,Loeschglied,Contactor Suppressor,RC-S01/220/110/220V,Murr,27.59816,143,,,,corrected,"Not drawn on sheet 28, although the notes placed it there."
+,1RC4,Loeschglied,Contactor Suppressor,RC-S01/220/110/220V,Murr,27.59816,144,,,,corrected,"Not drawn on sheet 28, although the notes placed it there."
+,1RC7,Loeschglied,Contactor Suppressor,RC-S01/220/110/220V,Murr,27.59816,150,,,,corrected,"Sheet 08 draws an unnumbered ""RC*"" across the coil of 1K6. Taken to be 1RC7."
+,2RC2,Loeschglied,Contactor Suppressor,RC-S01/220/110/220V,Murr,27.59816,136,,,,corrected,"Not drawn on sheet 28, although the notes placed it there."
+,3RC2,Loeschglied,Contactor Suppressor,RC-S01/220/110/220V,Murr,27.59816,138,,,,corrected,"Not drawn on sheet 28, although the notes placed it there."
+,11RC1,Loeschglied,Contactor Suppressor,RC-S01/220/110/220V,Murr,27.59816,145,,,,corrected,"Not drawn on sheet 28, although the notes placed it there."
+,11RC2,Loeschglied,Contactor Suppressor,RC-S01/220/110/220V,Murr,27.59816,146,,,,corrected,"Not drawn on sheet 28, although the notes placed it there."
+3,1RC1,Loeschblock f. Motor,Motor Surge Suppressor,HRC3/047-400 23002,Murr,27.69631,014,28:C1,,,matches,
+,2RC1,Loeschblock f. Motor,Motor Surge Suppressor,HRC3/047-400 23002,Murr,27.69631,024,28:D2,,,corrected,Sheet 28 added.
+,3RC1,Loeschblock f. Motor,Motor Surge Suppressor,HRC3/047-400 23002,Murr,27.69631,026,28:D2,,,corrected,Sheet 28 added.
+3,7RC1,Loeschglied,Suppressor,"LA9-D0, rest faint",Telemecanique,27.61666,131,,,,corrected,"Not drawn on sheet 28, although the notes placed it there."
+,7RC2,Loeschglied,Suppressor,"LA9-D0, rest faint",Telemecanique,27.61666,133,,,,matches,
+,7RC3,Loeschglied,Suppressor,"LA9-D0, rest faint",Telemecanique,27.61666,134,,,,corrected,"Not drawn on sheet 28, although the notes placed it there."
+1,S1,Drucktaste Not-Aus,E-Stop Button,P-V/NA,Kl.Moeller,27.5?026,127,"21:D1, 30:D6",,,matches,
+3,8S1,Endschalter,Limit Switch,N1A K502,Euchner,27.68395,296,"20:E6, 31:D4, 32:D4",,,matches,
+,9S1,Endschalter,Limit Switch,N1A K502,Euchner,27.68395,296,"20:E7, 31:D5, 32:D4",,,matches,
+,10S1,Endschalter,Limit Switch,N1A K502,Euchner,27.68395,296,"20:E8, 32:C5",,,matches,
+3,11S1-5,Reihengrenztaster,Multiple limit switch,Typ SN05 D12-502,Euchner,27.68999,"243-246, 307","20:B-C2, 32:B5",,,matches,
+,11S6-10,Reihengrenztaster,Multiple limit switch,Typ SN05 D12-502,Euchner,27.68999,"249-252, 312","20:B-C3, 32:B5",,,matches,
+,11S11-15,Reihengrenztaster,Multiple limit switch,Typ SN05 D12-502,Euchner,27.68999,"255-258, 317","20:B-C4, 32:B6",,,matches,
+1,3SH1,Leuchttaster,Push Button with Indicator Light,LT2/KFA/NA,Kl.Moeller,27.55448,"128, 139","21:D2, 30:D6",,,corrected,Contact at 128 (hydraulics on) added.
+1,6T1,Steuertrafo,Control Transformer,Sek. 3x19/24 220/110-220V Prim. 380V,Schuster,23.66200,060,29:B5,,,matches,
+1,7T1,Stromrichtertrafo,Rectifier Transformer,"ETT 5,0/S-380V /2x140V",Schuster,27.63190,065,29:C5,,,matches,
+,7B1,,Thermal contact in transformer 7T1,,,,"067, 299",,,,corrected,Function from sheets 04 and 15.
+2,6V1,Gleichrichter,Rectifier,Typ PBT 05 25A,EDI,27.66428,043,28:C3,,,corrected,"Notes listed 6V2 twice instead of 6V1 and 6V2. Maker faint: EDI, not EOI."
+,6V2,Gleichrichter,Rectifier,Typ PBT 05 25A,EDI,27.66428,043,28:C3,,,corrected,"Maker faint: EDI, not EOI."
+19,,Dioden,Diodes,"1N 4004, rest faint",unreadable,27.51118,,,,,corrected,Notes had no type.
+,6R1,,Resistor,1 kOhm 5 W,,,046,,,,corrected,Filled in from sheet 03.
+,6R2,,Resistor,1 kOhm 5 W,,,046,,,,corrected,Filled in from sheet 03.
+,6C1,,Capacitor,47 uF 63 V,,,046,,,,corrected,Filled in from sheet 03.
+,6C2,,Capacitor,47 uF 63 V,,,046,,,,corrected,Filled in from sheet 03.
+,7S1,,Switch on the relay board,,,,"115, 169",27:B3,,"One of three manual switches in the cabinet door, to operate the brake of the vertical axis.",corrected,"It bridges 7K1: closed, it powers the coil of brake 9Y1 and the drive enables. A second contact then opens the path to 19K1 (sheets 06, 09)."
+,1R1,,Varistor across the coil of 1Y1,,,,149,,,,corrected,Function from sheet 08.
+,19V1,,Flyback diode across relay 19K1,,,,169,27:D2,,,corrected,Function from the sheet with the coil.
+,4V1,,Flyback diode across relay 4K1,,,,174,,,,corrected,Function from the sheet with the coil.
+,5V1,,Flyback diode across relay 5K1,,,,178,27:B2,,,corrected,Function from the sheet with the coil.
+,11V3,,Flyback diode across relay 11K3,,,,183,27:C5,,,corrected,Function from the sheet with the coil.
+,11V4,,Flyback diode across relay 11K4,,,,184,27:C4,,,corrected,Function from the sheet with the coil.
+,11V5,,Flyback diode across relay 11K5,,,,185,27:C5,,,corrected,Function from the sheet with the coil.
+,11V6,,Flyback diode across relay 11K6,,,,186,27:C5,,,corrected,Function from the sheet with the coil.
+,11V7,,Flyback diode across relay 11K7,,,,187,27:C5,,,corrected,"Function from the sheet with the coil. Notes also gave 284, but that diode is 1V7."
+,11V8,,Flyback diode across relay 11K8,,,,188,27:D4,,,corrected,Function from the sheet with the coil.
+,11V9,,Flyback diode across relay 11K9,,,,189,27:D3,,,corrected,Function from the sheet with the coil.
+,11V10,,Flyback diode across relay 11K10,,,,190,27:C3,,,corrected,Function from the sheet with the coil.
+,1V7,,Flyback diode across relay 1K7,,,,284,27:C4,,,corrected,Function from the sheet with the coil. Path 284 added; notes gave it to 11V7.
+,1V8,,Flyback diode across relay 1K8,,,,192,27:D3,,,corrected,Function from the sheet with the coil.
+,1V9,,Flyback diode across relay 1K9,,,,193,27:D3,,,corrected,Function from the sheet with the coil.
+,1V10,,Flyback diode across relay 1K10,,,,194,27:C3,,,corrected,Function from the sheet with the coil.
+,2V2,,Flyback diode across relay 2K2,,,,195,27:C2,,,corrected,Function from the sheet with the coil.
+,35V1,,Flyback diode across relay 35K1,,,,204,27:D3,,,corrected,Function from the sheet with the coil.
+,19S1,,Switch on the relay board: machine constants memory lock,,,,269,27:B3,,,corrected,Function from sheet 14.
+,19S2,,Switch on the relay board: test mode,,,,270,27:B3,,,corrected,Function from sheet 14.
+,19X2,Anschluss Laserinterferometer,Connector for a laser interferometer,,,,289,27:D4,,,corrected,Sheet 27 added.
+,,,Spindle guard switch,,,,299,,,Fitted later because of occupational safety rules.,matches,"Added to sheet 15 by hand, between terminals 268 and 269, with the number 271. No designation."
+,V1,,Flyback diode across relay K1,,,,299,27:D2,,,corrected,Function from the sheet with the coil.
+1,T1,Vorschalttrenntrafo,Pre-Separator Isolation Transformer,13 kVA Prim. 200/220/420/440/500V Sek. 380V,Schuster,22.55326,001,,only for mains other than 380 V,,matches,
+1,19A3,Handkommandost. CNC-432/10,Remote controller,,Philips,27.69371,271,25:A1,optional,,matches,
+1,29F1,Sicherungsautomat,MCB (Miniature Circuit Breaker),E81 U 1 pol. 10A,AEG,27.68540,037,28:C3,optional,,matches,
+1,29M1,Kuehlaggregat,Cooling unit for the cabinet,"220V 50/60Hz, type faint",unreadable,27.70110,037,28:B5,optional,,matches,
+1,19S3,Kontaktboeckchen,Contact block,unreadable,Kl.Moeller,unreadable,268,"21:D3, 30:D7",optional,,matches,
+1,19S3,Schluesselschalter,Key switch,S-Sond Form 2/NA,Kl.Moeller,unreadable,268,"21:D3, 30:D7",optional,,matches,
+,19X1,,"Socket for tape reader and punch, 220 V or 110 V",,,,058,28:B4,,,corrected,"Function from sheet 03, sheet 28 added."
+,S3,Drucktaste Not-Aus,E-Stop Button,,,,296,"25:E2, 30:B1",optional,On the hand control unit.,corrected,No type in the parts list.

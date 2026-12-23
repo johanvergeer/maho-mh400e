@@ -1,0 +1,75 @@
+direction,cnc_pin,relay_board_pin,idc40_pin,terminal,name_original,name,mesa_7i84,status,sheets,check
+input,IPC1-1,28X2-1,1,234,Rückmeldung Adresse M und T,Acknowledge M and T address,Not used,matches,12,
+input,IPC1-2,28X2-2,3,235,NC-Start,NC start,No longer used. Replaced by LinuxCNC,matches,12,
+input,IPC1-3,28X2-3,5,236,Einlesefreigabe,Read enable,No longer used. Replaced by LinuxCNC,matches,12,
+input,IPC1-4,28X2-4,7,200,Not-Aus,"Emergency stop, active low",TB4 - 13,matches,12,
+input,IPC1-5,28X2-5,9,237,Vorschubfreigabe X,Feed enable X,No longer used. Replaced by LinuxCNC,matches,12,
+input,IPC1-6,28X2-6,11,237,Vorschubfreigabe Y,Feed enable Y (vertical),No longer used. Replaced by LinuxCNC,matches,12,
+input,IPC1-7,28X2-7,13,237,Vorschubfreigabe Z,Feed enable Z,No longer used. Replaced by LinuxCNC,matches,12,
+input,IPC1-8,28X2-8,15,238,Vorschubfreigabe B,Feed enable B,Not used,matches,12,
+input,IPC1-9,28X2-9,17,239,Vorschubfreigabe 5.,Feed enable 5th axis,Not used,matches,12,
+input,IPC1-10,28X2-10,19,240,Rückmeldung Schmierung,"Lubrication feedback, pressure switch 4F1",TB3 - 3,differs,12,Notes said it shows whether the oil pump runs. It is the pressure switch 4F1.
+input,IPC1-11,28X2-11,21,241,Erkennung Vorgelege Links,"Back gear position left, switch 11S2",TB4 - 1,matches,13,
+input,IPC1-12,28X2-12,23,242,Erkennung Vorgelege Rechts,"Back gear position right, switch 11S1",TB4 - 2,matches,13,
+input,IPC1-13,28X2-13,25,243,Erkennung Vorgelege Mitte,"Back gear position middle, switch 11S3",TB4 - 3,matches,13,
+input,IPC1-14,28X2-14,27,244,Erkennung Vorgelege Links-Mitte,"Back gear position left-middle, switch 11S5",TB4 - 4,matches,13,
+input,IPC1-15,28X2-15,29,245,Erkennung Mittelstufe Links,"Middle stage position left, switch 11S7",TB4 - 5,matches,13,
+input,IPC1-16,28X2-16,31,246,Erkennung Mittelstufe Rechts,"Middle stage position right, switch 11S6",TB4 - 6,matches,13,
+input,IPC1-17,28X2-17,33,247,Erkennung Mittelstufe Mitte,"Middle stage position middle, switch 11S8",TB4 - 7,matches,13,
+input,IPC1-18,28X2-18,35,248,Erkennung Mittelstufe Links-Mitte,"Middle stage position left-middle, switch 11S10",TB4 - 8,matches,13,
+input,IPC1-19,28X2-19,37,249,Erkennung Eingangsstufe Links,"Input stage position left, switch 11S12",TB4 - 9,matches,13,
+input,IPC1-20,28X2-20,2,250,Erkennung Eingangsstufe Rechts,"Input stage position right, switch 11S11",TB4 - 10,matches,13,
+input,IPC1-21,28X2-21,4,251,Erkennung Eingangsstufe Mitte,"Input stage position middle, switch 11S13",TB4 - 11,matches,13,
+input,IPC1-22,28X2-22,6,252,Erkennung Eingangsstufe Links-Mitte,"Input stage position left-middle, switch 11S15",TB4 - 12,matches,13,
+input,IPC1-23,28X2-23,8,MP14,Frässpindel steht,"Milling spindle stopped, contact of 1K7",TB3 - 2,matches,14,
+input,IPC1-24,28X2-24,10,254,Spindel und Vorschub Halt,"Hold spindle and feed, active low, lubrication oil level switch 4S1",TB3 - 1,differs,14,Notes said it shows whether the spindle and axes stopped. It is the reverse: low oil level asks the control to stop them.
+input,IPC1-25,28X2-25,12,255,Frei,Spare,Not used,matches,14,
+input,IPC1-26,28X2-26,14,256,Speichersperre,"Memory lock, key switch 19S3",Not used,matches,14,
+input,IPC1-27,28X2-27,16,MP15,Speicherblockierung Maschinenkonstanten,"Machine constants memory lock, active low, switch 19S1",No longer used. Replaced by LinuxCNC,matches,14,
+input,IPC1-28,28X2-28,18,MP16,Test Betrieb,"Test mode, switch 19S2",No longer used. Replaced by LinuxCNC,matches,14,
+input,IPC1-29,28X2-29,20,257,Vorschubschalter Bit 1,"Feed override switch, bit 1, hand control unit",Not used,corrected,14,"Notes only said ""Not used""."
+input,IPC1-30,28X2-30,22,258,Vorschubschalter Bit 2,"Feed override switch, bit 2, hand control unit",Not used,corrected,14,"Notes only said ""Not used""."
+input,IPC1-31,28X2-31,24,259,Vorschubschalter Bit 3,"Feed override switch, bit 3, hand control unit",Not used,corrected,14,"Notes only said ""Not used""."
+input,IPC1-32,28X2-32,26,260,Vorschubschalter Bit 4,"Feed override switch, bit 4, hand control unit",Not used,corrected,14,"Notes only said ""Not used""."
+input,IPC1-33,28X2-33,28,,,,Not used,matches,22,Not in any circuit; not drawn on sheet 22.
+input,IPC1-34,28X2-34,30,,,,Not used,matches,22,Not in any circuit; not drawn on sheet 22.
+input,IPC1-35,28X2-35,32,201,0V,0 V supply,"TB1 - 6, 7, 8",matches,14,
+input,IPC1-36,28X2-36,34,201,0V,0 V supply,"TB1 - 6, 7, 8",matches,14,
+input,IPC1-37,28X2-37,36,201,0V,0 V supply,"TB1 - 6, 7, 8",matches,14,
+output,OPC1-1,28X1-1,1,208,NC-Start,NC start,,corrected,09,Purpose empty in the notes.
+output,OPC1-2,28X1-2,3,209,NC-Betriebsbereit,NC ready,Not used,matches,09,
+output,OPC1-3,28X1-3,5,215,Handbetrieb,Manual mode,TB3 - 18,matches,09,
+output,OPC1-4,28X1-4,7,216,Programm läuft,Program running,Not used,matches,09,
+output,OPC1-5,28X1-5,9,217,Fahrbefehl M11 B-Achse,"Move command M11, B axis",Not used,matches,09,
+output,OPC1-6,28X1-6,11,218,Motor Schmierpumpe,"Lubrication pump motor, 4K1",TB3 - 19,matches,09,
+output,OPC1-7,28X1-7,13,219,Werkzeugspanner lösen,"Release tool clamp, 5K1",TB3 - 20,matches,09,
+output,OPC1-8,28X1-8,15,"MP1, 11K3",Anwahl Mittelstellung,Select middle position,TB4 - 17,matches,10,
+output,OPC1-9,28X1-9,17,"MP2, 11K4",Vorgelege,Back gear,TB4 - 18,matches,10,
+output,OPC1-10,28X1-10,19,"MP3, 11K5",Mittelstufe,Middle stage,TB4 - 19,matches,10,
+output,OPC1-11,28X1-11,21,"MP4, 11K6",Eingangsstufe,Input stage,TB4 - 20,matches,10,
+output,OPC1-12,28X1-12,23,"MP5, 11K7",Drehrichtungsumkehr,Reverse direction of the gearbox motors,TB4 - 21,matches,10,
+output,OPC1-13,28X1-13,25,"MP6, 11K8",Start,Start gear change,TB4 - 22,matches,10,
+output,OPC1-14,28X1-14,27,"MP7, 11K9",Takt rechts,Jog right,TB4 - 23,matches,10,
+output,OPC1-15,28X1-15,29,"MP8, 11K10",Takt links,Jog left,TB4 - 24,matches,10,
+output,OPC1-16,28X1-16,31,"MP9, 1K8",Hauptspindelantrieb Ein,Spindle drive on,TB3 - 21,matches,10,
+output,OPC1-17,28X1-17,33,"MP10, 1K9",Hauptspindelantrieb Rechts M3,"Spindle clockwise, M3",TB3 - 22,matches,10,
+output,OPC1-18,28X1-18,35,"MP11, 1K10",Hauptspindelantrieb Links M4,"Spindle counterclockwise, M4",TB3 - 23,matches,10,
+output,OPC1-19,28X1-19,37,"MP12, 2K2",Kühlmittelpumpe I M8,"Coolant pump 1, M8",TB3 - 24,matches,10,
+output,OPC1-20,28X1-20,2,221,Kühlmittelpumpe II M7,"Coolant pump 2, M7",,corrected,10,Empty in the notes.
+output,OPC1-21,28X1-21,4,"MP13, 35K1",Adresse M,M address,Not used,matches,11,
+output,OPC1-22,28X1-22,6,222,Adresse T,T address,,corrected,11,Empty in the notes.
+output,OPC1-23,28X1-23,8,223,Programm Ende M30,"End of program, M30",,corrected,11,Empty in the notes.
+output,OPC1-24,28X1-24,10,224,Fehlermeldung,Error message,,corrected,11,Empty in the notes.
+output,OPC1-25,28X1-25,12,225,BCD-Zahlen 1,BCD digit 1,,corrected,11,Empty in the notes.
+output,OPC1-26,28X1-26,14,226,BCD-Zahlen 2,BCD digit 2,,corrected,11,Empty in the notes.
+output,OPC1-27,28X1-27,16,227,BCD-Zahlen 4,BCD digit 4,,corrected,11,Empty in the notes.
+output,OPC1-28,28X1-28,18,228,BCD-Zahlen 8,BCD digit 8,,corrected,11,Empty in the notes.
+output,OPC1-29,28X1-29,20,229,BCD-Zahlen 10,BCD digit 10,,corrected,11,Empty in the notes.
+output,OPC1-30,28X1-30,22,230,BCD-Zahlen 20,BCD digit 20,,corrected,11,Empty in the notes.
+output,OPC1-31,28X1-31,24,231,BCD-Zahlen 40,BCD digit 40,,corrected,11,Empty in the notes.
+output,OPC1-32,28X1-32,26,232,BCD-Zahlen 80,BCD digit 80,,corrected,11,Empty in the notes.
+output,OPC1-33,28X1-33,28,,,,,matches,22,Not in any circuit; not drawn on sheet 22.
+output,OPC1-34,28X1-34,30,,,,,matches,22,Not in any circuit; not drawn on sheet 22.
+output,OPC1-35,28X1-35,32,200,+24V,+24 V supply,,corrected,11,Empty in the notes.
+output,OPC1-36,28X1-36,34,200,+24V,+24 V supply,,corrected,11,Empty in the notes.
+output,OPC1-37,28X1-37,36,200,+24V,+24 V supply,,corrected,11,Empty in the notes.
