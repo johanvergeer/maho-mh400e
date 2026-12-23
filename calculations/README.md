@@ -15,5 +15,6 @@ repository, so publish them first, and again after each change:
 
 Run the tests with `./gradlew check`.
 
-**Not checked yet.** The notebooks use the original axis names: Y is the vertical axis.
-`powerCalculations.ipynb` still uses older values than `servomotorCalculations.ipynb`.
+The servo motor calculation is checked and leading. The notebooks use the original axis names: Y is
+the vertical axis. `powerCalculations.ipynb` still uses older values than
+`servomotorCalculations.ipynb`.
