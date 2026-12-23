@@ -1,0 +1,19 @@
+# Index of the data folder `maho-mh400e-data`, which is outside git.
+#
+# - List only what this repo refers to, and add a file once something here starts to refer to it.
+#   Everything else is found by browsing the folder.
+# - Paths are relative to that folder.
+# - The table name is the ID. Refer to a file by its ID, so that a move changes one line here.
+# - sha256 is the hash of the original. A new version of a file gets a new name and a new ID.
+
+[private]
+# The only pointer to private files. What they are is described there, not here.
+index = "private/index.toml"
+
+# Exports: one folder per export, named YYYY-MM-DD_HHMM in 24-hour time, complete as the program
+# wrote it. The latest folder counts, unless `current` names another one.
+
+[exports.schematic]
+path = "exports/solidworks-electrical"
+description = "SolidWorks Electrical export: PDF, DWG, CSV reports and project backup"
+# current = "2025-12-29_1526"
