@@ -18,6 +18,7 @@ value class Force(val newton: Double) {
     operator fun times(k: Double): Force = Force(this.newton * k)
     operator fun times(k: Int): Force = Force(this.newton * k)
     operator fun times(k: Force): Force = Force(this.newton * k.newton)
+    operator fun times(k: Length): Torque = (this.newton * k.inMeters).Nm
     operator fun div(k: Double): Force = Force(this.newton / k)
     operator fun compareTo(other: Force): Int = this.newton.compareTo(other.newton)
 
