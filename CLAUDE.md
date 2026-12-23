@@ -102,3 +102,17 @@ A safety decision becomes `accepted` with all three:
 
 The user may overrule this. Push back when that cuts a corner, then record the reason and use the
 status `accepted with risk`.
+
+## Agent skills
+
+### Issue tracker
+
+GitHub Issues, through `gh`. Get approval before creating one. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default roles, next to our own labels. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Multi-context: one context per domain. See `docs/agents/domain.md`.
