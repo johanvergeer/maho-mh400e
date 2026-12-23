@@ -123,3 +123,6 @@ xfail_strict = true
 [tool.rumdl]
 global.exclude = [ ".venv" ]
 MD013.line-length = 100
+# Same table layout as JetBrains editors, so that editor and hook do not undo each other.
+MD060.enabled = true
+MD060.style = "aligned-no-space"

@@ -40,12 +40,12 @@ Before researching a question or opening a PDF, search `docs/findings/`.
 
 What we know about it decides the place, without exceptions:
 
-| What we know | Place |
-| --- | --- |
-| Not known yet, or still to be done | GitHub issue |
-| Worked out, with source and page number | `docs/findings/` |
-| Chosen, and why | ADR in `docs/adr/` |
-| The schematic must differ | `electrical/changes.md` |
+| What we know                            | Place                   |
+|-----------------------------------------|-------------------------|
+| Not known yet, or still to be done      | GitHub issue            |
+| Worked out, with source and page number | `docs/findings/`        |
+| Chosen, and why                         | ADR in `docs/adr/`      |
+| The schematic must differ               | `electrical/changes.md` |
 
 A point moves down the table as it gets clearer, and skips the rows it does not need. Link to the
 issue instead of repeating its questions. Close an issue with a link to where the answer is.

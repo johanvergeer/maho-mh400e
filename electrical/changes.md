@@ -52,9 +52,9 @@ Sheets 15 and 17. `=F7=F2` (Y-axis) carries `Z_AXIS_CN1_COM`, and `=F7=F3` (Z-ax
 
 Sheet 10. The names of the input and the output are swapped, and one has a typo.
 
-| Now | Terminal | HAL pin | Should be |
-| --- | --- | --- | --- |
-| `DO_TRF_CRTL` | EL1002, input | `control-trafo.power-ok` | `DI_TRF_CTRL` |
+| Now           | Terminal       | HAL pin                      | Should be     |
+|---------------|----------------|------------------------------|---------------|
+| `DO_TRF_CRTL` | EL1002, input  | `control-trafo.power-ok`     | `DI_TRF_CTRL` |
 | `DI_TRF_CTRL` | EL2002, output | `control-trafo.power-enable` | `DO_TRF_CTRL` |
 
 ### C7: "Break" instead of "brake"
@@ -73,8 +73,8 @@ becomes `spindle.brake-release`.
 
 ### C9: Part numbers
 
-| Now | Should be |
-| --- | --- |
-| `NF-10-IPH-DLC` | `NF-10-1PH-DLC` |
+| Now              | Should be        |
+|------------------|------------------|
+| `NF-10-IPH-DLC`  | `NF-10-1PH-DLC`  |
 | `ES-B3-01-050+A` | `ES-B3-01-050-A` |
 | `ES-B3-01-030+A` | `ES-B3-01-030-A` |
