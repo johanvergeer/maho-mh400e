@@ -1,0 +1,54 @@
+{
+  "name": "manufacturer-docs-linker",
+  "displayName": "Manufacturer Docs Linker",
+  "publisher": "workshop54",
+  "repository": "https://github.com/johanvergeer/maho-mh400e",
+  "description": "Makes filenames and topics clickable in manufacturer parts YAML files, opening PDFs at specific pages",
+  "version": "0.0.5",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:yaml"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Manufacturer Docs Linker",
+      "properties": {
+        "manufacturerDocsLinker.basePath": {
+          "type": "string",
+          "default": "",
+          "description": "Base path where manufacturer documentation folders are stored (e.g., /path/to/maho-mh400e-data/suppliers)"
+        },
+        "manufacturerDocsLinker.browser": {
+          "type": "string",
+          "default": "chrome",
+          "enum": [
+            "chrome",
+            "firefox",
+            "edge",
+            "default"
+          ],
+          "description": "Browser to use for opening PDFs"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.74.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "yaml": "^2.3.0"
+  }
+}

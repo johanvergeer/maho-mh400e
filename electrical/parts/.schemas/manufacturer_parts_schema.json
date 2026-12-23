@@ -1,0 +1,151 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Manufacturer Parts Documentation",
+  "description": "Schema for organizing manufacturer part documentation with file references and page locations",
+  "type": "object",
+  "required": ["manufacturers"],
+  "properties": {
+    "manufacturers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/manufacturer"
+      }
+    }
+  },
+  "definitions": {
+    "manufacturer": {
+      "type": "object",
+      "required": ["name", "parts"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Manufacturer name"
+        },
+        "website": {
+          "type": "string",
+          "description": "Manufacturer website"
+        },
+        "parts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/part"
+          }
+        }
+      }
+    },
+    "part": {
+      "type": "object",
+      "required": ["reference", "description", "files"],
+      "additionalProperties": false,
+      "properties": {
+        "reference": {
+          "type": "string",
+          "description": "Article number / part reference (matches SWE manufacturer part)"
+        },
+        "description": {
+          "type": "string",
+          "description": "Part description"
+        },
+        "manufacturer_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL to manufacturer product page"
+        },
+        "supplier_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL to supplier/distributor product page"
+        },
+        "properties": {
+          "$ref": "#/definitions/partProperties"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/file"
+          }
+        }
+      }
+    },
+    "partProperties": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "voltage": {
+          "type": "string",
+          "description": "Nominal voltage (e.g., 400V, 24VDC)"
+        },
+        "power": {
+          "type": "string",
+          "description": "Power rating (e.g., 3.7kW, 500W)"
+        },
+        "series": {
+          "type": "string",
+          "description": "Manufacturer series name (e.g., MS300, EL1008)"
+        },
+        "ip_rating": {
+          "type": "string",
+          "description": "IP protection rating (e.g., IP20, IP65)"
+        },
+        "brake": {
+          "type": "boolean",
+          "description": "Whether or not the motor has a brake"
+        },
+        "length": {
+          "type": "string",
+          "description": "The length of a wire or cable"
+        },
+        "amperage": {
+          "type": "string",
+          "description": "Nominal amperage (e.g., 10A)"
+        }
+      }
+    },
+    "file": {
+      "type": "object",
+      "required": ["type", "filename"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["manual", "catalog", "datasheet", "quickstart", "programming_guide", "installation_guide", "certificate", "ethercat_esi", "software","drawing"],
+          "description": "Type of documentation"
+        },
+        "filename": {
+          "type": "string",
+          "pattern": "^[^/\\\\]+$",
+          "description": "Filename only, no path separators"
+        },
+        "description": {
+          "type": "string",
+          "description": "A description for what the file is about"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/section"
+          }
+        }
+      }
+    },
+    "section": {
+      "type": "object",
+      "required": ["pdf_page", "topic"],
+      "properties": {
+        "pdf_page": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Page number in PDF (what you see in PDF reader)"
+        },
+        "doc_page": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Page number as printed in document (optional, only if different from pdf_page)"
+        },
+        "topic": {
+          "type": "string",
+          "description": "What information is found on this page"
+        }
+      }
+    }
+  }
+}

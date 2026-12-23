@@ -1,0 +1,715 @@
+# yaml-language-server: $schema=./.schemas/manufacturer_parts_schema.json
+manufacturers:
+  - name: Beckhoff
+    website: beckhoff.com/nl-nl
+    parts:
+      - reference: Ethercat system
+        description: General docs for the EtherCAT system
+        files:
+          - type: ethercat_esi
+            filename: Beckhoff_EtherCAT_XML.zip
+          - type: datasheet
+            filename: ethercatsystem_en.pdf
+          - type: manual
+            filename: ethernetcabling_en.pdf
+          - type: datasheet
+            filename: OpenSource_SoftwareDeclarations_IO_en.pdf
+          - type: datasheet
+            filename: ex-notes_for_terminalsystems_en.pdf
+      - reference: EK1100
+        description: EtherCAT Coupler
+        manufacturer_url: https://www.beckhoff.com/nl-nl/products/i-o/ethercat-terminals/ek1xxx-bk1xx0-ethercat-coupler/ek1100.html
+        files:
+          - type: manual
+            filename: ek110x_ek15xx_en.pdf
+            sections:
+              - pdf_page: 20
+                topic: Coupler with RJ45 connection - EK1100
+          - type: manual
+            filename: controldrawing_io_cx_cpx_en.pdf
+            description: Control Drawing I/O, CX, CPX
+            sections:
+              - pdf_page: 10
+                topic: Connection diagramms - EK1100
+      - reference: EL1002
+        description: EtherCAT Terminal, 2-channel digital input, 24 V DC, 3 ms
+        manufacturer_url: https://www.beckhoff.com/nl-nl/products/i-o/ethercat-terminals/el1xxx-digital-input/el1002.html
+        files:
+          - type: manual
+            filename: DK9222-0909-0008.pdf
+            description: Digital inputs for 2-wire and 3-wire sensors according to EN 61131-2
+          - type: manual
+            filename: el10xx_el11xx_en.pdf
+            sections:
+              - pdf_page: 17
+                topic: EL1002, EL1004-00x0, EL1008 - Introduction
+      - reference: EL1008
+        description: EtherCAT Terminal, 8-channel digital input, 24 V DC, 3 ms
+        manufacturer_url: https://www.beckhoff.com/nl-nl/products/i-o/ethercat-terminals/el-ed1xxx-digital-input/el1008.html
+        files:
+          - type: manual
+            filename: DK9222-0909-0008.pdf
+            description: Digital inputs for 2-wire and 3-wire sensors according to EN 61131-2
+          - type: manual
+            filename: el10xx_el11xx_en.pdf
+            sections:
+              - pdf_page: 17
+                topic: EL1002, EL1004-00x0, EL1008 - Introduction
+      - reference: EL1084
+        description: EtherCAT Terminal, 4-channel digital input, 24 V DC, 3 ms, ground switching
+        manufacturer_url: https://www.beckhoff.com/nl-nl/products/i-o/ethercat-terminals/el-ed1xxx-digital-input/el1084.html
+        files:
+          - type: manual
+            filename: el10xx_el11xx_en.pdf
+            sections:
+              - pdf_page: 34
+                topic: EL108x, EL109x - Introduction
+      - reference: EL1809
+        description: EtherCAT Terminal, 16-channel digital input, 24 V DC, 3 ms
+        manufacturer_url: https://www.beckhoff.com/nl-nl/products/i-o/ethercat-terminals/el1xxx-digital-input/el1809.html
+        files:
+          - type: manual
+            filename: DK9222-0909-0008.pdf
+            description: Digital inputs for 2-wire and 3-wire sensors according to EN 61131-2
+          - type: manual
+            filename: el18xxen.pdf
+            sections:
+              - pdf_page: 26
+                topic: EL1809, EL1819 - Product description
+      - reference: EL2002
+        description: EtherCAT Terminal, 2-channel digital output, 24 V DC, 0.5 A
+        manufacturer_url: https://www.beckhoff.com/nl-nl/products/i-o/ethercat-terminals/el2xxx-digital-output/el2002.html
+        files:
+          - type: manual
+            filename: DK9222-0620-0065.pdf
+            description: LED control with EtherCAT and Bus Terminals
+          - type: manual
+            filename: el20xx_el2124_en.pdf
+            sections:
+              - pdf_page: 24
+                topic: EL2002, EL2004, EL2008 - Introduction
+      - reference: EL2004
+        description: EtherCAT Terminal, 4-channel digital output, 24 V DC, 0.5 A
+        manufacturer_url: https://www.beckhoff.com/nl-nl/products/i-o/ethercat-terminals/el-ed2xxx-digital-output/el2004.html
+        files:
+          - type: manual
+            filename: DK9222-0620-0065.pdf
+            description: LED control with EtherCAT and Bus Terminals
+          - type: manual
+            filename: el20xx_el2124_en.pdf
+            sections:
+              - pdf_page: 24
+                topic: EL2002, EL2004, EL2008 - Introduction
+      - reference: EL5021
+        description: EtherCAT Terminal, 1-channel encoder interface, SinCos, 1 VPP
+        manufacturer_url: https://www.beckhoff.com/nl-nl/products/i-o/ethercat-terminals/el5xxx-position-measurement/el5021.html
+        files:
+          - type: manual
+            filename: DK9222-0212-0053.pdf
+            description: Increment-precise positioning with position encoders 1 Vpp
+          - type: manual
+            filename: el5021_en.pdf
+            sections:
+              - pdf_page: 15
+                topic: EL5021 - Product description
+      - reference: EL7332
+        description: EtherCAT Terminal, 2-channel motion interface, DC motor, 24 V DC, 1 A
+        manufacturer_url: https://www.beckhoff.com/nl-nl/products/i-o/ethercat-terminals/el-elm7xxx-compact-drive-technology/el7332.html
+        files:
+          - type: manual
+            filename: DK9222-0610-0027.pdf
+            description: Overvoltage protection and voltage stabilization for Motion Control terminals
+          - type: manual
+            filename: el73x2_en.pdf
+            sections:
+              - pdf_page: 170
+                topic: EL7332- Object description and parameterization
+      - reference: EL9012
+        description: EtherCAT Terminal, end cover, power and E-bus contacts, grey
+        manufacturer_url: https://www.beckhoff.com/nl-nl/products/i-o/ethercat-terminals/el9xxx-system/el9012.html
+        files:
+          - type: manual
+            filename: el9xxx_en.pdf
+            sections:
+              - pdf_page: 22
+                topic: EL9011, EL9012, EL9080 - Introduction and Technical Data
+      - reference: EL9100
+        description: EtherCAT Terminal, potential supply, 24 V DC, 10 A
+        manufacturer_url: https://www.beckhoff.com/nl-nl/products/i-o/ethercat-terminals/el9xxx-system/el9100.html
+        files:
+          - type: manual
+            filename: el9xxx_en.pdf
+            sections:
+              - pdf_page: 28
+                topic: EL9100, EL9110, EL9190 - Introduction and Technical Data
+      - reference: EL9186
+        description: EtherCAT Terminal, potential distribution, 8 x 24 V DC
+        manufacturer_url: https://www.beckhoff.com/nl-nl/products/i-o/ethercat-terminals/el-ed9xxx-system/el9186.html
+        files:
+          - type: manual
+            filename: DK9222-0319-0064.pdf
+            description: 24 V DC overcurrent protection and power distribution
+          - type: manual
+            filename: el9xxx_en.pdf
+            sections:
+              - pdf_page: 48
+                topic: EL9186, EL9187 - Introduction and technical data
+      - reference: EL9188
+        description: EtherCAT Terminal, potential distribution, 16 x 24 V DC
+        manufacturer_url: https://www.beckhoff.com/nl-nl/products/i-o/ethercat-terminals/el9xxx-system/el9188.html
+        files:
+          - type: manual
+            filename: DK9222-0319-0064.pdf
+            description: 24 V DC overcurrent protection and power distribution
+          - type: manual
+            filename: el9xxx_en.pdf
+            sections:
+              - pdf_page: 51
+                topic: HD potential distribution terminals - EL9184, EL9188, EL9189
+  - name: Delta Electronics
+    parts:
+      - reference: VFD9A0MS43AFSAA
+        description: MS300 VFD, 3.7 kW, with built-in EMC filter
+        supplier_url: https://www.innomotion.eu/nl/frequentieregelaar-ms300-3-7-kw-2/?variant=8207
+        properties:
+          series: MS300
+          power: 3,7 kW
+          voltage: 400V
+        files:
+          - type: manual
+            filename: Manual_MS300.pdf
+            sections:
+              - pdf_page: 23
+                doc_page: 14
+                topic: frame
+              - doc_page: 25
+                pdf_page: 34
+                topic: Airflow and Power Dissipation
+              - doc_page: 40
+                pdf_page: 49
+                topic:  Main Circuit Terminal Specifications
+              - doc_page: 55
+                pdf_page: 64
+                topic: Brake Resistors and Brake Units Used in AC Motor Drives
+              - doc_page: 59
+                pdf_page: 68
+                topic: Magnetic Contactor / Air Circuit Breaker and Non-fuse Circuit Breaker
+              - doc_page: 61
+                pdf_page: 70
+                topic: Non-fuse Circuit Breaker
+              - doc_page: 63
+                pdf_page: 72
+                topic: Fuse Specification Chart
+              - doc_page: 67
+                pdf_page: 76
+                topic: Applicable DC Reactors 460V, 50–60 Hz / Three-phase - Normal Duty
+              - doc_page: 68
+                pdf_page: 77
+                topic: Applicable DC Reactors 460V, 460V, 50–60 Hz / Three-phase - Heavy Duty
+              - doc_page: 86
+                pdf_page: 95
+                topic: The Motor Cable Length
+              - doc_page: 95
+                pdf_page: 104
+                topic:  The Motor Cable Length for drive models with built-in EMC filters
+              - doc_page: 194
+                pdf_page: 203
+                topic:  Specifications 460V models three-phase
+          - filename: Catalog_MS300.pdf
+            type: catalog
+          - filename: Software_VFD-Explorer-Lite_V1.00.zip
+            type: software
+          - filename: Software_VFDSoft_V1.58.zip
+            type: software
+      - reference: CBM-CC02A
+        description: MS300/MH300, cable and protective cover, frame C/D/E/F
+        supplier_url: https://www.innomotion.eu/nl/ms300-mh300-kabel-en-beschermkap-frame-c-d-e-f/
+        files:
+          - type: manual
+            filename: Manual_MS300.pdf
+            sections:
+              - pdf_page: 166
+                topic: Communication Card Cables
+              - pdf_page: 168
+                topic: Option Card Mounting Position
+      - reference: BR500W1007.00mm
+        description: Delta brake resistor, 500 W, 100 Ohm
+        supplier_url: https://www.innomotion.eu/nl/remweerstand-500-watt-100-ohm/?variant=17363
+        files:
+          - filename: Afmetingen_VFD-BRxxxWxxx-Frame-A_P-2D.pdf
+            type: datasheet
+      - reference: CMM-EC02
+        description: MS300, EtherCAT communication card
+        supplier_url: https://www.innomotion.eu/nl/ms300-communicatiekaart/?variant=7795
+        properties:
+          series: MS300
+        files:
+          - type: manual
+            filename: Instruction_sheet_CMM-EC02_03.pdf
+          - type: ethercat_esi
+            filename: Software_CMM-EC01_CMM-EC02.zip
+      - reference: ASD-B3A-1021-E
+        description: Servo drive ASD-B3, 1 kW, 1~230 Vac
+        supplier_url: https://www.innomotion.eu/nl/servo-drive-asd-b3-1-kw-1-230-vac-2/?variant=9743
+        properties:
+          series: ASD-B3
+          power: 1kW
+          voltage: 1~230Vac
+        files:
+          - type: manual
+            filename: Manual_ASDA-B3.pdf
+            sections:
+              - pdf_page: 79
+                topic: Wiring method for single-phase power supply
+              - pdf_page: 48
+                topic: Heat dissipation requirements
+              - pdf_page: 942
+                topic: Specifications of the ASDA-B3 servo drive
+          - type: catalog
+            filename: Catalog_ASDA_B3.pdf
+            sections:
+              - pdf_page: 34
+                topic: Servo Drive Model Information
+              - pdf_page: 35
+                topic: Servo Drive Specifications
+              - pdf_page: 37
+                topic: Dimensions - 220 V
+          - type: software
+            filename: Software_ASDA-Soft_V6.5.0.0.zip
+      - reference: ASD-B3A-1521-E
+        description: Servo drive ASD-B3, 1.5 kW, 1~230 Vac
+        supplier_url: https://www.innomotion.eu/nl/servo-drive-asd-b3-1-5-kw-1-230-vac-2/?variant=9745
+        properties:
+          series: ASD-B3
+          power: 1,5kW
+          voltage: 1~230Vac
+        files:
+          - type: manual
+            filename: Manual_ASDA-B3.pdf
+            sections:
+              - pdf_page: 79
+                topic: Wiring method for single-phase power supply
+              - pdf_page: 48
+                topic: Heat dissipation requirements
+          - type: catalog
+            filename: Catalog_ASDA_B3.pdf
+            sections:
+              - pdf_page: 34
+                topic: Servo Drive Model Information
+              - pdf_page: 35
+                topic: Servo Drive Specifications
+              - pdf_page: 37
+                topic: Dimensions - 220 V
+          - type: software
+            filename: Software_ASDA-Soft_V6.5.0.0.zip
+      - reference: ACS3-IFSC2626
+        description: I/O connector B3-M/F/E, spring terminals
+        supplier_url: https://www.innomotion.eu/nl/i-o-connector-b3-m-f-e-veerklemmen/?variant=15433
+        files:
+          - type: manual
+            filename: Manual_ASDA-B3.pdf
+            sections:
+              - pdf_page: 116
+                doc_page: 43
+                topic: Wire with CN1 quick connector
+      - reference: ECM-B3M-E21310RS1
+        description: Servo motor ASD-A3/B3, 1 kW, 1~230 Vac
+        properties:
+          series: ASD-B3
+          power: 1kW
+          voltage: 1~230 Vac
+          ip_rating: IP67 (when using waterproof connections and when an oil seal is fitted to the rotating shaft (for an oil seal model))
+          brake: false
+        supplier_url: https://www.innomotion.eu/nl/servo-motor-asd-a3-b3-1-kw-1-230-vac-7/?variant=9707
+        files:
+          - type: manual
+            filename: Manual_ASDA-B3.pdf
+          - type: catalog
+            filename: Catalog_ASDA_B3.pdf
+            sections:
+              - pdf_page: 47
+                topic: Electrical Specifications
+              - pdf_page: 60
+                topic: Motor dimensions
+          - type: software
+            filename: Software_ASDA-Soft_V6.5.0.0.zip
+      - reference: ECM-B3M-E21315SS1
+        description: Servo motor ASD-A3/B3, 1.5 kW, 1~230 Vac, with brake
+        properties:
+          series: ASD-B3
+          power: 1.5kW
+          voltage: 1~230 Vac
+          ip_rating: IP67 (when using waterproof connections and when an oil seal is fitted to the rotating shaft (for an oil seal model))
+          brake: true
+        files:
+          - type: manual
+            filename: Manual_ASDA-B3.pdf
+            sections:
+              - pdf_page: 70
+                topic: The use of electromagnetic brake
+              - pdf_page: 71
+                topic: Wiring of the electromagnetic brake
+              - pdf_page: 957
+                topic: Specifications F130 motors
+          - type: catalog
+            filename: Catalog_ASDA_B3.pdf
+            sections:
+              - pdf_page: 47
+                topic: Electrical Specifications
+              - pdf_page: 60
+                topic: Motor dimensions
+          - type: software
+            filename: Software_ASDA-Soft_V6.5.0.0.zip
+  - name: EPA
+    website: https://epa.de/
+    parts:
+      - reference: NF-10-1PH-DLC
+        supplier_url: https://www.innomotion.eu/nl/separaat-netfilter-10-tot-en-met-35-amp%C3%A8re-230vac/?variant=18586
+        description: Separate mains filter, 10 to 35 A, 230 Vac
+        files:
+          - type: datasheet
+            filename: Netfilters datasheet NF-XX-1PH-DLC.pdf
+  - name: Heidehain
+    parts:
+      - reference: LS 403 1445382A F7
+        description: Miniature sealed linear encoder
+        files:
+          - type: manual
+            filename: LS-403_LS-403C.pdf
+            description: Mounting instructions
+            sections:
+              - pdf_page: 34
+                topic: Electrical connections
+          - type: installation_guide
+            filename: LS_403_Mounting_ATA.pdf
+            description: Mounting instructions
+          - type: installation_guide
+            filename: Heidenhain-LS-403-403C-Montageanleitung-Mounting-Instructions.pdf
+            description: Mounting instruction
+      - reference: 309773-03
+        description: M23 cable, 9-pins female/male, 3 meter
+        manufacturer_url: https://www.heidenhain.com/service-support/infobase/309773-03
+        files:
+          - type: catalog
+            filename: PR_Cables_and_Connectors_ID1206103_en.pdf
+            description: Cables and connectors
+            sections:
+              - pdf_page: 25
+                topic: Cable list sorted by ID number
+              - pdf_page: 49
+                topic: Pin layouts 11 μAPP (See 9-pin M23 connector) Even though this is for a 11 μAPP, I'm using it for my 1Vpp linear encoder since that's what they seemed to use back in the day.
+          - type: datasheet
+            filename: 295051_00_B_02_1.pdf
+            description: Pin Configuration
+  - name: Innomotion
+    parts:
+      - reference: MS-B3-01-050-A
+        description: Motor cable ASD-B3, 5 m, frame 100 to 130
+        properties:
+          length: 5m
+        supplier_url: https://www.innomotion.eu/nl/3-m-motorkabel-b3-frame-100-t-m-130/?variant=15547
+        manufacturer_url: https://www.innomotion.eu/nl/3-m-motorkabel-b3-frame-100-t-m-130/?variant=15547
+        files:
+          - type: datasheet
+            filename: MS-B3-01-xxx-A_S.pdf
+      - reference: MS-B3-01-030-A
+        description: Motor cable ASD-B3, 3 m, frame 100 to 130
+        properties:
+          length: 3m
+        supplier_url: https://www.innomotion.eu/nl/3-m-motorkabel-b3-frame-100-t-m-130/?variant=15547
+        manufacturer_url: https://www.innomotion.eu/nl/3-m-motorkabel-b3-frame-100-t-m-130/?variant=15547
+        files:
+          - type: datasheet
+            filename: MS-B3-01-xxx-A_S.pdf
+      - reference: ES-B3-01-050-A
+        description: Encoder cable ASD-B3, 5 m, frame 100 to 130
+        properties:
+          length: 5m
+        supplier_url: https://www.innomotion.eu/nl/1-5-m-encoderkabel-b3-frame-100-t-m-130-2/?variant=15511
+        manufacturer_url: https://www.innomotion.eu/nl/1-5-m-encoderkabel-b3-frame-100-t-m-130-2/?variant=15511
+        files:
+          - type: datasheet
+            filename: ES_A-B3-01-xxx-A_S.pdf
+      - reference: ES-B3-01-030-A
+        description: Encoder cable ASD-B3, 3 m, frame 100 to 130
+        properties:
+          length: 3m
+        supplier_url: https://www.innomotion.eu/nl/1-5-m-encoderkabel-b3-frame-100-t-m-130-2/?variant=15511
+        manufacturer_url: https://www.innomotion.eu/nl/1-5-m-encoderkabel-b3-frame-100-t-m-130-2/?variant=15511
+        files:
+          - type: datasheet
+            filename: ES_A-B3-01-xxx-A_S.pdf
+      - reference: MR-B3-01-030-A
+        description: Brake cable ASD-B3, 3 m, frame 100 to 130
+        properties:
+          length: 3m
+        supplier_url: https://www.innomotion.eu/nl/1-5-m-remkabel-b3-frame-100-t-m-130/?variant=15539
+        manufacturer_url: https://www.innomotion.eu/nl/1-5-m-remkabel-b3-frame-100-t-m-130/?variant=15539
+        files:
+          - type: datasheet
+            filename: MR-B3-01-xxx-A_S.pdf
+  - name: Misumi
+    parts:
+      - reference: XBW-44C2-22-22
+        description: "Servo couplings / hub clamping / 2 discs: steel / body: aluminium / XBW / NBK"
+        supplier_url: https://uk.misumi-ec.com/vona2/detail/221000130065/?PNSearch=XBW-44C2-22-KT-22-KT&HissuCode=XBW-44C2-22-KT-22-KT&Keyword=XBW-44C2-22-KT-22-KT&list=SuggestPreview&searchFlow=suggest2products
+        files:
+          - type: catalog
+            filename: XBW-C-p1.pdf
+          - type: catalog
+            filename: XBW-C-p2.pdf
+  - name: OBO
+    parts:
+      - reference: CABLIX 8030 S
+        description: Wiring duct CABLIX set 80x30, PVC, stone grey RAL 7030
+        supplier_url: https://portal.vanegmond.nl/producten/obo-bedradingskoker-cablix-8030-s/1032226?_gl=1*ml202w*_up*MQ..*_ga*ODY1NzM0MzA1LjE3NjUzNjE4NjM.*_ga_P7FGFS0C57*czE3NjUzNjE4NjIkbzEkZzAkdDE3NjUzNjE4NjIkajYwJGwwJGgxODM2MjMwODQ4
+        files:
+          - type: datasheet
+            filename: 20230310111944175_2101379422.pdf
+      - reference: CABLIX 8040 S
+        description: Wiring duct CABLIX set 80x40, PVC, stone grey RAL 7030
+        supplier_url: https://portal.vanegmond.nl/producten/obo-bedradingskoker-cablix-8040-s/1032227?_gl=1*ml202w*_up*MQ..*_ga*ODY1NzM0MzA1LjE3NjUzNjE4NjM.*_ga_P7FGFS0C57*czE3NjUzNjE4NjIkbzEkZzAkdDE3NjUzNjE4NjIkajYwJGwwJGgxODM2MjMwODQ4
+        files:
+          - type: datasheet
+            filename: 20230310112017769_582349648.pdf
+      - reference: CABLIX 8060 S
+        description: Wiring duct CABLIX set 80x60, PVC, stone grey RAL 7030
+        supplier_url: https://portal.vanegmond.nl/producten/obo-bedradingskoker-cablix-8060-s/1032228?_gl=1*1rwfrsb*_up*MQ..*_ga*ODY1NzM0MzA1LjE3NjUzNjE4NjM.*_ga_P7FGFS0C57*czE3NjUzNjE4NjIkbzEkZzAkdDE3NjUzNjE4NjIkajYwJGwwJGgxODM2MjMwODQ4
+        files:
+          - type: datasheet
+            filename: 20230310112034551_938580001.pdf
+  - name: Phoenix Contact
+    website: https://www.phoenixcontact.com/en-nl
+    parts:
+      - reference: CBM E8 24DC/0.5-10A NO-R
+        description: Multi-channel Electronic circuit breaker with active current limitation
+        manufacturer_url: https://www.phoenixcontact.com/en-nl/products/electronic-circuit-breaker-cbm-e8-24dc-05-10a-no-r-2905744
+        supplier_url: https://portal.vanegmond.nl/producten/phoenix-contact-apparatenbeveiligingsschakelaar-cbm-e8-24dc-0-5-10a-no-r/1196457
+        properties:
+          voltage: 24V DC
+        files:
+          - type: datasheet
+            filename: phoenix-contact-2905744-en.pdf
+            description: This datasheet was downloaded with the "show product details" function on the website
+          - type: drawing
+            filename: pxc_2905744_27_06_CBM-E8-24DC-0-5-10A-NO-R_2D.pdf
+      - reference: PSR-SCP-24DC/ESD/5X1/1X2/300
+        description: Safety relay for emergency stop and safety door monitoring
+        manufacturer_url: https://www.phoenixcontact.com/en-nl/products/safety-relays-psr-scp-24dc-esd-5x1-1x2-300-2981428
+        files:
+          - type: datasheet
+            filename: ah_en_safety_characteristics_105016_en_09.pdf
+            description: Safety characteristics of Phoenix Contact safety products
+          - type: datasheet
+            filename: db_en_psr_24dc_esd_5x1_1x2_300_102104_en_06.pdf
+          - type: software
+            filename: PhoenixContact_VDMA66413_3.02.20230113.zip
+          - type: drawing
+            filename: pxc_2981428_18_00_PSR-SCP-24DC-ESD-5X1-1X2-300_2D.pdf
+      - reference: PT 2,5-TWIN
+        description: Feed-through terminal block
+        manufacturer_url: https://www.phoenixcontact.com/en-nl/products/feed-through-terminal-block-pt-25-twin-3209549
+        files:
+          - type: drawing
+            filename: pxc_3209549_24_02_PT-2-5-TWIN_2D.pdf
+      - reference: PTCB E1 24DC/4A NO
+        description: Electronic circuit breaker
+        manufacturer_url: https://www.phoenixcontact.com/en-nl/products/electronic-circuit-breaker-ptcb-e1-24dc-4a-no-2909906
+        files:
+          - type: drawing
+            filename: pxc_2909906_14_03_PTCB-E1-24DC-4A-NO_2D.pdf
+      - reference: PTFIX 12X2,5 BU
+        description: Distribution block with 12 connections blue
+        manufacturer_url: https://www.phoenixcontact.com/en-nl/products/distribution-block-ptfix-12x25-bu-3273288
+        supplier_url: https://portal.vanegmond.nl/producten/phoenix-contact-verbindingsrijgklem-ptfix-12x2-5-bu/1920280#producttabs
+        files:
+          - type: datasheet
+            filename: ah_en_fix_block_system_111886_en_00.pdf
+      - reference: PTFIX 12X2,5 RD
+        description: Distribution block with 12 connections red
+        manufacturer_url: https://www.phoenixcontact.com/nl-nl/producten/verdelerklem-ptfix-12x25-rd-3273290
+        supplier_url: https://portal.vanegmond.nl/producten/phoenix-contact-verbindingsrijgklem-ptfix-12x2-5-rd/1920281
+        files:
+          - type: datasheet
+            filename: ah_en_fix_block_system_111886_en_00.pdf
+      - reference: PTFIX 12X2,5 OG
+        description: Distribution block with 12 connections orange
+        manufacturer_url: https://www.phoenixcontact.com/nl-nl/producten/verdelerklem-ptfix-12x25-og-3273304
+        supplier_url: https://portal.vanegmond.nl/producten/phoenix-contact-verbindingsrijgklem-ptfix-12x2-5-og/3063356
+        files:
+          - type: datasheet
+            filename: ah_en_fix_block_system_111886_en_00.pdf
+      - reference: PTFIX 6X1,5 BU
+        description: Distribution block
+        files:
+          - type: drawing
+            filename: pxc_3002761_03_03_PTFIX-6X1-5-BU_2D.pdf
+      - reference: PTTB 2,5
+        description: Double-level terminal block
+        files:
+          - type: drawing
+            filename: pxc_3210567_22_01_PTTB-2-5_2D.pdf
+      - reference: TRIO-PS-2G/1AC/24DC/10
+        description: Power supply
+        manufacturer_url: https://www.phoenixcontact.com/en-nl/products/power-supply-unit-trio-ps-2g-1ac-24dc-10-2903149
+        properties:
+          voltage: 24V DC
+          amperage: 10A
+        files:
+          - type: datasheet
+            filename: db_en_trio_ps_2g_1ac_24dc_10_105901_en_00.pdf
+          - type: drawing
+            filename: pxc_2903149_06_01_TRIO-PS-2G-1AC-24DC-10_2D.pdf
+  - name: Schneider Electric
+    website: https://www.se.com/nl/nl/
+    parts:
+      - reference: A9F74102
+        description: iC60N - Miniature circuit breaker 1P - In=2A - C curve
+        manufacturer_url: https://www.se.com/nl/nl/product/A9F74102/ic60n-installatieautomaat-1p-in2a-ckarakteristiek/
+        files:
+          - type: datasheet
+            filename: Schneider Electric_Acti9-iC60_A9F74102.pdf
+          - type: catalog
+            filename: Laagspanningssystemen en -componenten 2013.pdf
+      - reference: A9F74104
+        description: iC60N - Miniature circuit breaker 1P - In=4A - C curve
+        manufacturer_url: https://www.se.com/nl/nl/product/A9F74104/ic60n-installatieautomaat-1p-in4a-ckarakteristiek/
+        files:
+          - type: datasheet
+            filename: Schneider Electric_Acti9-iC60_A9F74104.pdf
+          - type: catalog
+            filename: Laagspanningssystemen en -componenten 2013.pdf
+      - reference: GV2ME06
+        description: TeSys GV2ME - Motor circuit breaker - Thermal/magnetic - 1-1.6A - Screw terminals
+        manufacturer_url: https://www.se.com/nl/nl/product/GV2ME06/tesys-gv2me-vermogensschakelaar-thermisch-magnetisch-116a-schroefklem/
+        files:
+          - type: catalog
+            filename: tesys_catalog_2025.pdf
+            sections:
+              - pdf_page: 52
+                topic: Schemes
+              - pdf_page: 529
+                topic: dimensions
+      - reference: GV2ME16
+        description: TeSys GV2ME - Motor circuit breaker - Thermal/magnetic - 9-14A - Screw terminals
+        manufacturer_url: https://www.se.com/nl/nl/product/GV2ME16/tesys-gv2me-vermogensschakelaar-thermisch-magnetisch-914a-schroefklem/
+        files:
+          - type: catalog
+            filename: tesys_catalog_2025.pdf
+            sections:
+              - pdf_page: 52
+                topic: Schemes
+              - pdf_page: 529
+                topic: dimensions
+      - reference: GVAD0110
+        description: Fault signal contact NC + auxiliary contact NO - TeSys GV2 accessory
+        manufacturer_url: https://www.se.com/nl/nl/product/GVAD0110/foutsignaalcontact-n-c-+-hulpcontact-n-o-accessoires-tesys-gv2/
+        files:
+          - type: catalog
+            filename: tesys_catalog_2025.pdf
+            sections:
+              - pdf_page: 52
+                topic: Schemes
+      - reference: LC1K0910B7
+        description: "TeSys K - Contactor 3 NO - Aux: 1 NO - AC-3<=440V 9A - Coil: 24V AC"
+        manufacturer_url: https://www.se.com/nl/nl/product/LC1K0910B7/tesys-k-contactor-3m-hc-1m-ac3440v-9a-stuurspanning-24v-ac/
+        files:
+          - type: catalog
+            filename: tesys_catalog_2025.pdf
+            sections:
+              - pdf_page: 632
+                topic: Product references
+          - type: datasheet
+            filename: Schneider Electric_TeSys-K-contactors_LC1K0910B7.pdf
+      - reference: LP4K0910BW3
+        description: "TeSys K - Contactor 3 NO - Aux: 1 NO - AC-3<=440V 9A - Coil: 24V DC, low consumption"
+        manufacturer_url: https://www.se.com/nl/nl/product/LP4K0910BW3/tesys-k-contactor-3m-hc-1m-ac3440v-9a-stuurspanning-24v-dc-lv/
+        files:
+          - type: catalog
+            filename: tesys_catalog_2025.pdf
+            sections:
+              - pdf_page: 633
+                topic: Product references
+              - pdf_page: 708
+                topic: dimensions
+          - type: datasheet
+            filename: Schneider Electric_TeSys-K-contactors_LP4K0910BW3.pdf
+      - reference: LP4K1210BW3
+        description: "TeSys K - Contactor 3 NO - Aux: 1 NO - AC-3<=440V 12A - Coil: 24V DC, low consumption"
+        manufacturer_url: https://www.se.com/nl/nl/product/LP4K1210BW3/tesys-k-contactor-3m-hc-1m-ac3440v-12a-stuurspanning-24v-dc-lv/
+        files:
+          - type: catalog
+            filename: tesys_catalog_2025.pdf
+            sections:
+              - pdf_page: 633
+                topic: Product references
+              - pdf_page: 708
+                topic: dimensions
+          - type: datasheet
+            filename: Schneider Electric_TeSys-K-contactors_LP4K1210BW3.pdf
+      - reference: LC1K1210B7
+        description: "TeSys K - Contactor 3 NO - Aux: 1 NO - AC-3 440V 12A - Coil: 24V AC"
+        manufacturer_url: https://www.se.com/nl/nl/product/LC1K1210B7/tesys-k-contactor-3m-ac3-440v-12a-1m-spoel-24v-ac/
+        files:
+          - type: catalog
+            filename: tesys_catalog_2025.pdf
+            sections:
+              - pdf_page: 632
+                topic: Product references
+          - type: datasheet
+            filename: Schneider Electric_TeSys-K-contactors_LC1K1210B7.pdf
+      - reference: LC1K1610B7
+        description: "TeSys K - Contactor 3 NO - Aux: 1 NO - AC-3<=440V 16A - Coil: 24V AC"
+        manufacturer_url: https://www.se.com/nl/nl/product/LC1K1610B7/tesys-k-contactor-3m-hc-1m-ac3440v-16a-stuurspanning-24v-ac/
+        files:
+          - type: catalog
+            filename: tesys_catalog_2025.pdf
+            sections:
+              - pdf_page: 632
+                topic: Product references
+      - reference: GV2AF01
+        description: Linergy FT - Combination block for GV2, LC1 K/LP1 K - Set of 10
+        manufacturer_url: https://www.se.com/nl/nl/product/GV2AF01/linergy-ft-combinatieblok-voor-gv2-lc1-k-lp1-k-set-van-10/
+        files:
+          - type: catalog
+            filename: tesys_catalog_2025.pdf
+      - reference: LC1D09BD
+        description: "TeSys D - Contactor 3 NO - Aux: 1 NO + 1 NC - AC-3<=440V 9A - Coil: 24V DC"
+        manufacturer_url: https://www.se.com/nl/nl/product/LC1D09BD/tesys-d-contactor-3m-hc-m+v-ac3440v-9a-stuurspanning-24v-dc/
+        files:
+          - type: catalog
+            filename: tesys_catalog_2025.pdf
+      - reference: GV2ME06K1BW3
+        description: TeSys GV2 ME - DOL starter combination - 1-1.6A - 24V DC
+        properties:
+          series: TeSys K
+        manufacturer_url: https://www.se.com/nl/nl/product/GV2ME06K1BW3/tesys-gv2-me-dolcombinatiestarter-116a-24v-dc/
+        files:
+          - type: catalog
+            filename: tesys_catalog_2025.pdf
+            sections:
+              - pdf_page: 62
+                topic: D.O.L. starters, non-reversing
+              - pdf_page: 529
+                topic: dimensions
+      - reference: GB2CD20
+        description: TeSys GB2 - Control circuit breaker 1P+N - 12A
+        manufacturer_url: https://www.se.com/nl/nl/product/GB2CD20/tesys-gb2-stuurstroomautomaat-1p+n-12a/
+        files:
+          - type: catalog
+            filename: tesys_catalog_2025.pdf
+            sections:
+              - pdf_page: 501
+                topic: Modular circuit breakers for auxiliary circuits - Thermal-magnetic
+      - reference: XB5AD25
+        description: Harmony XB5, selector switch, plastic, 2 positions, stay put, Ø22mm, 1 NO + 1 NC, black
+        manufacturer_url: https://www.se.com/nl/nl/product/XB5AD25/harmony-xb5-keuzeschakelaar-kunststof-2-standen-blijft-in-stand-%C3%B822mm-1-no-+-1-nc-zwart/
+        supplier_url: https://portal.vanegmond.nl/producten/schneider-electric-keuzeschakelaar-xb5ad25/1630854
+        files:
+          - type: datasheet
+            filename: Schneider Electric_Harmony-XB5_XB5AD25.pdf
+          - type: catalog
+            filename: Harmony XB5 plastic Control and signaling units catalog.pdf
+            sections:
+              - pdf_page: 57
+                topic: References
