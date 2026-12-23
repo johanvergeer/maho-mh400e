@@ -1,0 +1,260 @@
+\documentclass[a4paper, landscape]{article}
+\usepackage{fancyhdr}
+\usepackage[left=2cm, right=2cm, top=2cm, bottom=1cm]{geometry}
+\usepackage{longtable}
+\usepackage{arydshln}
+
+\renewcommand{\familydefault}{\ttdefault}
+
+\renewcommand{\normalsize}{\large} % Change normal size to \Large
+\normalsize % Apply the change
+
+% Adjust header height
+\setlength{\headheight}{50pt}  % Increase height to fit text
+\setlength{\headsep}{2mm}      % Push content down
+
+% Fancy Header Setup
+\pagestyle{fancy}
+\fancyhf{}
+
+% Left Side of the Header
+\fancyhead[L]{
+    \Large \textbf{MAHO TOOL MACHINE CONSTRUCTION}\\
+    MAIN ASSEMBLY STRUCTURE
+}
+
+% Right Side of the Header
+\fancyhead[R]{
+    \Large \textbf{DOKSTLI2}\\
+    \Large \textbf{ORDER NO.:} \hspace{2cm} \textbf{MACHINE NO.:}\\
+    \textbf{DATE:} 04.08.86 \hspace{1cm} \textbf{PAGE:} \thepage
+}
+
+% Draw a line under the header
+\renewcommand{\headrulewidth}{0pt}
+
+\newcommand{\levelOne}{1}
+\newcommand{\levelTwo}{\hspace{3mm}2}
+\newcommand{\levelThree}{\hspace{6mm}3}
+
+\newcommand{\levelZeroRow}[1]{%
+    \\[0.2cm]
+    #1 \\ % Insert the full row as provided
+    \cdashline{2-6}
+}
+
+\newcommand{\assemblyRow}[1]{%
+    \\[0.2cm]
+    #1 \\ % Insert the full row as provided
+    \cdashline{3-9}
+}
+
+\begin{document}
+\begin{longtable}[l]{llllll}
+    \hline
+    Level & Part No. & Quantity & Drawing No. & Description 1 & Description 2 \\
+    \hline
+    \endfirsthead
+    Level & Part No. & Quantity & Drawing No. & Description 1 & Description 2 \\
+    \hline
+    \endhead
+    \endfoot
+    \endlastfoot
+    & 89.90500 & & 10.49830 & Machine Completion & MH 400 E \\
+    \cdashline{2-6}
+    \levelOne & 81.89260 • & 1 & 12.49755 & Welded Holder & \\
+    \levelOne & 31.81654 • & 1 & 13.49119 & Hydraulic Line & AF4, 2400 long \\
+    \levelOne & 81.79472 • & 1 & 13.49119 & Hydraulic Line & AF4, 850 long, circular
+    \levelZeroRow{& 81.90460 & & 11.49826 & Machine Stand & M. Foot}
+    \levelZeroRow{& 81.90490 & & 10.49829 & Cross Support & MH 400 E}
+    \levelOne & 81.90330 • & 1 & 11.49784 & X-Axis Feed Drive & \\
+    \levelThree & 81.90270 • & 1 & 11.49784 & X-Axis Feed Drive & Pre-assembled \\
+    \levelTwo & 12.65977 • & 1 & & Ball Screw A & 40×5 right-hand, 4+3 W=435 \\
+    \levelTwo & 81.88335 • & 1 & 14.48936 & Motor with Toothed Disc & Shrunk-on \\
+    \levelOne & 81.88160 • & 1 & 12.49813 & Distributor & Cross Support
+    \levelZeroRow{& 81.90510 & & 10.49856 & Spindle Stock & }
+    \levelOne & 81.88540 • & 1 & & Wheel Set & \\
+    \levelTwo & 91.70300 • & 1 & 13.34003 & Key Shaft & \\
+    \levelTwo & 17.55110 • & 1 & 14.27817 & Gear Pair & Complete \\
+    \levelTwo & 91.70900 • & 1 & 14.49050 & Key Shaft & \\
+    \levelTwo & 17.17060 • & 1 & 14.71061 & Gear Pair & \\
+    \levelTwo & 17.70130 • & 1 & 14.70103 & Milling Spindle & \\
+    \levelOne & 81.81600 • & 1 & 14.45860 & Ring & \\
+    \levelOne & 81.81630 • & 1 & 14.45911 & Ring & Ground \\
+    \levelOne & 81.88164 • & 1 & & Hydraulic Line & AF4, 300 long, circular \\
+    \levelOne & 81.88350 • & 1 & 13.49174 & Gear Control & \\
+    \levelTwo & 81.88850 • & 1 & 13.49174 & Shift Fork & \\
+    \newpage
+
+    \levelOne & 81.88843 • & 1 & & Gear Control & \\
+    \levelTwo & 81.88850 • & 1 & 13.49174 & Shift Fork & \\
+    \levelOne & 81.33412 • & 3 & 12.60903 & Gear Control & 5-groove \\
+    \levelOne & 02.33410 • & 1 & 12.60903 & Gear Control & Common Parts \\
+    \levelOne & 81.88800 • & 1 & 13.49710 & Milling Head Suspension & \\
+
+    \levelZeroRow{& 81.88531 & & & Speed Range & 80-4000 rpm, 50Hz}
+    \levelZeroRow{& 27.67900 & & & Clamp with Holder ISO & 95.100.368.3.2 OTT ISO40}
+
+    \levelZeroRow{& 81.90430 & & 11.49822 & Y-Axis Feed Drive & MH 400 E}
+    \levelOne & 81.43251 • & 1 & 12.65734 & Ball Screw B & 40×5 right-hand, 4+3 W=435 \\
+    \levelOne & 81.88375 • & 1 & 14.48935 & Motor with Toothed Disc & Shrunk-on \\
+
+    \levelZeroRow{& 81.90260 & & 10.49700 & Z-Axis Feed Drive & }
+    \levelOne & 81.90250 • & 1 & & Z-Axis Feed Drive & Pre-assembled \\
+    \levelTwo & 81.44643 • & 1 & 12.67433 & Ball Screw B & 32×5 right-hand, 2×2.5 W=310 \\
+    \levelTwo & 81.88378 • & 1 & 14.48936 & Motor with Toothed Disc & Shrunk-on \\
+
+    \levelZeroRow{& 81.88800 & & 10.49120 & Milling Head & }
+    \levelOne & 81.88910 • & 1 & & Milling Head Housing & Spindle sleeve inserted \\
+    \levelOne & 81.88860 • & 1 & 13.49116 & Centering Flange & \\
+    \levelOne & 81.88870 • & 1 & 13.49118 & Bearing Flange & \\
+    \levelTwo & 81.88880 • & 1 & 13.60256 & Taper Roller Bearing Set & Lapped \\
+    \levelTwo & 81.31740 • & 1 & 14.60237 & Ring & \\
+    \levelTwo & 81.31700 • & 1 & 14.60237 & Ring & \\
+    \levelTwo & 81.49360 • & 1 & 13.68128 & Pinion & Metric Quill Feed \\
+    \newpage
+
+    \levelZeroRow{& 27.68130 • & & & Clamp with Holder ISO & 95.100.380.3.2 OTT ISO40}
+    \levelZeroRow{& 27.69667 • & & & Digital Measurement System LS403 & Measuring length 520 HDH}
+    \levelZeroRow{& 27.69767 • & & & Digital Measurement System LS403 & Measuring length 370 HDH}
+
+    \levelZeroRow{& 81.88053 • & & 13.49836 & Distributor & Column}
+    \levelOne & 81.22224 & 1 & & Hydraulic Line & AF4, 2100 long \\
+
+    \levelZeroRow{& 81.90270 • & & 11.49800 & Sliding Plates I, II, + III & }
+    \levelOne & 81.90220 • & 1 & 13.49769 & Sliding Plate II & \\
+
+    \levelZeroRow{& 81.87800 • & & 12.48698 & Rigid Table & }
+
+    \levelZeroRow{& 81.90882 • & & 12.49915 & Hydraulic System & 380-440V 50/60Hz}
+
+    \levelZeroRow{& 27.70580 • & & & Gear Pump Unit & 122 049 306 220V 50/60Hz}
+    \levelZeroRow{& 27.55656 • & & & Cooling Pump 200-420V & PRT5B TT120 50/60Hz SPA}
+    \levelZeroRow{& 27.69825 • & & & Brake Motor 380/660V 50B.110 & 2.2 kW 1LC3096-2AC90}
+    \newpage
+
+    \levelZeroRow{& 81.90731 & & 10.49846 & Control Cabinet Mechanical & Heat Exchanger}
+    \levelOne & 02.90750 • & 1 & 10.49846 & Control Cabinet Mechanical & Common Parts \\
+    \levelOne & 81.90140 • & 1 & 10.49683 & Transformer Holder & \\
+    \levelOne & 81.89892 • & 1 & 13.49564 & Sheet Metal & Welded \\
+    \levelTwo & 81.90280 • & 1 & 13.49886 & Cable Drag & Z-Axis \\
+    \levelThree & 81.90370 • & 2 & 13.49899 & Holder & \\
+    \levelTwo & 81.90120 • & 1 & 13.49887 & Cable Drag & X,Y-Axis \\
+    \levelOne & 81.91350 • & 1 & 12.35049 & Back Panel & \\
+    \levelOne & 82.91721 • & 1 & & Control Cabinet Housing & Heat Exchanger \\
+
+    \levelZeroRow{& 81.53789 & & & Control Cabinet Electrical & MH 400 E}
+    \levelOne & 81.16330 • & 1 & & V-24 Interface & For CNC 432 \\
+    \levelOne & 81.25660 • & 1 & & Interface Cable V-24 & TNC/432 \\
+    \levelOne & 81.54763 • & 1 & & Connection Cable & NC - Control \\
+    \levelOne & 81.54764 • & 1 & & Connection Cable & H - Motor and Brake \\
+    \levelOne & 81.52185 • & 1 & & Connection Cable & Coolant Pump \\
+    \levelOne & 81.52187 • & 1 & & Connection Cable & V-Motor X-Y-Z-Axis \\
+    \levelOne & 81.54768 • & 1 & & Connection Cable & Central Lubrication \\
+    \levelOne & 81.52188 • & 1 & & Connection Cable & Speed Control \\
+    \levelOne & 81.52187 • & 1 & & Connection Cable & Emergency Stop End Switch X-Y-Z \\
+    \levelOne & 81.52189 • & 1 & & Connection Cable & Machine Light \\
+
+    \levelZeroRow{& 81.90154 & & 13.35176 & Extension Arm & }
+    \levelZeroRow{& 81.51700 & & & Control Station Mechanical & }
+    \levelOne & 82.51820 • & 1 & 22.70516 & Control Station & FA. BADER \\
+    \levelOne & 81.61800 • & 1 & & Command Bar & Control Station \\
+
+    \newpage
+
+    \levelZeroRow{& 81.53799 & & & Control Station Electrical & MH 400 E}
+    \levelZeroRow{& 27.70194 • & 1 & & CNC 432/ECO-SCA & Color 9418 830 00491}
+\end{longtable}
+
+
+\newpage
+\begin{longtable}[l]{lclrllllrl}
+    \hline
+    Pos. & & Part No. & Qty. & Drawing No. & Description 1 & Description 2 & & Supplier & \\
+    \hline
+    \endfirsthead
+    \hline
+    Pos. & & Part No. & Qty. & Drawing No. & Description 1 & Description 2 & & Supplier & \\
+    \hline
+    \endhead
+    \hline\hline
+    \endfoot
+    \hline\hline
+    \endlastfoot
+
+    % First Parts List
+    \assemblyRow{& & 02.33410 & & 12.60903 & Gear Control & Common Parts & & & }
+    001 & & 22.61486 & 1 & & Bearing Plate & Ultramid A3WG7, Glass Fiber & & Hiesinger & \\
+    002 & & 23.27942 & 1 & & Spur Gear & & & Hiesinger & \\
+    004 & X & 81.30960 & 1 & 14.60031 & Drive Wheel & & Assembly Group & & ET-2 \\
+    005 & & 27.67361 & 1 & & Gear Motor 24V GL. & 402.901 SWF & & SWF & ET-1 \\
+    006 & & 14.59338 & 1 & & Plate & & & & \\
+    010 & & 14.57144 & 1 & & Pressure Disc & & & Matthies & \\
+    011 & & 27.51736 & 1 & & Hexagon Screw, Inner Hex. & M6×18 DIN7991-8.8 & & Keller & \\
+    012 & & 27.62514 & 1 & & Hex Nut (M14×1) & Nr. 1 393 300 032 & & Bosch & \\
+    013 & & 27.55252 & 2 & & Spacer Disc, Soft & N-1-30/40-0.30mm thick & & Barth & \\
+    015 & & 26.50429 & 1 & & Hex Nut & M6 DIN934-8 & & DIN & \\
+    016 & & 26.50195 & 3 & & Hex Screw, Inner Hex. & M6×16 DIN912-8.8 & & DIN & \\
+    017 & & 26.50595 & 2 & & Spacer Sleeve & 4×12 DIN1481 & & DIN & \\
+    018 & & 26.50550 & 1 & & Retaining Ring & 30×1.5 DIN471 & & DIN & \\
+    019 & & 26.50427 & 2 & & Hex Nut & M5 DIN934-6AU, Bruniert & & DIN & \\
+    \hline\hline
+
+
+    \assemblyRow{& & 81.18300 & & 14.45965 & Quill Clamping & & & & }
+    100 & & 14.56020 & 1 & & Clamping Pin & & & Maho & \\
+    101 & & 14.25136 & 1 & & Clamping Screw & & & Maho & \\
+    102 & & 26.20098 & 1 & & Mounting Plate & & & Maho & \\
+    103 & & 26.20093 & 3 & & Hex Screw, Inner Hex. & M6×12 DIN912-8.8 & & DIN & \\
+    104 & & 26.50530 & 1 & & Retaining Ring & 14×1 DIN471 & & DIN & \\
+    105 & & 26.50600 & 1 & & Spacer Sleeve & 4×28 DIN1481 & & DIN & \\
+
+    \hline\hline
+
+    \newpage
+
+    \assemblyRow{& & 81.33412 & & 12.60903 & Gear Control & 5-way & & & }
+         & X & 02.33410 & 1 & 12.60903 & Gear Control & Identical Parts & Pseudo-group & & \\
+    003  & & 13.60987 & 1 & & Shaft & & & & \\
+    007  & & 24.50020 & 4 & & Ring & & & Hiesinger & \\
+    008  & & 24.61569 & 2 & & Control Disc & & & Hiesinger & \\
+    020  & & 24.63654 & 1 & & Control Disc & & & Hiesinger & \\
+    021  & & 24.63655 & 1 & & Control Disc & & & Hiesinger & \\
+    022  & & 24.63656 & 1 & & Control Disc & & & Hiesinger & \\
+
+    \hline\hline
+
+    \assemblyRow{& & 81.49360 & & 13.68128 & Drive Pinion & Metric Quill Feed & & & }
+    001  & & 13.68127 & 1 & & Drive Pinion & & & & \\
+    002  & & 13.64952 & 1 & & Spring Housing & & & & \\
+    003  & & 24.68287 & 1 & & Return Spring & 15×0.8×2200 & & Schmidt & \\
+    004  & & 26.51652 & 1 & & Dowel Pin & A5×3×16 DIN6885 & & DIN & \\
+    005  & & 24.56176 & 1 & & Scale - Metric & & & Demmel & \\
+    006  & & 27.54263 & 1 & & Compensation Disc & 25×1.6×1.0 & & Barth & \\
+    007  & & 26.50532 & 1 & & Retaining Ring & 16×1 DIN471 & & DIN & \\
+    008  & & 26.51603 & 1 & & Spacer Sleeve & 5×6 DIN1481 & & DIN & \\
+    009  & & 13.63234 & 1 & & Hub & & & & \\
+    010  & & 14.63239 & 1 & & Dowel Pin 5×8 & Rework: 26.66136 & & Maho & \\
+
+    \hline\hline
+
+    \newpage
+
+    \assemblyRow{& & 81.55830 & & 13.70103 & Milling Spindle & & & & }
+    001  & & 12.69999 & 1 & & Milling Spindle & & & Maho & \\
+    002  & & 14.72126 & 2 & & Contact Stone & & & & \\
+    003  & & 26.65547 & 2 & & Hexagon Screw, Inner Hex. & M4×20 DIN912-12.9 & & DIN & \\
+    004  & & 27.67926 & 3 & & Angular Contact Bearing & B71911 E TPA P4 UL & & Kugelfisc & ET- \\
+    005  & X & 81.81680 & 1 & 14.45860 & Ring & Ground & Assembly Group & & \\
+    006  & & 14.45858 & 1 & & Bushing & 65×55×25 & & Maho & \\
+    007  & & 14.45863 & 1 & & Threaded Ring & M55×1 69DUR.X15 & & Maho & \\
+    008  & & 14.29954 & 1 & & Pressure Disc & 4 THROUGH.X0,7 MS & & & \\
+    009  & & 26.57543 & 3 & & Set Screw & M6×6 DIN916-45H & & DIN & \\
+    010  & & 14.45859 & 1 & & Disc & 80×65,3×5 & & Maho & \\
+    011  & & 27.67898 & 1 & & Clamping Head & 95.100.366.3.2 OTT & & OTT &  ET- \\
+    012  & & 14.47213 & 1 & & Labyrinth Ring & & & & \\
+
+    \hline\hline
+
+\end{longtable}
+\end{document}

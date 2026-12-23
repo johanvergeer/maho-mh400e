@@ -367,10 +367,10 @@ The selected tool number \textbf{T}, followed by the complement \textbf{CLEAR}, 
     \iconitem{Press the \textbf{STORE} key.}{store.jpg}
 \end{itemize}
 
-Pressing the \textbf{STORE} key erases the tool service life of the selected tool.  
-The value \textbf{0} is then displayed in the tool service life data list under the selected tool number for:  
-- The preset tool service life \textbf{C},  
-- The current tool service life \textbf{A},  
+Pressing the \textbf{STORE} key erases the tool service life of the selected tool.
+The value \textbf{0} is then displayed in the tool service life data list under the selected tool number for:
+- The preset tool service life \textbf{C},
+- The current tool service life \textbf{A},
 - The remaining tool service life \textbf{R}.
 
 If no further modifications should be made to the tool service life memory:
@@ -402,8 +402,8 @@ Select the operating sub-mode \textbf{EDIT TOOL LIFE} (see section 4.2.1), then:
 
 \vspace{.5cm}
 
-Pressing the \textbf{STORE} key erases the tool service life of \textbf{all tools}.  
-The value \textbf{0} is then displayed in the tool service life data list under all tool numbers for:  
+Pressing the \textbf{STORE} key erases the tool service life of \textbf{all tools}.
+The value \textbf{0} is then displayed in the tool service life data list under all tool numbers for:
 
 \begin{itemize}
     \item The preset tool service life \textbf{C}
@@ -430,7 +430,7 @@ Tool numbers \textbf{T} that are blocked must be \textbf{released} again:
 
 \begin{itemize}
     \item To allow the use of a new tool with the same tool number \textbf{T} after clearing the expired tool service life \textbf{C} of the previous tool and entering the new tool service life for machining.
-    
+
     \item To allow the reuse of the previous tool after its tool service life has expired, following an extension of tool service life \textbf{C} for machining.
 \end{itemize}
 
@@ -474,7 +474,7 @@ Additionally, after being made available, the data of the new original tool must
     \item It is advisable to clear the \textbf{ERROR I11} indicator only after the new original tool has been placed in the tool magazine.
 
     \item Calling a tool number that is blocked because its tool service life \textbf{C} has expired will display the indication \textbf{INTERVENTION T}, followed by the number of the replacement tool, on line 3 of the screen.
-    
+
     \item The replacement tool is changed automatically.
 
     \item Before the tool service life \textbf{C} of the replacement tool expires, the number of the original tool must be \textbf{released} again.
@@ -546,13 +546,13 @@ A spare or replacement tool is used when the original tool is blocked from furth
 
 \textbf{Monitoring the Tool Service Life}, see section 4.2.
 
-A spare tool can be assigned to each original tool.  
+A spare tool can be assigned to each original tool.
 This assignment is made in the list of tool numbers stored in the \textbf{IS} spare tool memory.
 
-If a tool number \textbf{T1 ... T255} in the \textbf{right column} is assigned to a tool number \textbf{T1 ... T255} listed in the \textbf{left column}, the tool number in the right column becomes the spare tool number.  
+If a tool number \textbf{T1 ... T255} in the \textbf{right column} is assigned to a tool number \textbf{T1 ... T255} listed in the \textbf{left column}, the tool number in the right column becomes the spare tool number.
 This tool number is automatically removed from the left column of the list and can no longer be used in the machining program.
 
-Only the original tool numbers from the left column of the spare tool list can be used in the machining program.  
+Only the original tool numbers from the left column of the spare tool list can be used in the machining program.
 All tool numbers in the right column are spare tool numbers.
 
 The tool data of the spare tool in the spare tool list memory \textbf{TM} must be recorded under tool number \textbf{T} of the spare tool.
@@ -563,10 +563,10 @@ The service life \textbf{C} of the spare tool must be recorded in the tool servi
 
 \textbf{Entering the Tool Service Life}, see section 4.2.1.
 
-For machines \textbf{with an automatic tool changer}, it is necessary that spare tools are also available in the tool magazines.  
+For machines \textbf{with an automatic tool changer}, it is necessary that spare tools are also available in the tool magazines.
 If the total number of tools used exceeds the number of magazine slots \textbf{P}, manual tool changes must be performed.
 
-Both tools (the original tool and the spare tool) must be changed automatically using function \textbf{M66}.  
+Both tools (the original tool and the spare tool) must be changed automatically using function \textbf{M66}.
 After the original tool has been automatically changed (function \textbf{M6}), the spare tool \textbf{cannot be changed manually} (function \textbf{M66}).
 
 \newpage

@@ -5,7 +5,7 @@
 \usepackage{graphicx}
 \usepackage{background} % <-- NEW: Add background package
 \usepackage{tikz}
-\usepackage{tcolorbox} 
+\usepackage{tcolorbox}
 \usepackage{titlesec}     % Allows customization of section/chapter titles
 \usepackage{placeins} % Add at the top for FloatBarrier
 
@@ -54,12 +54,12 @@
     \begin{tikzpicture}[remember picture, overlay]
       \node[anchor=north west, inner sep=0] (box) at (0, 0) {
         \begin{tcolorbox}[
-          colframe=black, 
-          colback=white, 
+          colframe=black,
+          colback=white,
           boxrule=0.3mm,
           leftrule=0mm,
           rightrule=0mm,
-          sharp corners, 
+          sharp corners,
           width=\dimexpr\paperwidth-3cm\relax,
           height=1cm
         ]
@@ -139,7 +139,7 @@
     \end{tabular}
 \end{table}
 
-\FloatBarrier 
+\FloatBarrier
 
 \section*{Main Spindle Drive}
 
@@ -528,9 +528,9 @@
 \begin{table}[!h]
     \begin{tabular}{ll}
     D154 & Memory locked \\
-    D155 & Mini-PC: Disk error \\ 
+    D155 & Mini-PC: Disk error \\
     D156 & Mini-PC: Disk is write-protected \\
-    D157 & Mini-PC: Disk is full \\ 
+    D157 & Mini-PC: Disk is full \\
     D158 & Mini-PC: No disk in drive \\
     D159 & Mini-PC: File locked on disk \\
     \end{tabular}
@@ -540,8 +540,8 @@
 
 \begin{table}[!h]
     \begin{tabular}{ll}
-    I01 & Interface not powered \\ 
-    I05 & Interface not powered (Emergency stop from the machine) \\ 
+    I01 & Interface not powered \\
+    I05 & Interface not powered (Emergency stop from the machine) \\
     \end{tabular}
 \end{table}
 
@@ -549,16 +549,16 @@
 
 \begin{table}[!h]
     \begin{tabular}{ll}
-    I10 & Tool breakage detected \\ 
-    I11 & Warning: Tool life exceeded \\ 
-    I12 & Tool life exceeded \\ 
-    I13 & Warning: 1st threshold exceeded (Cutting performance monitoring) \\ 
-    I14 & Tool change of a tool whose 1st threshold was exceeded (Cutting performance monitoring) \\ 
-    I15 & 2nd threshold exceeded (Cutting performance monitoring) \\ 
-    I16 & Takeover signal for tool measurement missing (Tool breakage monitoring) \\ 
-    I17 & The tool measurement value is zero (Tool breakage monitoring) \\ 
-    I18 & Maximum measurement value exceeded (Tool breakage monitoring) \\ 
-    I19 & 2nd measurement value greater than 1st measurement value (Tool breakage monitoring) \\ 
+    I10 & Tool breakage detected \\
+    I11 & Warning: Tool life exceeded \\
+    I12 & Tool life exceeded \\
+    I13 & Warning: 1st threshold exceeded (Cutting performance monitoring) \\
+    I14 & Tool change of a tool whose 1st threshold was exceeded (Cutting performance monitoring) \\
+    I15 & 2nd threshold exceeded (Cutting performance monitoring) \\
+    I16 & Takeover signal for tool measurement missing (Tool breakage monitoring) \\
+    I17 & The tool measurement value is zero (Tool breakage monitoring) \\
+    I18 & Maximum measurement value exceeded (Tool breakage monitoring) \\
+    I19 & 2nd measurement value greater than 1st measurement value (Tool breakage monitoring) \\
     \end{tabular}
 \end{table}
 
@@ -567,11 +567,11 @@
 \begin{table}[!h]
     \begin{tabular}{ll}
     I20 & A call number has already been assigned to this release signal, or the second call \\
-        & number was offered first and then the first call number \\ 
-    I21 & Start of an external program without a call number \\ 
-    I22 & Externally called program is currently being modified \\ 
-    I23 & The call number is not assigned to a program number \\ 
-    I24 & The call number is assigned to a program number that is not in program memory \\ 
+        & number was offered first and then the first call number \\
+    I21 & Start of an external program without a call number \\
+    I22 & Externally called program is currently being modified \\
+    I23 & The call number is not assigned to a program number \\
+    I24 & The call number is assigned to a program number that is not in program memory \\
     \end{tabular}
 \end{table}
 
@@ -579,23 +579,23 @@
 
 \begin{table}[!h]
     \begin{tabular}{ll}
-    I27 & Limit switch tool gripper open/closed both 0-signal \\ 
-    I28 & Number of pallets does not match the value in MC41 \\ 
-    I29 & Feedback for pallet change execution missing \\ 
-    I30 & Limit switch oriented spindle stop on/off both I-signal \\ 
-    I31 & Limit switch tool gripper open/closed both I-signal \\ 
-    I32 & Limit switch tool changer front/rear both I-signal \\ 
-    I33 & Limit switch tool changer left/right both I-signal \\ 
-    I34 & Tool clamp released \\ 
-    I35 & Input (inverted) spindle and feed hold 0-signal \\ 
-    I36 & Cabin window not closed outside M60 \\ 
-    I37 & Limit switch cabin window open/closed both I-signal \\ 
-    I38 & Program start and no pallet on the table \\ 
-    I39 & Limit switch pallet clamping clamped/released both I-signal \\ 
-    I40 & Limit switch pallet changer inside/outside both I-signal \\ 
-    I41 & Pallet changer not outside outside M60 \\ 
-    I42 & NC start although swivel milling cycle is not completed \\ 
-    I43 & Limit switch swivel milling head gear setting horizontal/vertical both I-signal \\ 
+    I27 & Limit switch tool gripper open/closed both 0-signal \\
+    I28 & Number of pallets does not match the value in MC41 \\
+    I29 & Feedback for pallet change execution missing \\
+    I30 & Limit switch oriented spindle stop on/off both I-signal \\
+    I31 & Limit switch tool gripper open/closed both I-signal \\
+    I32 & Limit switch tool changer front/rear both I-signal \\
+    I33 & Limit switch tool changer left/right both I-signal \\
+    I34 & Tool clamp released \\
+    I35 & Input (inverted) spindle and feed hold 0-signal \\
+    I36 & Cabin window not closed outside M60 \\
+    I37 & Limit switch cabin window open/closed both I-signal \\
+    I38 & Program start and no pallet on the table \\
+    I39 & Limit switch pallet clamping clamped/released both I-signal \\
+    I40 & Limit switch pallet changer inside/outside both I-signal \\
+    I41 & Pallet changer not outside outside M60 \\
+    I42 & NC start although swivel milling cycle is not completed \\
+    I43 & Limit switch swivel milling head gear setting horizontal/vertical both I-signal \\
     I44 & Limit switch swivel milling head indexing open/close both I-signal \\
     I45 & No read enable from IPC or internal from NC \\
     \end{tabular}

@@ -10,3 +10,13 @@ __pycache__/
 .kotlin/
 build/
 .vscode/
+
+# LaTeX build files. The PDFs are built from the sources.
+manuals/**/*.aux
+manuals/**/*.fdb_latexmk
+manuals/**/*.fls
+manuals/**/*.log
+manuals/**/*.out
+manuals/**/*.pdf
+manuals/**/*.synctex.gz
+manuals/**/*.toc

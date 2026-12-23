@@ -1,0 +1,150 @@
+\documentclass[openany,11pt]{book}
+
+\usepackage{multicol}
+\usepackage{graphicx}       % For including images
+\usepackage{fancyhdr}       % For customizing headers and footers
+\usepackage{titlesec}       % For formatting section and chapter titles
+\usepackage{textcase}       % For text case transformations
+\usepackage{ulem}           % For underlining and strikeout text
+\usepackage{tcolorbox}      % For creating colored/text-boxes
+\usepackage{courier}        % For using Courier as a font
+\usepackage[bottom=2.5cm, left=2.5cm, right=1.5cm]{geometry} % Set general page margins
+\usepackage{etoolbox}       % For resetting counters
+\usepackage[ngerman, english, dutch]{babel}
+\usepackage{iflang}
+\usepackage{enumitem}
+\usepackage{subcaption}
+\usepackage{makecell}
+\usepackage{mdframed}
+\usepackage{amsmath}
+\usepackage{csquotes}
+\usepackage{float}
+\usepackage{adjustbox}
+\usepackage[absolute,overlay]{textpos}
+\usepackage{changepage}
+\usepackage{tabularx}
+\usepackage{perpage}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usepackage{everypage}
+\usepackage{afterpage}
+
+\renewcommand{\familydefault}{\sfdefault}
+\graphicspath{{./}{./images/}} % Define paths for images
+
+% ============= HEADER CONFIG =============
+\setlength{\topmargin}{-7cm}      % Move content block closer to the top
+\setlength{\headsep}{10pt}        % Space between the header and content
+\setlength{\columnsep}{1.2cm}
+
+\pagestyle{fancy}
+\fancyhf{} % Clear all header/footer fields
+
+% Page number bottom left on even pages, bottom right on odd pages
+\fancyfoot[LE,RO]{\thepage}
+
+% Optional: remove header line
+% \renewcommand{\headrulewidth}{0pt}
+
+% ========== CHAPTER FORMATTING ==========
+\titleformat{\chapter}[block]{\normalfont\Large\bfseries}{}{0pt}{\chapterTitleStyle}
+\titlespacing*{\chapter}{0pt}{110pt}{10pt}
+\newcommand{\chapterTitleStyle}[1]{%
+  \MakeUppercase{\thechapter. #1}%
+  \vspace{-.5\baselineskip}
+}
+\setcounter{chapter}{0} % Start chapter numbering at 0
+
+% =========== CUSTOM COMMANDS =============
+\newcommand{\manualheader}[1]{\vspace{.5cm}\noindent\textbf{\large #1}\vspace{0cm}}
+
+\newcommand{\manualfigure}[3]{
+  \begin{figure}[H]
+    \fbox{\includegraphics[width=\linewidth]{#1}}
+    \caption{#2}
+    \label{fig:#3}
+  \end{figure}
+}
+
+\begin{document}
+
+\chapter{General Information}
+
+\begin{multicols}{2}
+
+The INDRAMAT thyristor power amplifier 3 TRM 2 is an extremely compact, two-pulse DC power converter specifically designed for three-axis drive systems. With the help of armature circuit control, both motoring and regenerative braking are possible in four-quadrant operation.
+
+It is particularly suited for operating INDRAMAT permanent magnet DC servo motors.
+
+The unit is built in a compact cassette-style enclosure with IP00 protection for installation inside a control cabinet. The control characteristics comply with VDI Guideline 3422.
+
+Different versions are available depending on the line voltage (see technical data 3TRM2, technical documentation).
+
+The main components of the 3TRM2 are described below:
+
+\manualheader{Power Supply}
+
+The central power supply provides the supply voltages for internal and external loads (see Chapter~\ref{sec:netzteil}).
+
+\manualheader{Control Section}
+
+This mainly consists of:
+\begin{itemize}
+  \item Speed controller (see Chapter~\ref{sec:speed-controller})
+  \item Speed-dependent firing angle limiter (see Chapter~\ref{sec:firing-limiter})
+\end{itemize}
+
+\manualheader{Additional Options}
+
+\begin{itemize}
+  \item Linearization network (see Chapter 2.4)
+  \item Summing amplifier (see Chapter 2.5)
+  \item Dynamic current limiting (see Chapter 2.8)
+  \item Programming module \texttt{TSS4} or \texttt{TSS11} (see Chapter 2.15)
+\end{itemize}
+
+\manualheader{Control Set}
+
+Consists of the pulse generator components, the pulse amplifier stages, and the pulse transformer (see Chapter 2.6).
+
+\manualheader{Power Section}
+
+Made up of the power thyristors with heatsink.
+
+The standard setup for a 3-axis drive package consists of (see Figure~\ref{fig:connection-3-transformers} and connection diagram 3TRM2 in the technical documentation):
+\begin{enumerate}
+  \item Thyristor amplifier 3TRM2
+  \item Three single-phase isolation transformers \texttt{ETT} to supply the power section
+  \item Chokes for armature smoothing
+  \item INDRAMAT DC servo motors \texttt{MDC}
+\end{enumerate}
+
+In special cases, it's also possible to use a single isolation transformer for 3 axes (see Figure~\ref{fig:connection-1-transformer} and connection diagram 3TRM2 [3 servo drives, 1 power transformer] in the technical documentation).
+
+The following descriptions assume that the connected DC motors are permanent magnet types and refer exclusively to INDRAMAT permanent magnet DC servo motors.
+
+\end{multicols}
+
+\begin{samepage}
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\linewidth}
+      \centering
+      \fbox{\includegraphics[width=\linewidth]{1a.jpg}}
+      \caption{Connection diagram for 3 drive axes with 3 single-phase isolation transformers ETT}
+      \label{fig:connection-3-transformers}
+    \end{subfigure}
+    \hspace{0.04\linewidth}
+    \begin{subfigure}[t]{0.3\linewidth}
+      \centering
+      \fbox{\includegraphics[width=\linewidth]{1b.jpg}}
+      \caption{Connection diagram for 3 drive axes with 1 single-phase isolation transformer ETT}
+      \label{fig:connection-1-transformer}
+    \end{subfigure}
+  \end{figure}
+\end{samepage}
+
+\clearpage
+\end{document}

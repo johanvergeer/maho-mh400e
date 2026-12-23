@@ -2,7 +2,7 @@
 
 \section{Searching for the Program and Block for Machining \\ the Workpiece (PROGRAM/BLOCK SEARCH)}
 
-To execute a program, the program to be run must be an \textbf{active program}.  
+To execute a program, the program to be run must be an \textbf{active program}.
 It must be displayed on \textbf{line 1} of the screen and positioned at the top of the program number list in the main program memory.
 
 \subsection{Searching for the Program for Machining the Workpiece}
@@ -75,10 +75,10 @@ The entered program number \textbf{N} appears on \textbf{line 21} of the screen.
 
 \vspace{.5cm}
 
-The search process runs while the \textbf{BUSY} indication is displayed on \textbf{line 1} of the screen.  
+The search process runs while the \textbf{BUSY} indication is displayed on \textbf{line 1} of the screen.
 Once the search process is completed, the first blocks of the found program appear on the screen.
 
-At the same time, the program number \textbf{N} of the located program is displayed on \textbf{line 2} of the screen.  
+At the same time, the program number \textbf{N} of the located program is displayed on \textbf{line 2} of the screen.
 This is the active main program that can now be executed.
 
 \notes
@@ -119,7 +119,7 @@ There are \textbf{two possibilities} for searching the block:
     \iconitem{Press the \textbf{SEARCH} key to start the search process.}{search.jpg}
 \end{itemize}
 
-The search procedure runs while the \textbf{BUSY} indication is displayed on \textbf{line 1} of the screen.  
+The search procedure runs while the \textbf{BUSY} indication is displayed on \textbf{line 1} of the screen.
 After the search process is completed, the block number \textbf{N} of the located block appears on \textbf{line 1} of the screen.
 
 Once the block for machining is found:
@@ -134,7 +134,7 @@ Once the block for machining is found:
 
 It is always useful to use the \textbf{second search option} if the block number \textbf{N} being searched is beyond the section displayed on the screen.
 
-The search for masked blocks (see section \textbf{3.8}) is performed in the same way as the search for normal blocks.  
+The search for masked blocks (see section \textbf{3.8}) is performed in the same way as the search for normal blocks.
 The number \textbf{/N} of the masked block being searched must be entered \textbf{without} the slash \texttt{/}.
 
 \newpage
@@ -199,15 +199,15 @@ The machining of the workpiece can now begin.
 
 \notes
 
-If subprograms are nested, the block using function \textbf{G22} must be searched and executed within each individual subprogram, following the previously described procedure.  
-This allows branching to the next subprogram until the desired nesting level is reached.  
+If subprograms are nested, the block using function \textbf{G22} must be searched and executed within each individual subprogram, following the previously described procedure.
+This allows branching to the next subprogram until the desired nesting level is reached.
 After that, it is necessary to search within the subprogram for the block where machining of the workpiece should begin.
 
-If repetitive sections are nested, the block using function \textbf{G14} must be searched and executed within each individual repetitive section, following the previously described procedure.  
-This ensures that branching occurs correctly to the next repetition level until the required nesting depth is reached.  
+If repetitive sections are nested, the block using function \textbf{G14} must be searched and executed within each individual repetitive section, following the previously described procedure.
+This ensures that branching occurs correctly to the next repetition level until the required nesting depth is reached.
 After that, the block where machining of the workpiece should begin must be searched within the repetitive section.
 
-If multiple repetitions of a part are required, after searching and executing a block using function \textbf{G14}, the last block of the repetitive section must be searched and executed until the required number of repetitions is reached.  
+If multiple repetitions of a part are required, after searching and executing a block using function \textbf{G14}, the last block of the repetitive section must be searched and executed until the required number of repetitions is reached.
 After that, it is necessary to search within the repetitive section for the block where machining of the workpiece should begin.
 
 \section{Skipping Maskable Blocks}
@@ -256,10 +256,10 @@ i.e.: block by block
 
 In this mode, each block of the part program is executed \textbf{one at a time}.
 
-\textbf{At the end of each block}, the \textbf{START} key must be pressed again to execute the next block of the program.  
+\textbf{At the end of each block}, the \textbf{START} key must be pressed again to execute the next block of the program.
 If a fixed cycle execution is programmed within a block, the \textbf{START} key must be pressed \textbf{again after each cycle execution}.
 
-Program execution with individual block processing is mainly used when machining \textbf{the first workpiece}.  
+Program execution with individual block processing is mainly used when machining \textbf{the first workpiece}.
 It allows precise verification of each program step and provides the ability to further adjust machining operations according to actual technological parameters.
 
 Processing individual blocks makes it possible to detect errors that might not naturally be noticed during program debugging.
@@ -268,11 +268,11 @@ Individual block execution can be interrupted at any time by pressing the stop k
 
 Resuming an interrupted program execution is done by pressing the \textbf{START} key again.
 
-\textbf{Feed rate adjustment:}  
-The programmed feed rate can be adjusted within a range of \textbf{0 to 150\%},  
+\textbf{Feed rate adjustment:}
+The programmed feed rate can be adjusted within a range of \textbf{0 to 150\%},
 and the programmed rapid traverse rate can be modified within a range of \textbf{0 to 100\%} using intervention keys affecting the feed rate.
 
-\textbf{Spindle speed adjustment:}  
+\textbf{Spindle speed adjustment:}
 The programmed spindle speed can be adjusted within a range of \textbf{80 to 120\%} in steps of \textbf{5\%} using the spindle speed correction keys \textbf{+} and \textbf{-}.
 \newpage
 \procedure
@@ -305,16 +305,16 @@ In the program section displayed on the screen, the cursor is positioned in fron
 
 The procedure repeats.
 
-At the end of the execution of the last block of the program, an automatic return to the start of the program occurs.  
+At the end of the execution of the last block of the program, an automatic return to the start of the program occurs.
 The cursor is once again positioned on the program block number \textbf{N}.
 
 \notes
 
-It is possible to switch at any time from the \textbf{"program execution with individual block processing"} mode  
+It is possible to switch at any time from the \textbf{"program execution with individual block processing"} mode
 to the \textbf{"automatic program execution"} mode.
 
-Pressing the \textbf{AUTO} key causes the \textbf{AUTO} signal to appear on \textbf{line 3} of the screen,  
-indicating that automatic program execution has been selected. The current block is executed up to its end  
+Pressing the \textbf{AUTO} key causes the \textbf{AUTO} signal to appear on \textbf{line 3} of the screen,
+indicating that automatic program execution has been selected. The current block is executed up to its end
 according to the previously used execution mode. After that, the machine stops.
 
 Pressing the \textbf{START} key again restarts the machine and continues execution according to the automatic program mode.
@@ -333,11 +333,11 @@ Automatic program execution can be interrupted at any time by pressing the stop 
 
 To resume an interrupted program execution, press the \textbf{START} key again.
 
-\textbf{Feed rate adjustment:}  
-The programmed feed rate can be adjusted within a range of \textbf{0 to 150\%},  
+\textbf{Feed rate adjustment:}
+The programmed feed rate can be adjusted within a range of \textbf{0 to 150\%},
 and the programmed rapid traverse rate can be modified within a range of \textbf{0 to 100\%} using intervention keys affecting the feed rate.
 
-\textbf{Spindle speed adjustment:}  
+\textbf{Spindle speed adjustment:}
 The programmed spindle speed can be adjusted within a range of \textbf{80 to 120\%} in steps of \textbf{5\%} using the spindle speed correction keys.
 
 \procedure
@@ -364,28 +364,28 @@ After executing each block, the block number \textbf{N} of the next block appear
 
 In the displayed program section, the cursor always moves to the block number indicated on \textbf{line 2} of the screen.
 
-After executing the \textbf{last} block of the program, an automatic return to the start of the program occurs.  
+After executing the \textbf{last} block of the program, an automatic return to the start of the program occurs.
 The cursor is once again positioned on the block number \textbf{N} of the program.
 
 \notes
 
-It is possible to switch at any time from the \textbf{"automatic program execution"} mode  
+It is possible to switch at any time from the \textbf{"automatic program execution"} mode
 to the \textbf{"program execution with individual block processing"} mode.
 
-Pressing the \textbf{SINGLE} key causes the \textbf{SINGLE} signal to appear on \textbf{line 3} of the screen,  
-indicating that individual block processing mode has been selected.  
-The current block is executed to completion according to the previously used execution mode.  
+Pressing the \textbf{SINGLE} key causes the \textbf{SINGLE} signal to appear on \textbf{line 3} of the screen,
+indicating that individual block processing mode has been selected.
+The current block is executed to completion according to the previously used execution mode.
 After that, the machine stops.
 
-Pressing the \textbf{START} key again restarts the machine and continues execution  
+Pressing the \textbf{START} key again restarts the machine and continues execution
 according to the program with individual block processing.
 
 In case of \textbf{error signals}, the procedure described in section \textbf{2.1} must be followed.
 
 \section{Programmed Stop}
 
-A block with a programmed stop (\textbf{M0}) is executed until completion.  
-Executing this block interrupts the program.  
+A block with a programmed stop (\textbf{M0}) is executed until completion.
+Executing this block interrupts the program.
 The feed drive mechanisms and the main drive system are deactivated.
 
 The \textbf{M00} signal, displayed in an inverted manner, appears on \textbf{line 3} of the screen.
@@ -396,7 +396,7 @@ The \textbf{M00} signal then disappears from \textbf{line 3} of the screen.
 \newpage
 \section{Manual Tool Change}
 
-On machines \textbf{without an automatic tool changer}, when executing a block with a tool change instruction (\textbf{M6} or \textbf{M66}),  
+On machines \textbf{without an automatic tool changer}, when executing a block with a tool change instruction (\textbf{M6} or \textbf{M66}),
 program execution is interrupted so the tool can be changed \textbf{manually}.
 
 The \textbf{INTERVENTION T} signal, followed by the tool number to be inserted into the spindle, appears on \textbf{line 3} of the screen (displayed in an inverted manner).
@@ -407,7 +407,7 @@ The \textbf{INTERVENTION T} signal, followed by the tool number to be inserted i
 
 Pressing this key automatically releases the tool.
 
-The number of the tool to be removed from the spindle is displayed on \textbf{line 14} of the screen,  
+The number of the tool to be removed from the spindle is displayed on \textbf{line 14} of the screen,
 to the right of the address letter \textbf{I}, shown in an inverted manner.
 
 \begin{itemize}
@@ -419,7 +419,7 @@ to the right of the address letter \textbf{I}, shown in an inverted manner.
     \iconitem{Press the \textbf{TOOL UNCL} key.}{tool_uncl.jpg}
 \end{itemize}
 
-The automatic clamping device secures the tool,  
+The automatic clamping device secures the tool,
 and the address letter \textbf{T} displayed on \textbf{line 14} of the screen \textbf{is no longer shown in inverted format}.
 
 \begin{itemize}
@@ -434,14 +434,14 @@ The tool number \textbf{I} of the tool mounted in the spindle is now displayed o
 
 \notes
 
-For machines with an automatic tool changer, when executing a block with the tool change instruction \textbf{M6},  
+For machines with an automatic tool changer, when executing a block with the tool change instruction \textbf{M6},
 no program interruption occurs. The tool is automatically changed after automatic retraction into the tool change position.
 
 \newpage
 
 \section{Program Interruption and Stop}
 
-In \textbf{TEACH IN}, \textbf{SINGLE}, and \textbf{AUTO} operation modes,  
+In \textbf{TEACH IN}, \textbf{SINGLE}, and \textbf{AUTO} operation modes,
 program execution can be interrupted and stopped at any time.
 
 \subsection{Program Interruption}
@@ -476,45 +476,45 @@ Pressing the corresponding key updates the screen to display the selected operat
 
 The \textbf{INTERVENTION} signal disappears from \textbf{line 3} of the screen.
 
-The axes first move automatically to the position that was reached at the time of program interruption.  
+The axes first move automatically to the position that was reached at the time of program interruption.
 After this \textbf{repositioning}, program execution resumes.
 
 \notes
 
-Pressing the \textbf{MANUAL} key during program execution causes the \textbf{MANUAL} signal to appear on \textbf{line 3} of the screen,  
-indicating that manual control has been selected.  
+Pressing the \textbf{MANUAL} key during program execution causes the \textbf{MANUAL} signal to appear on \textbf{line 3} of the screen,
+indicating that manual control has been selected.
 The current program block is executed to completion before the program is interrupted for manual operation.
 
 An interrupted program can also be resumed by following the procedure described in \textbf{section 7.7.2}.
 
 \subsection{Automatic Repositioning and Repetition of an Interrupted Block (REPOS)}
 
-Resuming an interrupted program in \textbf{REPOS} mode first triggers automatic repositioning with linear docking to the position on the workpiece  
-that was reached at the beginning of the interrupted block.  
+Resuming an interrupted program in \textbf{REPOS} mode first triggers automatic repositioning with linear docking to the position on the workpiece
+that was reached at the beginning of the interrupted block.
 Once repositioning is completed, the interrupted block is repeated \textbf{from the beginning of the block}.
 
-The \textbf{REPOS} sub-mode is used when a block that has not yet been executed to completion  
+The \textbf{REPOS} sub-mode is used when a block that has not yet been executed to completion
 must be repeated with a movement instruction without requiring prior modifications to the program.
 
 \newpage
 
-For example, if during the measurement of the workpiece a minimal excess thickness is detected on the contour,  
-this excess thickness can be removed with a second pass by repeating the milling operation along the contour of the workpiece  
-without modifying the program and simultaneously adjusting the programmed feed rate  
-using the intervention keys that affect the feed rate or the programmed spindle speed  
+For example, if during the measurement of the workpiece a minimal excess thickness is detected on the contour,
+this excess thickness can be removed with a second pass by repeating the milling operation along the contour of the workpiece
+without modifying the program and simultaneously adjusting the programmed feed rate
+using the intervention keys that affect the feed rate or the programmed spindle speed
 using the intervention keys that affect the spindle rotation speed.
 
 If necessary, a program modification can be made after the completion of the workpiece machining.
 
 \procedure
 
-The program was interrupted by pressing the stop key for feed movement  
+The program was interrupted by pressing the stop key for feed movement
 or the stop key for the lead screw and the main spindle feed.
 
 The program interruption is displayed by the \textbf{INTERVENTION} signal on \textbf{line 3} of the screen.
 
-Before selecting the \textbf{REPOS} sub-mode, it may be necessary to take \textbf{precautionary measures}  
-to \textbf{avoid collisions}, as the starting position of the interrupted block  
+Before selecting the \textbf{REPOS} sub-mode, it may be necessary to take \textbf{precautionary measures}
+to \textbf{avoid collisions}, as the starting position of the interrupted block
 is \textbf{linearly approached} during automatic repositioning.
 
 \begin{itemize}
@@ -531,7 +531,7 @@ The program's sub-mode menu appears on the visualization screen:
     \item Enter the digit \textbf{2} on the numeric keypad to select \textbf{REPOS}.
 \end{itemize}
 
-The \textbf{REPOS} signal, displayed in an inverted manner on \textbf{line 3} of the screen,  
+The \textbf{REPOS} signal, displayed in an inverted manner on \textbf{line 3} of the screen,
 indicates that the \textbf{REPOS} sub-mode has been selected.
 
 \begin{itemize}
@@ -544,17 +544,17 @@ The \textbf{REPOS} signal disappears from \textbf{line 3} of the screen.
 
 \subsection{Stopping a Fixed Cycle (CLEAR CYCLE)}
 
-In \textbf{TEACH IN}, \textbf{SINGLE}, and \textbf{AUTO} modes,  
+In \textbf{TEACH IN}, \textbf{SINGLE}, and \textbf{AUTO} modes,
 a selected fixed cycle with function \textbf{G79} can be stopped at any time.
 
 \procedure
 
 \begin{itemize}
-    \iconitem{Press the stop button for the feed movement or  
+    \iconitem{Press the stop button for the feed movement or
     the stop button for the lead screw and spindle feed.}{stop_feed.jpg, advance_stop_and_work_spindle.jpg}
 \end{itemize}
 
-The machine stops, and the fixed cycle interruption is displayed  
+The machine stops, and the fixed cycle interruption is displayed
 on \textbf{line 3} of the screen with the message \textbf{INTERVENTION CYCLE}.
 
 \begin{itemize}
@@ -571,7 +571,7 @@ The screen displays the menu of program sub-modes:
     \item Enter the number \textbf{1} on the numeric keypad to select \textbf{CLEAR CYCLE}.
 \end{itemize}
 
-The \textbf{CLEAR CYCLE} message, displayed on \textbf{line 3} of the screen,  
+The \textbf{CLEAR CYCLE} message, displayed on \textbf{line 3} of the screen,
 indicates that the interrupted fixed cycle must be canceled by pressing the \textbf{START} button.
 
 \begin{itemize}
@@ -580,7 +580,7 @@ indicates that the interrupted fixed cycle must be canceled by pressing the \tex
 
 The cycle is stopped.
 
-The tool is retracted to a position where it is above the workpiece surface,  
+The tool is retracted to a position where it is above the workpiece surface,
 with the programmed safety distance.
 
 After stopping the fixed cycle, modifications can be made within the program.
