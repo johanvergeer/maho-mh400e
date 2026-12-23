@@ -17,6 +17,8 @@ dev = [
 constraint-dependencies = [
   "typer>=0.27.3",
 ]
+# Kotlin, built by Gradle.
+workspace.exclude = [ "libs/mechanics" ]
 workspace.members = [ "apps/*", "libs/*" ]
 
 [tool.ruff]
