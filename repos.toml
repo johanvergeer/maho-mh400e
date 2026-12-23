@@ -1,0 +1,14 @@
+# Related repositories, expected in the parent folder of this one.
+# required = false: reference material, fine to leave out.
+
+[linuxcnc-config]
+dir = "maho-mh400e-config"
+url = "https://github.com/johanvergeer/maho-mh400e-config"
+purpose = "LinuxCNC configuration, HAL files and gearbox component"
+required = true
+
+[gearbox-upstream]
+dir = "mh400e-linuxcnc"
+url = "https://github.com/jin-eld/mh400e-linuxcnc"
+purpose = "Gearbox component by another author, for reference"
+required = false

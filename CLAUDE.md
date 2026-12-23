@@ -1,0 +1,77 @@
+# Maho MH400E retrofit
+
+The hub for the retrofit. It replaces scattered copies, so every fact has **one owner** here:
+link to the owner instead of repeating it.
+
+## Language
+
+Write everything in this repo in English, including commits and issues. The user chats in Dutch,
+English or a mix. Quote a Dutch or German term from a manual or nameplate as it is, and add the
+English term.
+
+## Asking first
+
+- Show new or changed content and get approval before you commit it.
+- Ask for every deletion separately, naming what goes. Approval for a list of moves does not
+  cover deletions.
+
+## Git
+
+- Use Conventional Commits, with the domain as scope where it fits:
+  `docs(electrical): add wire color ADR`.
+- Commit directly to `main`. Create a branch only when the user calls the work an experiment.
+- Stage new files before you run `prek`: it skips untracked files.
+
+## Fit to publish
+
+The repo is private now and will go public, history included. Prices, contacts, quotes and
+personal data belong in `private/` in the data folder, which has its own `index.toml`. Before each
+commit, read the staged diff for them: `repo-guard publishable` only catches patterns.
+
+## Domains
+
+`electrical` (with the control cabinet and safety), `mechanical`, `calculations` and `manuals`.
+Each keeps its own `GLOSSARY.md`, `docs/adr/` and `docs/findings/`, created when there is something
+to put in them. Decisions that cross domains go in the root `docs/adr/`.
+
+- Before researching a question or opening a PDF, search `docs/findings/`.
+- Open questions are GitHub issues. The answer becomes a finding, with source and page number.
+
+## Code
+
+- Code lives in `apps/` and `libs/`; domain folders hold data and docs.
+- Set third-party versions in the root `pyproject.toml` (`constraint-dependencies`). Members list
+  the bare package name.
+- Build command line tools with Typer. Give each purpose its own app, named after what it does.
+
+## Data folder
+
+Files there are originals: leave them unedited, and give a new version a new name. Many are
+online-only in Dropbox, so reading or hashing one downloads it. Do that per file, not for a tree.
+
+## Related repos
+
+`repos.toml` lists them. Each sits in the parent folder of the main checkout, also when you work in
+a git worktree. When you need one that is missing, report it with its `git clone` command.
+
+## Electrical schematic
+
+The SolidWorks Electrical export of 2025-12-29 is leading and frozen, because there is no licence
+at the moment. Record every deviation in `electrical/changes.md`.
+
+## Axis names
+
+**Z is the vertical axis** in this project. The original Maho documentation calls that axis Y, and
+so may any older source. Establish which naming a source uses before you rely on a bare Y or Z, and
+write "vertical axis" or "cross axis" where it could be misread.
+
+## Safety
+
+A safety decision becomes `accepted` with all three:
+
+1. a source with page number: a standard or the manufacturer's manual;
+2. the user's approval, after you actively searched for ways it can fail;
+3. a described test on the machine.
+
+The user may overrule this. Push back when that cuts a corner, then record the reason and use the
+status `accepted with risk`.

@@ -1,0 +1,125 @@
+# Virtual workspace root: no [project] table, nothing is installed from here.
+[dependency-groups]
+# Shared dev tooling, installed by `uv sync` at the root.
+dev = [
+  "pyproject-fmt>=2.30.3",
+  "pytest>=9.1.1",
+  "ruff>=0.17",
+  "rumdl>=0.2.79",
+  "ty>=0.0.87",
+]
+
+[tool.uv]
+# Single place for third-party versions. Members list only the package name;
+# uv applies these constraints when resolving the whole workspace.
+# Rule: lower bound only, uv.lock provides reproducibility. An upper bound needs a comment
+# giving the reason, for example a known break.
+constraint-dependencies = [
+  "typer>=0.27.3",
+]
+workspace.members = [ "apps/*", "libs/*" ]
+
+[tool.ruff]
+line-length = 120
+# Workspace members are first party, including the libs that apps import.
+src = [ "apps/*/src", "apps/*/tests", "libs/*/src", "libs/*/tests" ]
+# Group violations by containing file.
+output-format = "grouped"
+format.docstring-code-format = true
+lint.select = [
+  # See https://docs.astral.sh/ruff/rules/
+  "A",      # catch builtin shadowing
+  "ANN",    # type annotations
+  "ARG",    # unused arguments
+  "B",      # catch common bugs
+  "BLE",    # catch too broad exception
+  "C4",     # unnecessary things in/with comprehensions
+  "C90",    # McCabe
+  "C901",   # complexity check
+  "D101",   # public classes
+  "D102",   # public methods
+  "D103",   # public functions
+  "D200",   # one-line docstrings should stay one line
+  "D205",   # blank line after summary
+  "D403",   # capitalized first word
+  "D405",   # capitalized section names
+  "D415",   # terminal punctuation
+  "D417",   # documented parameters
+  "D419",   # non-empty docstrings
+  "DTZ",    # datetime good practice
+  "E",      # Default, pyflake
+  "EM",     # Better exception messages
+  "ERA",    # outcommented code checker
+  "F",      # Default, pyflake
+  "FURB",   # modernize
+  "I",      # isort
+  "N",      # pep8
+  "PD",     # pandas things
+  "PERF",   # performance things
+  "PIE",    # unnecessary args/code for some well known code
+  "PIE790", # no unnecessary ellipsis
+  "PL",     # Pylint (a subset thereof)
+  "PT",     # pytest linting
+  "PTH",    # use pathlib instead of os & co
+  "RUF",    # RUF rules
+  "S",      # bandit (aka. security)
+  "SIM",    # simplify code
+  "TD",     # Proper TODO's
+  "UP",     # check syntax upgrades
+  "W",      # warning
+]
+lint.ignore = [
+  "EM101",   # Allow string literals in exceptions
+  "EM102",   # Allow f-strings in exceptions
+  "PLC0415", # pylint import not at top of file. Ruff is more lenient and practical about it.
+  "PLC1901", # compare to "" is valid to avoid None
+  "PLR6301", # could be a function, class method, or static method
+  "S404",    # subprocess is how we call git
+  "S603",    # same: arguments come from our own code
+  "S607",    # same: git comes from PATH
+  "TD002",   # We don't need TODO authors
+]
+lint.per-file-ignores."**/tests/**" = [
+  # we still want ruff there, but some errors are really not relevant.
+  "assert",                        # assert in tests is OK
+  "assignment-in-assert",          # allow walrus in assert
+  "D",                             # No documentation for tests
+  "float-equality-comparison",     # allow checking equality to a float in tests (if it passes once, it always will)
+  "import-private-name",           # importing private attributes is OK in tests
+  "invalid-class-name",
+  "magic-value-comparison",        # magic comparison
+  "no-self-use",                   # tmp
+  "too-many-arguments",            # test functions can have many arguments
+  "too-many-positional-arguments", # test functions can have many positional arguments as well
+  "too-many-public-methods",       # test classes can have many methods
+  "unused-function-argument",      # unused function arguments (mocks!)
+  "unused-method-argument",        # unused method arguments (mocks!)
+  "useless-expression",            # useless attribute access - valid inside pytest.raises
+]
+lint.flake8-annotations.allow-star-arg-any = true  # *args and **kwargs are allowed to be Any
+lint.flake8-annotations.suppress-dummy-args = true  # do not type _ arguments/variables
+lint.flake8-annotations.suppress-none-returning = true  # do not require annotation if None is returned/there is no return
+lint.pydocstyle.convention = "google"
+lint.pylint.max-args = 7  # the default of 5 is a bit limiting. 7 should be enough for nearly all cases
+lint.preview = true  # Enables future not-yet-official rules.
+
+[tool.ty]
+src.include = [ "apps" ]
+environment.python-version = "3.14"
+terminal.error-on-warning = true
+
+[tool.pytest]
+addopts = [
+  "--import-mode=importlib", # members may reuse test file names
+  "--strict-config",
+  "--strict-markers",
+]
+filterwarnings = [ "error" ]
+minversion = "9.0"
+# Every member keeps its tests next to its code, in <member>/tests.
+testpaths = [ "apps/*/tests", "libs/*/tests" ]
+xfail_strict = true
+
+[tool.rumdl]
+global.exclude = [ ".venv" ]
+MD013.line-length = 100
