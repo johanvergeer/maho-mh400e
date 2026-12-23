@@ -34,7 +34,8 @@ commit, read the staged diff for them: `repo-guard publishable` only catches pat
 Each keeps its own `GLOSSARY.md`, `docs/adr/` and `docs/findings/`, created when there is something
 to put in them. Decisions that cross domains go in the root `docs/adr/`.
 
-Before researching a question or opening a PDF, search `docs/findings/`.
+Before researching a question or opening a PDF, search `docs/findings/`. Write or correct a finding
+with the `finding` skill.
 
 ## Where a point goes
 
@@ -46,6 +47,9 @@ What we know about it decides the place, without exceptions:
 | Worked out, with source and page number | `docs/findings/`        |
 | Chosen, and why                         | ADR in `docs/adr/`      |
 | The schematic must differ               | `electrical/changes.md` |
+| What a term means                       | `GLOSSARY.md`           |
+
+Correct a finding in place when it is wrong. Replace an ADR with a new one when the choice changes.
 
 A point moves down the table as it gets clearer, and skips the rows it does not need. Link to the
 issue instead of repeating its questions. Close an issue with a link to where the answer is.
@@ -64,6 +68,10 @@ domain label and `question` or `task`. Add `safety` or `at-machine` where it app
 - Build command line tools with Typer. Give each purpose its own app, named after what it does.
 
 ## Data folder
+
+`data/index.toml` lists every file and folder there that this repo refers to. When you add a
+reference, add its entry in the same commit, and refer to it by its ID, such as `manuals.scans`.
+Before each commit, check the staged diff for references without an entry.
 
 Files there are originals: leave them unedited, and give a new version a new name. Many are
 online-only in Dropbox, so reading or hashing one downloads it. Do that per file, not for a tree.

@@ -14,7 +14,8 @@ English translations of the original manuals of the Maho MH400E, in LaTeX.
 | `assemblies`                 | Main assembly structure and parts lists    | Started, not complete       |
 | `indramat`                   | Indramat 3TRM2 servo amplifier             | Started, first chapter only |
 
-The scans are in the data folder, in `manuals/` under the same folder names. It also has the original
+The scans are in the data folder (`manuals.scans` in [`data/index.toml`](../data/index.toml)), under
+the same folder names. It also has the original
 electrical schematic (`electrics`) and a Dutch Philips 432 manual, which have no translation here.
 
 The manuals still call the vertical axis Y, like the originals. In this project it is Z:

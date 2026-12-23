@@ -17,3 +17,18 @@ index = "private/index.toml"
 path = "exports/solidworks-electrical"
 description = "SolidWorks Electrical export: PDF, DWG, CSV reports and project backup"
 # current = "2025-12-29_1526"
+
+# Folders with originals. The files in them are found by browsing.
+
+[manuals.scans]
+path = "manuals"
+description = "Scans of the original manuals, one folder per manual, named as in `manuals/` in this repo"
+
+[suppliers.documents]
+path = "suppliers"
+description = "Data sheets, drawings and software of parts, one folder per manufacturer"
+
+[manuals.original-schematic]
+path = "manuals/electrics/electrics_manual.pdf"
+sha256 = "3dd4f79b5f49f95288c3347b81f2f39900137c5bf60da1527f4a23bfa1b552b9"
+description = "Original Maho schematic E-5295 (1986), with parts list, machine constants and error codes"

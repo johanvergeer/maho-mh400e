@@ -5,8 +5,8 @@ description: Translate scanned pages of an original machine manual to English La
 
 # Translate a manual
 
-1. **Find the scan** in the data folder: `manuals/<folder>/`, with the same folder name as in this
-   repo. Turn the pages you need into images, outside the repo:
+1. **Find the scan** in `<folder>/` under `manuals.scans` (see `data/index.toml`), with the same
+   folder name as in this repo. Turn the pages you need into images, outside the repo:
    `pdftoppm -jpeg -r 300 -f <first> -l <last> <scan>.pdf <temporary folder>/page`.
 2. **Read the rules for this manual** in `<folder>.md` next to this file, if it exists. They win
    over the rules below. For a new manual, agree on its rules with the user and record them there.
