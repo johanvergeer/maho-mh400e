@@ -1,0 +1,181 @@
+\documentclass[openany,11pt]{book}
+
+% ============== PACKAGES ==============
+% Geometry: Defines page layout and margins
+\usepackage[a4paper,left=40mm,right=20mm,top=20mm,bottom=20mm,twoside=false]{geometry}
+\usepackage{graphicx}     % Handles image inclusion
+\usepackage{titlesec}     % Allows customization of section/chapter titles
+\usepackage{fancyhdr}     % Custom headers and footers
+\usepackage{inconsolata}  % Monospaced font
+\usepackage{enumitem}     % Customization for lists
+\usepackage[absolute,overlay]{textpos} % Positioning elements on the page
+\usepackage{xparse}       % Advanced macro parsing
+\usepackage{pgffor}       % Iteration for loops in macros
+\usepackage{calc}         % Enables arithmetic with dimensions
+\usepackage{array}        % Enhances array and tabular environments
+\usepackage{zref-savepos} % Position tracking for elements
+\usepackage{marginnote}   % Adds margin notes
+\usepackage{listings}     % Code listings
+\usepackage{adjustbox}    % Alignment and resizing of content
+\usepackage{textpos}      % Absolute text positioning
+\usepackage{tabularx}     % Flexible table width management
+\usepackage[T1]{fontenc}  % Better font encoding
+\usepackage{tgheros}      % Sans-serif font
+\usepackage{tocloft}      % Customizing Table of Contents
+\usepackage[pdfusetitle, bookmarks, bookmarksopen, bookmarksdepth=3]{hyperref} % PDF metadata and bookmarks
+\usepackage{etoolbox}     % Extends LaTeX macros
+
+% ============== GENERAL SETTINGS ==============
+\renewcommand{\rmdefault}{zi4} % Set monospaced font
+\graphicspath{{./}{./images/}} % Define paths for images
+
+% Remove paragraph indentation and add spacing between paragraphs
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+% Adjust list formatting
+\setlist[itemize,enumerate]{nosep, leftmargin=*}
+
+% Rename "Contents" to "Table of Contents"
+\renewcommand{\contentsname}{Table of Contents}
+
+% Control the depth of numbered sections (1 = chapters, 2 = sections, 3 = subsections, etc.)
+\setcounter{secnumdepth}{3}
+
+% ============== HEADER & FOOTER ==============
+\pagestyle{fancy}
+\fancyhf{} % Clear default header and footer
+\fancyhead[L]{\includegraphics[height=1cm]{maho-logo.png}}
+\fancyhead[C]{\textbf{CNC432}}
+\fancyhead[R]{\thepage}
+\fancyfoot[C]{\textit{Unofficial translation - Not affiliated with DMG-Mori or Maho.}}
+
+\renewcommand{\headrulewidth}{0.4pt} % Header line thickness
+\renewcommand{\footrulewidth}{0.4pt} % Footer line thickness
+\setlength{\headsep}{30pt} % Space between text and header
+
+% Ensure chapter pages also follow this format
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyhead[L]{\includegraphics[height=1cm]{maho-logo.png}}
+  \fancyhead[C]{\textbf{CNC432}}
+  \fancyhead[R]{\thepage}
+  \fancyfoot[C]{\textit{Unofficial translation - Not affiliated with DMG-Mori or Maho.}}
+  \renewcommand{\headrulewidth}{0.4pt}
+  \renewcommand{\footrulewidth}{0.4pt}
+  \setlength{\headsep}{5pt}
+}
+
+% ============== CUSTOM HEADINGS ==============
+% Chapter titles: Uppercase, bold, underlined, number in margin
+\titleformat{\chapter}
+  [hang]
+  {\normalfont\Large\bfseries\MakeUppercase}
+  {\llap{\thechapter\quad}}
+  {0pt}
+  {\underline}
+\titlespacing{\chapter}{0pt}{5pt}{5pt}
+
+% Section titles: Bold, number in margin
+\titleformat{\section}
+  [hang]
+  {\normalfont\Large\bfseries}
+  {\llap{\thesection\quad}}
+  {0pt}{}
+\titlespacing{\section}{0pt}{5pt}{5pt}
+
+% Subsection titles
+\titleformat{\subsection}
+  [hang]
+  {\normalfont\Large\bfseries}
+  {\llap{\thesubsection\quad}}
+  {0pt}{}
+\titlespacing{\subsection}{0pt}{5pt}{5pt}
+
+% Subsubsection titles
+\titleformat{\subsubsection}
+  [hang]
+  {\normalfont\Large\bfseries}
+  {\llap{\thesubsubsection\quad}}
+  {0pt}{}
+\titlespacing{\subsubsection}{0pt}{5pt}{5pt}
+
+% ============== CUSTOM COMMANDS ==============
+
+% Command: \marginnoteicon
+% --------------------------------------------
+% Adds an icon in the margin at a given position.
+% 
+% Parameters:
+% #1 [optional] Icon height (default: 1cm)
+% #2 Vertical position on the page
+% #3 List of icon filenames (comma-separated, no spaces)
+% #4 [optional] Horizontal offset (default: 0cm)
+\NewDocumentCommand{\marginnoteicon}{ O{1cm} m m O{0cm} }{%
+    \begingroup
+    \newcount\imagecount
+    \imagecount=0
+    \foreach \icon in {#3} {%
+        \advance\imagecount by 1
+    }
+    \edef\totalwidthdim{\the\numexpr \imagecount * \dimexpr #1\relax + (\imagecount - 1) * 0.1mm \relax}
+    \begin{textblock*}{2cm}(\dimexpr + #4\relax - \totalwidthdim + #1\relax, #2)
+        \foreach \icon in {#3} {%
+            \includegraphics[height=#1]{icons/\icon}%
+            \advance\imagecount by -1
+            \ifnum\imagecount>0
+                \hspace{0.1mm}
+            \fi
+        }
+    \end{textblock*}
+    \endgroup
+}
+
+% Command: \procedure
+% ----------------------
+% Formats the word "Procedure" as underlined text.
+\newcommand{\procedure}{\underline{Procedure:}}
+
+% Command: \notes
+% ----------------------
+% Formats the word "Notes" as underlined text.
+\newcommand{\notes}{\underline{Notes:}}
+
+% Command: \example
+% ----------------------
+% Formats the word "Example" as underlined text.
+\newcommand{\example}{\underline{Example:}}
+
+% Reverse margin notes to appear on the left
+\reversemarginpar
+
+% Command: \iconitem
+% ----------------------
+% Creates a list item with one or more icons in the margin.
+% 
+% Parameters:
+% #1 Text content of the list item
+% #2 List of icon filenames (comma-separated, no spaces)
+\newcommand{\iconitem}[2]{
+    \item \marginnote{
+        \foreach \icon in {#2} {
+            \includegraphics[width=1cm]{icons/\icon} \hspace{-.4cm}
+        }
+    } #1
+}
+
+\begin{document}
+
+\include{chapters/chapter0}
+\include{chapters/chapter1}
+\include{chapters/chapter2}
+\include{chapters/chapter3}
+\include{chapters/chapter4}
+\include{chapters/chapter5}
+\include{chapters/chapter6}
+\include{chapters/chapter7}
+\include{chapters/chapter8}
+\include{chapters/chapter9}
+\include{chapters/chapter10}
+
+\end{document}
