@@ -23,21 +23,14 @@ Sheet 07. `-K2` must be controlled by a signal from the VFD. As drawn, LinuxCNC 
 output O2 of the EL2002 (`DO_SPINDL_BREAK`). The brake is spring-applied, so it engages at any speed
 when that output drops, for example after a software or EtherCAT fault.
 
-Open:
-
-1. Which VFD output shows that the spindle has (almost) stopped, and with which parameter?
-2. How does the brake stay released while the spindle coasts down after an emergency stop (STO)?
-3. What does the brake do when the VFD itself loses power?
-
-Look at the original Maho schematic first. The original machine had no VFD, only a contactor for the
-motor, and as the user remembers a timer that delayed the brake. To be verified.
+How the VFD does that is open: [#2](https://github.com/johanvergeer/maho-mh400e/issues/2).
 
 ### C3: Brake resistor for the vertical axis
 
 Sheet 15. The drive `=F7=F2+L1-G1` is wired to a brake resistor `=F7=F2+L1-R1`, but no type has been
 selected, so it is missing from the bill of materials. It needs space in or on the cabinet.
 
-Open: which resistor.
+Which resistor is open: [#3](https://github.com/johanvergeer/maho-mh400e/issues/3).
 
 ## Label
 

@@ -34,8 +34,24 @@ commit, read the staged diff for them: `repo-guard publishable` only catches pat
 Each keeps its own `GLOSSARY.md`, `docs/adr/` and `docs/findings/`, created when there is something
 to put in them. Decisions that cross domains go in the root `docs/adr/`.
 
-- Before researching a question or opening a PDF, search `docs/findings/`.
-- Open questions are GitHub issues. The answer becomes a finding, with source and page number.
+Before researching a question or opening a PDF, search `docs/findings/`.
+
+## Where a point goes
+
+What we know about it decides the place, without exceptions:
+
+| What we know | Place |
+| --- | --- |
+| Not known yet, or still to be done | GitHub issue |
+| Worked out, with source and page number | `docs/findings/` |
+| Chosen, and why | ADR in `docs/adr/` |
+| The schematic must differ | `electrical/changes.md` |
+
+A point moves down the table as it gets clearer, and skips the rows it does not need. Link to the
+issue instead of repeating its questions. Close an issue with a link to where the answer is.
+
+Issues: propose title and gist, and create one only after the user's approval. Give each one a
+domain label and `question` or `task`. Add `safety` or `at-machine` where it applies.
 
 ## Code
 
