@@ -28,7 +28,8 @@ How the VFD does that is open: [#2](https://github.com/johanvergeer/maho-mh400e/
 ### C3: Brake resistor for the vertical axis
 
 Sheet 15. The drive `=F7=F2+L1-G1` is wired to a brake resistor `=F7=F2+L1-R1`, but no type has been
-selected, so it is missing from the bill of materials. It needs space in or on the cabinet.
+selected, so it is missing from the bill of materials. It goes in the transformer compartment, so its
+location becomes `+L1+L2`.
 
 Which resistor is open: [#3](https://github.com/johanvergeer/maho-mh400e/issues/3).
 
@@ -78,3 +79,18 @@ becomes `spindle.brake-release`.
 | `NF-10-IPH-DLC`  | `NF-10-1PH-DLC`  |
 | `ES-B3-01-050+A` | `ES-B3-01-050-A` |
 | `ES-B3-01-030+A` | `ES-B3-01-030-A` |
+
+### C10: Ignore the cabinet layout
+
+Sheet 23. The layout is an abandoned draft. Do not take positions, dimensions or parts from it.
+
+### C11: Protective earth of the heat exchanger
+
+Sheet 21. The heat exchanger `=F26+L1+L3-M1` has a protective earth, but its `PE` terminal is drawn
+unconnected and cable `W20` is listed without a PE conductor (2x0.75 mm²).
+
+### C12: Supply wires of the heat exchanger
+
+Sheet 21. The heat exchanger runs on 220 V, and is fed from L3 and N. Wires `P110-001` and
+`P110-009` are named and colored as 110 V. They are mains phase L3: name them as `L3` wires and make
+them black, as in [ADR-0004](docs/adr/0004-wire-colors-as-in-the-schematic.md).
