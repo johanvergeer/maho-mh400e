@@ -1,0 +1,87 @@
+# Changes to the schematic
+
+The SolidWorks Electrical export `2025-12-29_1526` (`exports.schematic` in
+[`data/index.toml`](../data/index.toml)) is frozen until there is a licence again. This file lists
+where the real design differs from it. Read both: where they disagree, this file wins.
+
+- **Design**: the design itself changes, so parts or wiring change too.
+- **Label**: only a name, description or number is wrong.
+
+Once a change is in the schematic, name the export that contains it under the entry.
+
+## Design
+
+### C1: One contactor for the spindle brake, not two
+
+Sheet 07. The coil is drawn as `=F1+L1-K2` (column 7) and the contacts that switch the brake as
+`=F1+L1-K3` (column 9). They are the same contactor, `-K2`. `-K3` disappears, so the bill of
+materials needs three `LP1K0601BD` instead of four.
+
+### C2: The VFD controls the spindle brake
+
+Sheet 07. `-K2` must be controlled by a signal from the VFD. As drawn, LinuxCNC controls it through
+output O2 of the EL2002 (`DO_SPINDL_BREAK`). The brake is spring-applied, so it engages at any speed
+when that output drops, for example after a software or EtherCAT fault.
+
+Open:
+
+1. Which VFD output shows that the spindle has (almost) stopped, and with which parameter?
+2. How does the brake stay released while the spindle coasts down after an emergency stop (STO)?
+3. What does the brake do when the VFD itself loses power?
+
+Look at the original Maho schematic first. The original machine had no VFD, only a contactor for the
+motor, and as the user remembers a timer that delayed the brake. To be verified.
+
+### C3: Brake resistor for the vertical axis
+
+Sheet 15. The drive `=F7=F2+L1-G1` is wired to a brake resistor `=F7=F2+L1-R1`, but no type has been
+selected, so it is missing from the bill of materials. It needs space in or on the cabinet.
+
+Open: which resistor.
+
+## Label
+
+### C4: Swap the axis names Y and Z
+
+All sheets. The schematic appears to use the names of the original Maho documentation: the motor
+with the brake is on `=F7=F2`, "Y-axis". In this project the vertical axis is Z. This affects sheet
+titles, functions, locations `+L5` and `+L6`, signals, cables, terminal strips and HAL pins.
+
+Until then, check at the machine which axis a drive, cable or limit switch belongs to before
+connecting it.
+
+### C5: `CN1_COM` signals of two drives
+
+Sheets 15 and 17. `=F7=F2` (Y-axis) carries `Z_AXIS_CN1_COM`, and `=F7=F3` (Z-axis) carries
+`Y_AXIS_CN1_COM`. These two already match the new axis names. Leave them as they are when you do C4.
+
+### C6: Control transformer signals
+
+Sheet 10. The names of the input and the output are swapped, and one has a typo.
+
+| Now | Terminal | HAL pin | Should be |
+| --- | --- | --- | --- |
+| `DO_TRF_CRTL` | EL1002, input | `control-trafo.power-ok` | `DI_TRF_CTRL` |
+| `DI_TRF_CTRL` | EL2002, output | `control-trafo.power-enable` | `DO_TRF_CTRL` |
+
+### C7: "Break" instead of "brake"
+
+Sheet 07. `DO_SPINDL_BREAK` becomes `DO_SPINDL_BRAKE`, and the HAL pin `spindle.break-release`
+becomes `spindle.brake-release`.
+
+### C8: Cable list
+
+- `W9` and `W10` (to `+L4`, X-axis) and `W17` and `W18` (to `+L6`, Z-axis) are all described as
+  "Limit switch Y-axis".
+- The brake cable is listed twice, and neither runs from the cabinet to the motor with the brake:
+  `W13` runs from `+L1` to `+L1`, `W29` from `+L4` to `+L4`.
+- Some cables look like leftovers, because the same connection is listed again: `W7` and `W26`,
+  `W8` and `W27`, `W15` and `W23`, `W16` and `W24`.
+
+### C9: Part numbers
+
+| Now | Should be |
+| --- | --- |
+| `NF-10-IPH-DLC` | `NF-10-1PH-DLC` |
+| `ES-B3-01-050+A` | `ES-B3-01-050-A` |
+| `ES-B3-01-030+A` | `ES-B3-01-030-A` |
