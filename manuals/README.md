@@ -48,5 +48,8 @@ pdftoppm -jpeg -r 300 chapter_1.pdf /tmp/pages/page
 
 ## Rights
 
+The licenses of this repository do not cover this folder. The original texts, drawings and logos
+belong to their manufacturers, so we cannot give permission to reuse them or the translations.
+
 This project is not affiliated with the manufacturers. A manual will be taken down when its
 manufacturer asks for that.

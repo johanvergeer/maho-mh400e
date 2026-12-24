@@ -24,7 +24,7 @@ English term.
 
 ## Fit to publish
 
-The repo is private now and will go public, history included. Prices, contacts, quotes and
+The repo is public, history included. Prices, contacts, quotes and
 personal data belong in `private/` in the data folder, which has its own `index.toml`. Before each
 commit, read the staged diff for them: `repo-guard publishable` only catches patterns.
 

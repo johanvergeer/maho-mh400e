@@ -33,3 +33,14 @@ A monorepo with one uv workspace: `apps/` holds what you run, `libs/` what apps 
 
 Kotlin code is built by Gradle, also from the root: `./gradlew check` runs its tests. Its versions are
 in `gradle/libs.versions.toml`.
+
+## License
+
+| What                                                              | License                                      |
+|-------------------------------------------------------------------|----------------------------------------------|
+| Code: `apps/`, `libs/`, `tools/`, `buildSrc/` and the build files | [MIT](LICENSE)                               |
+| Everything else: documentation, electrical data and calculations  | [CC BY 4.0](LICENSE-CC-BY-4.0)               |
+| `manuals/`                                                        | None, see [Rights](manuals/README.md#rights) |
+
+The Gradle wrapper (`gradlew`, `gradlew.bat` and `gradle/wrapper/`) is not ours. It keeps its own
+Apache 2.0 license.
