@@ -1,9 +1,11 @@
 """Draws the walls as SVG."""
 
+from collections.abc import Iterable, Mapping
 from html import escape
 
 from cabinet_layout.layout import HOLE, RESERVE_TERMINALS, STRIP_Y, TERMINALS
 from cabinet_layout.model import Box, Clearance, Item, Kind, Wall
+from cabinet_layout.routing import LEFT, POSITIONS, RIGHT, SIDE, Group, Point, Stretch
 
 MARGIN = 70
 GAP = 110
@@ -12,6 +14,11 @@ WIDE = 75
 NARROW = 25
 SMALL = 44
 LOW = 80
+
+LANE = 6
+GROUP_COLORS = {"mains": "#7a4a1e", "motor": "#e02020", "control": "#f08c00", "low": "#1c5fd0", "data": "#12924a"}
+POWER = {"mains", "motor"}
+SIGNALS = {"low", "data"}
 
 COLORS = {Kind.PART: "#cfe3f7", Kind.DUCT: "#d0d0d0", Kind.RESERVE: "#d5f0d0", Kind.ESTIMATE: "#fbe9b8"}
 
@@ -82,9 +89,9 @@ class _Canvas:
 def _back_wall_notes(canvas: _Canvas) -> None:
     canvas.text(238, 225, f"{TERMINALS} Beckhoff terminals =F..-N1-N..", 13)
     canvas.text(412, 225, f"{RESERVE_TERMINALS} reserve")
-    canvas.text(260, 8, "24 V signals")
-    canvas.text(511, 8, "24 V motors", 11)
-    canvas.text(706, 8, "110 to 400 V, motors")
+    canvas.text(274, 8, "24 V signals")
+    canvas.text(541, 8, "24 V motors", 11)
+    canvas.text(716, 8, "110 to 400 V, motors")
     x, y = HOLE
     canvas.lines.append(
         f'<circle cx="{canvas.left + x}" cy="{canvas.bottom - y}" r="17.5" fill="#fff" stroke="#c33" stroke-width="2"/>'
@@ -114,6 +121,101 @@ def _legend(y: float) -> list[str]:
     ]
 
 
+def _shares_power_and_signals(names: Iterable[str]) -> bool:
+    found = set(names)
+    return bool(found & POWER and found & SIGNALS)
+
+
+def _line(start: Point, end: Point, color: str, width: float) -> str:
+    (x1, y1), (x2, y2) = start, end
+    return (
+        f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{color}" stroke-width="{width}" '
+        'stroke-linecap="round"/>'
+    )
+
+
+def _routes(back: Wall, used: Mapping[Stretch, Mapping[str, int]]) -> list[str]:
+    """One lane per group in every duct, on a red band where power and signals share it."""
+    bottom = MARGIN + back.box.height
+
+    def place(point: Point) -> Point:
+        x, y = point
+        return MARGIN + x + (GAP if x >= SIDE else 0), bottom - y
+
+    bands, lanes = [], []
+    for (start, end), counts in used.items():
+        a, b = place(start), place(end)
+        upright = a[0] == b[0]
+        # A part that has both, such as a drive, cannot be avoided. Only a shared duct can.
+        in_duct = not upright or start[0] in {LEFT, RIGHT}
+        if in_duct and _shares_power_and_signals(counts):
+            bands.append(_line(a, b, "#ffc9c9", 36))
+        for number, name in enumerate(GROUP_COLORS):
+            if name not in counts:
+                continue
+            shift = (number - 2) * LANE
+            dx, dy = (shift, 0) if upright else (0, shift)
+            lanes.append(_line((a[0] + dx, a[1] + dy), (b[0] + dx, b[1] + dy), GROUP_COLORS[name], 3))
+    return bands + lanes
+
+
+def render_wiring(back: Wall, side: Wall, groups: list[Group], used: Mapping[Stretch, Mapping[str, int]]) -> str:
+    """Draw per voltage which way the wires take, on top of a faded layout."""
+    left = _Canvas(back, MARGIN)
+    right = _Canvas(side, MARGIN + back.box.width + GAP)
+    left.draw()
+    right.draw()
+    y = MARGIN + back.box.height + 35
+    legend = []
+    for number, group in enumerate(groups):
+        x = MARGIN + number % 3 * 400
+        row = y + number // 3 * 24
+        color = GROUP_COLORS[group.name]
+        legend += [
+            _line((x, row - 5), (x + 22, row - 5), color, 4),
+            _text(x + 30, row, group.description, 14, anchor="start"),
+        ]
+    notes = [
+        _text(MARGIN + x + 8, left.bottom - y_ - 14, name, 11, anchor="start")
+        for name, (x, y_) in POSITIONS.items()
+        if name != "cable entry"
+    ]
+    x, y_ = HOLE
+    notes.extend(
+        (
+            f'<circle cx="{MARGIN + x}" cy="{left.bottom - y_}" r="17.5" fill="none" stroke="#111" stroke-width="2"/>',
+            _text(MARGIN + 20, left.bottom - 20, "entry", 11),
+        )
+    )
+    red = (
+        "Red band: power and signals share a duct. Every line follows the shortest way and can stand for several wires."
+    )
+    lines = [
+        '<g opacity="0.45">',
+        *left.lines,
+        *right.lines,
+        "</g>",
+        *_routes(back, used),
+        *notes,
+        *legend,
+        _text(MARGIN, y + 56, red, 14, anchor="start"),
+    ]
+    return _document(back, side, lines)
+
+
+def _document(back: Wall, side: Wall, content: list[str]) -> str:
+    width = 2 * MARGIN + back.box.width + GAP + side.box.width
+    height = MARGIN + back.box.height + FOOTER
+    lines = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
+        'font-family="Helvetica,Arial" fill="#111">',
+        f'<rect width="{width}" height="{height}" fill="#fff"/>',
+        *content,
+        "</svg>",
+    ]
+    return "\n".join(lines) + "\n"
+
+
 def render(back: Wall, side: Wall) -> str:
     """Draw both walls next to each other, with a legend below."""
     left = _Canvas(back, MARGIN)
@@ -121,15 +223,4 @@ def render(back: Wall, side: Wall) -> str:
     left.draw()
     _back_wall_notes(left)
     right.draw()
-    width = 2 * MARGIN + back.box.width + GAP + side.box.width
-    height = MARGIN + back.box.height + FOOTER
-    lines = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" '
-        'font-family="Helvetica,Arial" fill="#111">',
-        f'<rect width="{width}" height="{height}" fill="#fff"/>',
-        *left.lines,
-        *right.lines,
-        *_legend(MARGIN + back.box.height + 35),
-        "</svg>",
-    ]
-    return "\n".join(lines) + "\n"
+    return _document(back, side, [*left.lines, *right.lines, *_legend(MARGIN + back.box.height + 35)])

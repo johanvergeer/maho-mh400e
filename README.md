@@ -26,10 +26,12 @@ prek install
 
 Run the tests with `uv run pytest`. `repo-guard` holds the checks that `prek` runs on each commit.
 
-Draw the cabinet layout again after a size in `electrical/cabinet/dimensions.toml` changes:
+Draw the cabinet layout and its wiring overview again after a change in one of their lists:
 
 ```shell
-uv run cabinet-layout draw electrical/cabinet/dimensions.toml electrical/cabinet/layout.svg
+cd electrical/cabinet
+uv run cabinet-layout draw dimensions.toml layout.svg
+uv run cabinet-layout wiring dimensions.toml connections.toml wiring.svg
 ```
 
 ## Code layout

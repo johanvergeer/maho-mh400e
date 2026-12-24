@@ -1,0 +1,124 @@
+# Connections between the parts in the cabinet, grouped per voltage, for the wiring overview.
+#
+# - Source: "List of wires by line style.csv" in `exports.schematic`, with the deviations in
+#   `electrical/changes.md` applied. One line can stand for several wires.
+# - `cables` lists what is not in that list of wires, such as EtherCAT and cables to the machine.
+# - The ends are tags from the layout. "supply" and "cable entry" are on the left wall, and "transformer
+#   compartment" is the hole in the back wall.
+# - This list still has to be reviewed against the schematic.
+# - Not known yet: the positions of the supply and the cable entry, and the order of the EtherCAT
+#   devices.
+
+[mains]
+description = "230/400 V"
+wires = [
+  ["supply", "=F0-X1"],
+  ["supply", "=F0-X2"],
+  ["supply", "=F0-X3"],
+  ["supply", "=F0-X4"],
+  ["=F0-X1", "=F1-K1"],
+  ["=F0-X2", "=F3-K1"],
+  ["=F0-X3", "=F6-Q1"],
+  ["=F0-X3", "=F26-F1"],
+  ["=F0-X1", "=F6-G1"],
+  ["=F0-X2", "=F6-G2"],
+  ["=F0-X1", "=F7=F1-Q1"],
+  ["=F0-X2", "=F7=F2-Q1"],
+  ["=F0-X3", "=F7=F3-Q1"],
+  ["=F1-K1", "=F1-J1"],
+  ["=F6-Q1", "=F6-K1"],
+  ["=F6-K1", "transformer compartment"],
+  ["=F3-K1", "X420"],
+  ["=F26-F1", "X440"],
+  ["=F7=F1-Q1", "=F7=F1-F1"],
+  ["=F7=F2-Q1", "=F7=F2-F1"],
+  ["=F7=F3-Q1", "=F7=F3-F1"],
+  ["=F7=F1-F1", "=F7=F1-J1"],
+  ["=F7=F2-F1", "=F7=F2-K2"],
+  ["=F7=F3-F1", "=F7=F3-K1"],
+  ["=F7=F1-J1", "=F7=F1-G1"],
+  ["=F7=F2-K2", "=F7=F2-G1"],
+  ["=F7=F3-K1", "=F7=F3-G1"],
+]
+cables = [["X420", "cable entry"], ["X440", "cable entry"]]
+
+[motor]
+description = "motor and brake resistor, switched by a drive"
+wires = [["=F1-J1", "X410"]]
+cables = [
+  ["=F1-J1", "transformer compartment"],
+  ["=F7=F2-G1", "transformer compartment"],
+  ["X410", "cable entry"],
+  ["=F7=F1-G1", "cable entry"],
+  ["=F7=F2-G1", "cable entry"],
+  ["=F7=F3-G1", "cable entry"],
+]
+
+[control]
+description = "110 V"
+wires = [
+  ["transformer compartment", "=F6-F1"],
+  ["=F6-F1", "=F6-X1/2"],
+  ["=F6-X1/2", "=F1-K2"],
+  ["=F6-X1/2", "=F4-K1"],
+  ["=F1-K2", "X410"],
+  ["=F4-K1", "X430"],
+]
+cables = [["X430", "cable entry"]]
+
+[low]
+description = "24 V"
+wires = [
+  ["=F6-G1", "=F6-Q2"],
+  ["=F6-G1", "=F6-X3"],
+  ["=F6-G1", "=F36-S1"],
+  ["=F6-G2", "=F7=F2-K1"],
+  ["=F6-G1", "X130"],
+  ["=F36-S1", "X110"],
+  ["=F36-S1", "X120"],
+  ["=F36-S1", "=F36-X1/2"],
+  ["=F36-S1", "=F1-J1"],
+  ["=F36-X1/2", "=F1-J1"],
+  ["=F36-X1/2", "=F7=F1-G1"],
+  ["=F36-X1/2", "=F7=F2-G1"],
+  ["=F36-X1/2", "=F7=F3-G1"],
+  ["=F6-Q2", "X211 X"],
+  ["terminals", "=F1-K1"],
+  ["terminals", "=F3-K1"],
+  ["terminals", "=F1-K2"],
+  ["terminals", "=F4-K1"],
+  ["terminals", "=F6-K1"],
+  ["terminals", "=F7=F1-J1"],
+  ["terminals", "=F7=F2-K2"],
+  ["terminals", "=F7=F3-K1"],
+  ["terminals", "X211 X"],
+  ["terminals", "X211 vert."],
+  ["terminals", "X211 cross"],
+  ["terminals", "X220"],
+  ["terminals", "X230"],
+  ["terminals", "X231"],
+  ["terminals", "X232"],
+  ["terminals", "X310"],
+  ["terminals", "X311"],
+  ["terminals", "X312"],
+  ["=F7=F1-G1", "X211 X"],
+  ["=F7=F2-G1", "X211 vert."],
+  ["=F7=F3-G1", "X211 cross"],
+  ["=F7=F2-K1", "X450"],
+]
+cables = [["X110", "cable entry"], ["X211 X", "cable entry"], ["X230", "cable entry"], ["X450", "cable entry"]]
+
+[data]
+description = "EtherCAT and encoders"
+wires = []
+cables = [
+  ["cable entry", "=F16-N1"],
+  ["=F16-N1", "=F1-J1"],
+  ["=F1-J1", "=F7=F1-G1"],
+  ["=F7=F1-G1", "=F7=F2-G1"],
+  ["=F7=F2-G1", "=F7=F3-G1"],
+  ["terminals", "cable entry"],
+  ["=F7=F1-G1", "cable entry"],
+  ["=F7=F2-G1", "cable entry"],
+  ["=F7=F3-G1", "cable entry"],
+]
