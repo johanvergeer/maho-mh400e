@@ -94,3 +94,5 @@ unconnected and cable `W20` is listed without a PE conductor (2x0.75 mm²).
 Sheet 21. The heat exchanger runs on 220 V, and is fed from L3 and N. Wires `P110-001` and
 `P110-009` are named and colored as 110 V. They are mains phase L3: name them as `L3` wires and make
 them black, as in [ADR-0004](docs/adr/0004-wire-colors-as-in-the-schematic.md).
+
+Source for the voltage: the nameplate, `heat_exchanger/20261223_164717.jpg` in `photos.machine`.
