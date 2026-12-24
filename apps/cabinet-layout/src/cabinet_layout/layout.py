@@ -29,12 +29,13 @@ SIGNAL_STRIPS = [
     ("X211 X", 6),
     ("X211 vert.", 6),
     ("X211 cross", 6),
+    ("X220", 3),
     ("X230", 7),
     ("X231", 7),
     ("X232", 7),
 ]
 LOW_VOLTAGE_MOTOR_STRIPS = [("X310", 2), ("X311", 2), ("X312", 2), ("X450", 1)]
-POWER_STRIPS = [("X430", 5), ("X440", 1), ("X420", 3), ("X410", 6)]
+POWER_STRIPS = [("X430", 2), ("X440", 1), ("X420", 3), ("X410", 6)]
 
 
 def _item(tag: str, label: str, size: Size, clearance: Clearance | None = None) -> Item:

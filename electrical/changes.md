@@ -46,6 +46,22 @@ clearly when an override is on.
 What the control allows while an override is on is open:
 [#8](https://github.com/johanvergeer/maho-mh400e/issues/8).
 
+### C14: Separate strip for the lubrication signals
+
+Sheets 09 and 31. Terminal strip `=F4+L1-X430` carries both the 110 V supply of the lubrication pump
+and its 24 V signals. The signals move to a new strip `-X220`, next to the other 24 V signals.
+
+| Now       | Wire       | Function                    | Becomes   |
+|-----------|------------|-----------------------------|-----------|
+| `-X430-1` | `P110-004` | 110 V                       | unchanged |
+| `-X430-2` | `N110-004` | 110 V neutral               | unchanged |
+| `-X430-3` | `U24-010`  | Lubrication pressure        | `-X220-1` |
+| `-X430-4` | `U24-012`  | Lubrication reservoir level | `-X220-2` |
+| `-X430-5` | `U24-011`  | 24 V supply of the signals  | `-X220-3` |
+
+As drawn, one cable, `W3`, carries all five wires to the pump. Whether the signals get a cable of
+their own is not decided yet. This change still has to be reviewed.
+
 ## Label
 
 ### C4: Swap the axis names Y and Z
