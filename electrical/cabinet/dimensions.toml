@@ -1,0 +1,502 @@
+# Dimensions of the parts in the cabinet, as used in the layout drawing.
+#
+# - All sizes are in mm. `width` runs along the DIN rail or wall, `height` is vertical, and `depth`
+#   comes out of the mounting plate.
+# - `status` says how sure a size is:
+#   - "documented": read in a document in the data folder.
+#   - "web": found through a web search, not yet compared with a document in the data folder.
+#   - "estimate": no source found. Check these first.
+#   - "measured": measured at the machine.
+# - `checked` is for the manual check: set it to true once the size is confirmed or corrected.
+# - `pdf` is relative to `suppliers.documents` in `data/index.toml`. `page` is the page of the PDF
+#   file, not the printed page number.
+# - `cad` is a CAD file the size was measured in, also relative to `suppliers.documents`.
+# - `sources` lists the source per component, for an entry that combines several. `size` is width x
+#   height.
+# - `check_in` names a document that was not read yet and may have the answer.
+
+# --- Check first: estimates --------------------------------------------------
+
+[[part]]
+reference = "GV2ME16 + GV2AF01 + LP4K1210BW3 + GVAD0110"
+tags = ["=F1-K1"]
+width = 54
+height = 164
+status = "estimate"
+checked = false
+note = """
+Height is a sum, not a documented size of the assembly: 89 (GV2ME) + 58 (contactor) + the
+GV2AF01.
+The GV2AF01 adds between 8.5 and 16.2, so the total is 155.5 to 163.2, rounded up.
+Width is 44.5 + 9.3 for the GVAD0110.
+The layout has no room for more than about 190.
+"""
+sources = [
+  { reference = "GV2ME16", size = "44.5 x 89", pdf = "schneider_electric/tesys_catalog_2025.pdf", page = 529 },
+  { reference = "GVAD0110", size = "9.3 wide", pdf = "schneider_electric/tesys_catalog_2025.pdf", page = 529 },
+  { reference = "LP4K1210BW3", size = "45 x 58", pdf = "schneider_electric/tesys_catalog_2025.pdf", page = 708 },
+  { reference = "GV2AF01", size = "41.6 x 8.5 to 16.2", cad = "schneider_electric/GV2AF01/MCADPD0003960_3D-simplified.stp" },
+]
+check_in = "schneider_electric/tesys_catalog_2025.pdf, page 62 (D.O.L. starters) and the pages around 529"
+
+[[part]]
+reference = "GV2ME06 + GV2AF01 + LP4K0910BW3 + GVAD0110"
+tags = ["=F3-K1"]
+width = 54
+height = 164
+status = "estimate"
+checked = false
+note = """
+Same sum as =F1-K1.
+"""
+sources = [
+  { reference = "GV2ME06", size = "44.5 x 89", pdf = "schneider_electric/tesys_catalog_2025.pdf", page = 529 },
+  { reference = "GVAD0110", size = "9.3 wide", pdf = "schneider_electric/tesys_catalog_2025.pdf", page = 529 },
+  { reference = "LP4K0910BW3", size = "45 x 58", pdf = "schneider_electric/tesys_catalog_2025.pdf", page = 708 },
+  { reference = "GV2AF01", size = "41.6 x 8.5 to 16.2", cad = "schneider_electric/GV2AF01/MCADPD0003960_3D-simplified.stp" },
+]
+check_in = "schneider_electric/tesys_catalog_2025.pdf, page 62 (D.O.L. starters) and the pages around 529"
+
+[[part]]
+reference = "PTFIX 18X1,5 BU"
+tags = ["=F6-X3"]
+width = 37
+height = 22
+status = "estimate"
+checked = false
+note = """
+Three times the width of the PTFIX 6X1,5.
+"""
+check_in = "phoenix_contact/ah_en_fix_block_system_111886_en_00.pdf"
+
+[[part]]
+reference = "XB5AD25"
+tags = ["=F7=F1-S2", "=F7=F2-S2", "=F7=F3-S2"]
+width = 50
+height = 60
+status = "estimate"
+checked = false
+note = """
+Space for a 22 mm selector switch with a holder.
+All three go on the door, see C13 in electrical/changes.md.
+"""
+check_in = "schneider_electric/Schneider Electric_Harmony-XB5_XB5AD25.pdf"
+
+[[part]]
+reference = "Terminal blocks: PT 2,5-TWIN, PTTB 2,5, PTTB 2,5 OG, PTCB E1 24DC/4A NO"
+tags = ["-X110 to -X450"]
+width = 6.2
+height = 60
+status = "estimate"
+checked = false
+note = """
+One width for every terminal, plus 10 per strip for an end clamp.
+"""
+check_in = "phoenix_contact/pxc_3209549_24_02_PT-2-5-TWIN_2D.pdf, pxc_3210567_22_01_PTTB-2-5_2D.pdf and pxc_2909906_14_03_PTCB-E1-24DC-4A-NO_2D.pdf"
+
+# --- Found on the web --------------------------------------------------------
+
+[[part]]
+reference = "A9F74104"
+tags = ["=F6-F1"]
+width = 18
+height = 85
+depth = 78.5
+status = "web"
+checked = false
+url = "https://ie.rs-online.com/web/p/mcbs/7763449"
+check_in = "schneider_electric/Schneider Electric_Acti9-iC60_A9F74104.pdf"
+
+[[part]]
+reference = "A9F74102"
+tags = ["=F26-F1"]
+width = 18
+height = 85
+depth = 78.5
+status = "web"
+checked = false
+note = """
+Taken from the A9F74104, which is the same series.
+"""
+url = "https://ie.rs-online.com/web/p/mcbs/7763449"
+check_in = "schneider_electric/Schneider Electric_Acti9-iC60_A9F74102.pdf"
+
+[[part]]
+reference = "PTFIX 12X4"
+tags = ["=F0-X1", "=F0-X2", "=F0-X3", "=F0-X4", "=F0-X5"]
+width = 36.9
+height = 45.7
+depth = 30.9
+status = "web"
+checked = false
+note = """
+Size of the version with a DIN rail adapter (NS35A).
+Sources disagree on which size is height and which is depth.
+The bill of materials has the plain block: about 36.9 x 28.6 x 21.7, not for a DIN rail.
+"""
+url = "https://docs.rs-online.com/afd9/A700000006844809.pdf"
+url_plain = "https://www.phoenixcontact.com/us/products/3273812/pdf"
+check_in = "phoenix_contact/ah_en_fix_block_system_111886_en_00.pdf"
+
+# --- Documented --------------------------------------------------------------
+
+[[part]]
+reference = "VFD9A0MS43AFSAA"
+tags = ["=F1-J1"]
+width = 87
+height = 157
+depth = 179
+clearance = { above = 50, below = 50, left = 30, right = 30 }
+status = "documented"
+checked = true
+note = """
+Frame C2, with built-in EMC filter.
+Without the filter (C1) the depth is 152.
+Clearance is A = 50 (above and below) and B = 30 (left and right) in figure 3-1 and table 3-1,
+for a single drive, up to 50 °C without derating.
+Next to another drive the clearance between them is also 30.
+"""
+pdf = "delta_electronics/Manual_MS300.pdf"
+page = 23
+clearance_pdf = "delta_electronics/Manual_MS300.pdf"
+clearance_page = 31
+
+[[part]]
+reference = "ASD-B3A-1021-E"
+tags = ["=F7=F1-G1", "=F7=F3-G1"]
+width = 80
+height = 162
+depth = 194
+connector_depth = 70
+clearance = { above = 100, below = 80, wall = 50, between = 25 }
+status = "documented"
+checked = false
+pdf = "delta_electronics/Catalog_ASDA_B3.pdf"
+page = 37
+clearance_pdf = "delta_electronics/Manual_ASDA-B3.pdf"
+clearance_page = 48
+
+[[part]]
+reference = "ASD-B3A-1521-E"
+tags = ["=F7=F2-G1"]
+width = 80
+height = 162
+depth = 194
+connector_depth = 70
+clearance = { above = 100, below = 80, wall = 50, between = 25 }
+status = "documented"
+checked = false
+pdf = "delta_electronics/Catalog_ASDA_B3.pdf"
+page = 37
+clearance_pdf = "delta_electronics/Manual_ASDA-B3.pdf"
+clearance_page = 48
+
+[[part]]
+reference = "NF-10-1PH-DLC"
+tags = ["=F7=F1-F1", "=F7=F2-F1", "=F7=F3-F1"]
+width = 55
+height = 150
+depth = 45
+status = "documented"
+checked = false
+note = """
+The data sheet gives L 150, W 55, H 45, with holes at 140 x 36.
+In the layout the length is vertical.
+"""
+pdf = "epa/Netfilters datasheet NF-XX-1PH-DLC.pdf"
+page = 1
+
+[[part]]
+reference = "GV2ME16"
+tags = ["=F7=F1-Q1", "=F7=F2-Q1", "=F7=F3-Q1"]
+width = 44.5
+height = 89
+depth = 78.2
+clearance = { above = 40, below = 40 }
+status = "documented"
+checked = false
+note = """
+Depth is 67.2 + 11 for the button.
+"""
+pdf = "schneider_electric/tesys_catalog_2025.pdf"
+page = 529
+
+[[part]]
+reference = "GV2ME14"
+tags = ["=F6-Q1"]
+width = 44.5
+height = 89
+depth = 78.2
+clearance = { above = 40, below = 40 }
+status = "documented"
+checked = false
+pdf = "schneider_electric/tesys_catalog_2025.pdf"
+page = 529
+
+[[part]]
+reference = "GV2AF01"
+tags = ["=F1-K1", "=F3-K1"]
+width = 41.6
+height = 38.4
+depth = 55
+status = "documented"
+checked = false
+note = """
+Coupling block between the GV2ME and the contactor, already included in the two starters.
+Height is with the pins, which go into the breaker and the contactor.
+The body alone is 8.5 high, or 16.2 with the tabs above (4.2) and the feet below (3.5).
+Whether the tabs and feet sink into the two devices was not checked.
+"""
+cad = "schneider_electric/GV2AF01/MCADPD0003960_3D-simplified.stp"
+
+[[part]]
+reference = "LP4K1210BW3"
+tags = ["=F7=F1-J1", "=F7=F2-K2", "=F7=F3-K1"]
+width = 45
+height = 58
+depth = 57
+status = "documented"
+checked = false
+pdf = "schneider_electric/tesys_catalog_2025.pdf"
+page = 708
+
+[[part]]
+reference = "LP4K0910BW3"
+tags = ["=F6-K1"]
+width = 45
+height = 58
+depth = 57
+status = "documented"
+checked = false
+pdf = "schneider_electric/tesys_catalog_2025.pdf"
+page = 708
+
+[[part]]
+reference = "LP1K0601BD"
+tags = ["=F1-K2", "=F4-K1", "=F7=F2-K1"]
+width = 45
+height = 58
+depth = 57
+status = "documented"
+checked = false
+note = """
+=F7=F2-K1 has suppressor LA4KC1B, which adds 22 to the depth.
+"""
+pdf = "schneider_electric/tesys_catalog_2025.pdf"
+page = 708
+
+[[part]]
+reference = "TRIO-PS-2G/1AC/24DC/10"
+tags = ["=F6-G1", "=F6-G2"]
+width = 42
+height = 130
+depth = 166.4
+clearance = { above = 50, below = 50, left = 10, right = 10 }
+status = "documented"
+checked = true
+note = """
+The data sheet (clearance_pdf, page 4) gives a depth of 160, without the DIN rail.
+The 166.4 is from the 2D drawing.
+50 above and below, to other devices, is a recommendation for wiring space.
+It may be smaller, depending on the wiring duct.
+The layout has 34 above and below, to the wiring duct.
+10 at the sides, to other active components, is required above 40 °C.
+Up to 40 °C no space is needed at the sides.
+"""
+pdf = "phoenix_contact/pxc_2903149_06_01_TRIO-PS-2G-1AC-24DC-10_2D.pdf"
+page = 1
+clearance_pdf = "phoenix_contact/db_en_trio_ps_2g_1ac_24dc_10_105901_en_00.pdf"
+clearance_page = 8
+
+[[part]]
+reference = "CBM E8 24DC/0.5-10A NO-R"
+tags = ["=F6-Q2"]
+width = 40.9
+height = 130
+depth = 120.8
+status = "documented"
+checked = false
+pdf = "phoenix_contact/pxc_2905744_27_06_CBM-E8-24DC-0-5-10A-NO-R_2D.pdf"
+page = 1
+
+[[part]]
+reference = "PSR-SCP-24DC/ESD/5X1/1X2/300"
+tags = ["=F36-S1"]
+width = 45.2
+height = 99
+depth = 113.6
+status = "documented"
+checked = false
+pdf = "phoenix_contact/pxc_2981428_18_00_PSR-SCP-24DC-ESD-5X1-1X2-300_2D.pdf"
+page = 1
+
+[[part]]
+reference = "PTFIX 6X1,5"
+tags = ["=F6-X1", "=F6-X2", "=F36-X1", "=F36-X2"]
+width = 12.45
+height = 21.6
+depth = 17.7
+status = "documented"
+checked = false
+note = """
+Without a DIN rail adapter.
+"""
+pdf = "phoenix_contact/pxc_3002761_03_03_PTFIX-6X1-5-BU_2D.pdf"
+page = 1
+
+[[part]]
+reference = "EK1100"
+tags = ["=F16-N1"]
+width = 44
+height = 100
+depth = 68
+status = "documented"
+checked = false
+pdf = "beckhoff/ek110x_ek15xx_en.pdf"
+page = 21
+
+# The Beckhoff terminals are 15 wide on their own and take 12 on the rail.
+
+[[part]]
+reference = "EL1002, EL1004, EL1008"
+quantity = 7
+width = 12
+height = 100
+depth = 70
+status = "documented"
+checked = false
+pdf = "beckhoff/el10xx_el11xx_en.pdf"
+page = 22
+
+[[part]]
+reference = "EL1809"
+quantity = 1
+width = 12
+height = 100
+depth = 70
+status = "documented"
+checked = false
+pdf = "beckhoff/el18xxen.pdf"
+page = 27
+
+[[part]]
+reference = "EL2002, EL2004"
+quantity = 5
+width = 12
+height = 100
+depth = 70
+status = "documented"
+checked = false
+pdf = "beckhoff/el20xx_el2124_en.pdf"
+page = 25
+
+[[part]]
+reference = "EL5021"
+quantity = 3
+width = 12
+height = 100
+depth = 70
+status = "documented"
+checked = false
+pdf = "beckhoff/el5021_en.pdf"
+page = 16
+
+[[part]]
+reference = "EL7332"
+quantity = 2
+width = 12
+height = 100
+depth = 70
+status = "documented"
+checked = false
+pdf = "beckhoff/el73x2_en.pdf"
+page = 18
+
+[[part]]
+reference = "EL9100"
+quantity = 1
+width = 12
+height = 100
+depth = 70
+status = "documented"
+checked = false
+pdf = "beckhoff/el9xxx_en.pdf"
+page = 29
+
+[[part]]
+reference = "EL9186"
+quantity = 2
+width = 12
+height = 100
+depth = 70
+status = "documented"
+checked = false
+pdf = "beckhoff/el9xxx_en.pdf"
+page = 49
+
+[[part]]
+reference = "EL9012"
+quantity = 1
+width = 5
+height = 100
+depth = 34
+status = "documented"
+checked = false
+note = """
+End cover.
+Not in the bill of materials, and not in the layout yet.
+"""
+pdf = "beckhoff/el9xxx_en.pdf"
+page = 24
+
+[[part]]
+reference = "CABLIX 8030 S"
+tags = []
+width = 30
+depth = 80
+status = "documented"
+checked = false
+note = """
+Wiring duct.
+The layout uses 40 for every duct, so this one saves 10 where it is used.
+"""
+pdf = "obo/20230310111944175_2101379422.pdf"
+page = 1
+
+[[part]]
+reference = "CABLIX 8040 S"
+tags = []
+width = 40
+depth = 80
+status = "documented"
+checked = false
+note = """
+Wiring duct.
+This is the width the layout uses for every duct.
+"""
+pdf = "obo/20230310112017769_582349648.pdf"
+page = 1
+
+# --- Cabinet -----------------------------------------------------------------
+
+[cabinet]
+width = 830
+height = 830
+depth = 420
+status = "measured"
+note = """
+Inside.
+The depth is up to the inner edge, not to the closed door.
+"""
+photo = "control_cabinet/20261223_164606.jpg in photos.machine"
+
+[cabinet.hole_to_transformer_compartment]
+diameter = 35
+from_bottom = 110
+from_right = 320
+status = "measured"
+checked = false
+note = """
+320 is read from handwriting and could also be 520.
+"""
+photo = "control_cabinet/20261223_164606.jpg in photos.machine"
