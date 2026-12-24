@@ -26,6 +26,12 @@ prek install
 
 Run the tests with `uv run pytest`. `repo-guard` holds the checks that `prek` runs on each commit.
 
+Draw the cabinet layout again after a size in `electrical/cabinet/dimensions.toml` changes:
+
+```shell
+uv run cabinet-layout draw electrical/cabinet/dimensions.toml electrical/cabinet/layout.svg
+```
+
 ## Code layout
 
 A monorepo with one uv workspace: `apps/` holds what you run, `libs/` what apps share. The root
