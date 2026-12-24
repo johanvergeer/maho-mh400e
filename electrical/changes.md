@@ -33,6 +33,19 @@ location becomes `+L1+L2`.
 
 Which resistor is open: [#3](https://github.com/johanvergeer/maho-mh400e/issues/3).
 
+### C13: Limit switch override selectors on the door
+
+Sheets 14, 16 and 18. The selectors `=F7=F1-S2`, `=F7=F2-S2` and `=F7=F3-S2` (`XB5AD25`) move from
+inside the cabinet to the door, so their location becomes `+L1+L3`. Inside the cabinet, someone would
+have to open the door next to live drives to use them.
+
+Each selector has four connections to terminal strip `-X211`, so twelve wires go to the door. There
+is no cable for them in the cable list yet. The selectors stay in position, so the control must show
+clearly when an override is on.
+
+What the control allows while an override is on is open:
+[#8](https://github.com/johanvergeer/maho-mh400e/issues/8).
+
 ## Label
 
 ### C4: Swap the axis names Y and Z
