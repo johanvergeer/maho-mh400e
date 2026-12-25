@@ -21,6 +21,14 @@ path = "exports/solidworks-electrical"
 description = "SolidWorks Electrical export: PDF, DWG, CSV reports and project backup"
 # current = "2025-12-29_1526"
 
+# Review copies: the schematic with comments, made by `schematic-review`. The highest number counts.
+
+[reviews.schematic]
+path = "reviews/schematic"
+original = "exports/solidworks-electrical/2025-12-29_1526/Maho MH400E Retrofit.pdf"
+original_sha256 = "a239e50f6ac6db95feb0e3dbc0b4c8b21d01665a269d9a06e7d9c45bc4407e5d"
+description = "Numbered copies of the schematic PDF with the review comments, in Dutch"
+
 # Folders with originals. The files in them are found by browsing.
 
 [manuals.scans]

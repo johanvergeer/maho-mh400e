@@ -34,6 +34,9 @@ uv run cabinet-layout draw dimensions.toml layout.svg
 uv run cabinet-layout wiring dimensions.toml connections.toml wiring.svg
 ```
 
+The review comments on the schematic are kept with
+[`schematic-review`](apps/schematic-review/README.md).
+
 ## Code layout
 
 A monorepo with one uv workspace: `apps/` holds what you run, `libs/` what apps share. The root

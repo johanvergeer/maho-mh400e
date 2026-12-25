@@ -15,7 +15,14 @@ dev = [
 # Rule: lower bound only, uv.lock provides reproducibility. An upper bound needs a comment
 # giving the reason, for example a known break.
 constraint-dependencies = [
+  "pymupdf>=2.3",
   "typer>=0.27.3",
+]
+# Optional parts of PyMuPDF that we do not use. They pull in a machine learning runtime and state no
+# license in their metadata. The marker is never true, so uv leaves them out.
+override-dependencies = [
+  "pymupdf-layout; sys_platform == 'never'",
+  "pymupdf4llm; sys_platform == 'never'",
 ]
 # Kotlin, built by Gradle.
 workspace.exclude = [ "libs/mechanics" ]
@@ -116,7 +123,11 @@ addopts = [
   "--strict-config",
   "--strict-markers",
 ]
-filterwarnings = [ "error" ]
+filterwarnings = [
+  "error",
+  # Raised while PyMuPDF is imported. As an error it crashes Python.
+  "ignore:builtin type (SwigPy|swigvarlink).* has no __module__ attribute:DeprecationWarning",
+]
 minversion = "9.0"
 # Every member keeps its tests next to its code, in <member>/tests.
 testpaths = [ "apps/*/tests", "libs/*/tests" ]
