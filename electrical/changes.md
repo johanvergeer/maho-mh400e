@@ -125,3 +125,17 @@ Sheet 21. The heat exchanger runs on 220 V, and is fed from L3 and N. Wires `P11
 them black, as in [ADR-0004](docs/adr/0004-wire-colors-as-in-the-schematic.md).
 
 Source for the voltage: the nameplate, `heat_exchanger/20261223_164717.jpg` in `photos.machine`.
+
+### C15: Signal wire of the control transformer named as 0 V
+
+Sheet 10, column 9. Wire `U0-007` runs from contact `-K1:13` to input `I1` of the EL1002. It is named
+and colored as 0 V (`DBWH`), but it carries 24 V when `-K1` closes, because `-K1:14` is connected to
+the 24 V supply `U24-014`. Give it a free `U24` number and the color of the other 24 V wires, dark
+blue (`DB`).
+
+Do not connect this wire to 0 V by its name: closing `-K1` would then short-circuit the 24 V supply.
+
+### C16: Location of the X-axis limit switch
+
+Sheet 14, column 2. Limit switch `=F7=F1+L4-S1` is drawn in a frame with location `+L5`. The frame
+must say `+L4`, the X-axis: the switch itself is named that way, and its cable `W10` runs to `+L4`.
