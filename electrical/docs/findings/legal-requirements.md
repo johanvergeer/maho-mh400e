@@ -1,16 +1,25 @@
 # What the law requires of the rebuilt machine
 
-Sources, read on 2026-12-26. The page is the PDF page, which is also the printed page:
+Sources, read on 2026-12-26, saved in `legal.documents` (ID from
+[`data/index.toml`](../../../data/index.toml)). The PDF page is also the printed
+page, unless given otherwise:
 
-- "the Regulation": [Regulation (EU) 2023/1230](https://eur-lex.europa.eu/eli/reg/2023/1230) on
-  machinery, 14 June 2023, OJ L 165, with its corrigendum in OJ L 169, 4 July 2023, p. 35;
-- "the guide": [Guide to application of the Machinery Directive 2006/42/EC](https://ec.europa.eu/docsroom/documents/60145),
+- "the Regulation": `regulation-2023-1230.pdf`,
+  [Regulation (EU) 2023/1230](https://eur-lex.europa.eu/eli/reg/2023/1230) on machinery,
+  14 June 2023, OJ L 165;
+- "the corrigendum": `regulation-2023-1230-corrigendum-2023-07-04.pdf`, OJ L 169, printed p. 35
+  (PDF p. 1);
+- "the guide": `guide-machinery-directive-2006-42-ed2.3.pdf`,
+  [Guide to application of the Machinery Directive 2006/42/EC](https://ec.europa.eu/docsroom/documents/60145),
   edition 2.3, April 2024. It explains the law and is not binding;
-- "the decree": [Warenwetbesluit machines 2026](https://zoek.officielebekendmakingen.nl/stb-2026-261.pdf),
+- "the decree": `stb-2026-261-warenwetbesluit-machines-2026.pdf`,
+  [Warenwetbesluit machines 2026](https://zoek.officielebekendmakingen.nl/stb-2026-261.pdf),
   Staatsblad 2026, 261, with its explanatory notes;
-- "the Arbobesluit": [Arbeidsomstandighedenbesluit](https://wetten.overheid.nl/BWBR0008498), the Dutch
-  rules on safety at work, version of 2026-08-01;
-- "the work instruction": [Beoordelen van gewijzigde machines](https://www.nlarbeidsinspectie.nl/documenten/richtlijnen/2022/05/23/werkinstructie-beoordelen-van-gewijzigde-machines),
+- "the Arbobesluit": `arbobesluit-2026-08-01.xml`,
+  [Arbeidsomstandighedenbesluit](https://wetten.overheid.nl/BWBR0008498), the Dutch rules on safety
+  at work, version of 2026-08-01, cited by article;
+- "the work instruction": `nla-werkinstructie-gewijzigde-machines-2024-04-19.pdf`,
+  [Beoordelen van gewijzigde machines](https://www.nlarbeidsinspectie.nl/documenten/richtlijnen/2022/05/23/werkinstructie-beoordelen-van-gewijzigde-machines),
   Dutch Labour Inspectorate, 19 April 2024. It covers machines for professional use only (p. 4), and
   quotes a draft of the Regulation instead of the final text (p. 8 and 9).
 

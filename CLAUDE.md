@@ -45,6 +45,10 @@ Suppliers take documents offline. Before you rely on one found online, save it u
 folder of its manufacturer in `suppliers.documents`, and add it to
 `manufacturer_part_references.yaml`. Cite the saved file, not the link.
 
+The same goes for laws, official guides and standards: save them unchanged in `legal.documents`, with
+the date or edition in the name. Save a standard there only when its licence allows a copy, and never
+put its text in this repo.
+
 ## Where a point goes
 
 What we know about it decides the place, without exceptions:

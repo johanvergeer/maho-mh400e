@@ -39,6 +39,10 @@ description = "Scans of the original manuals, one folder per manual, named as in
 path = "suppliers"
 description = "Data sheets, drawings and software of parts, one folder per manufacturer"
 
+[legal.documents]
+path = "legal"
+description = "Laws, official guides and corrections, saved as published on the date in the finding"
+
 [photos.machine]
 path = "photos"
 description = "Photos and sketches of the machine, one folder per part of the machine"
