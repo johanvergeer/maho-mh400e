@@ -112,6 +112,10 @@ manufacturers:
             sections:
               - pdf_page: 15
                 topic: EL5021 - Product description
+              - pdf_page: 135
+                topic: Frequency error and amplitude error
+              - pdf_page: 149
+                topic: Input data, with the error bits
       - reference: EL7332
         description: EtherCAT Terminal, 2-channel motion interface, DC motor, 24 V DC, 1 A
         manufacturer_url: https://www.beckhoff.com/nl-nl/products/i-o/ethercat-terminals/el-elm7xxx-compact-drive-technology/el7332.html
@@ -246,6 +250,11 @@ manufacturers:
         files:
           - type: manual
             filename: Instruction_sheet_CMM-EC02_03.pdf
+            sections:
+              - pdf_page: 28
+                topic: Communication warnings and faults
+              - pdf_page: 57
+                topic: Reaction to a lost connection (6007h)
           - type: ethercat_esi
             filename: Software_CMM-EC01_CMM-EC02.zip
       - reference: ASD-B3A-1021-E
@@ -265,6 +274,14 @@ manufacturers:
                 topic: Heat dissipation requirements
               - pdf_page: 942
                 topic: Specifications of the ASDA-B3 servo drive
+              - pdf_page: 46
+                topic: Ambient temperature
+              - pdf_page: 464
+                topic: Limit for the position deviation (P2.035)
+              - pdf_page: 497
+                topic: Alarm when EtherCAT data stops (P3.022)
+              - pdf_page: 882
+                topic: Alarm list
           - type: catalog
             filename: Catalog_ASDA_B3.pdf
             sections:
