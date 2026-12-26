@@ -448,6 +448,36 @@ manufacturers:
         files:
           - type: datasheet
             filename: MR-B3-01-xxx-A_S.pdf
+  - name: Kendrion
+    website: kendrion.com
+    parts:
+      - reference: BFK458-12E
+        description: INTORQ spring-applied brake, size 12, on the spindle motor
+        properties:
+          series: BFK458
+          power: 40W
+          voltage: 109VDC / 120VAC
+        files:
+          - type: manual
+            filename: operating-instructions-spring-applied-brake-BFK458.pdf
+            sections:
+              - pdf_page: 22
+                topic: Brake torques
+              - pdf_page: 24
+                topic: Torque at speed, and air gap
+              - pdf_page: 29
+                topic: Switching times and friction energy
+              - pdf_page: 30
+                topic: Switching on the AC or DC side
+              - pdf_page: 54
+                topic: DC switching at mains, fast engagement
+              - pdf_page: 65
+                topic: Wear and maintenance
+          - type: catalog
+            filename: brochure-spring-applied-brake-bfk458-2022.10.pdf
+            sections:
+              - pdf_page: 7
+                topic: Technical data, service and holding brake
   - name: Misumi
     parts:
       - reference: XBW-44C2-22-22
