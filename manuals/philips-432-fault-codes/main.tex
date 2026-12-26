@@ -127,10 +127,10 @@
     (X,Y,Z,A,B,C) & 04 & Maximum following error exceeded \\
     (X,Y,Z,A,B,C) & 05 & Software limit switch triggered \\
     (X,Y,Z,A,B,C) & 06 & Calculated axis speed too high, \\
-                     &    & based on rapid traverse speed in NC \\
+                     &    & based on rapid traverse speed in MC \\
     (X,Y,Z,A,B,C) & 07 & Standstill monitoring activated \\
     (X,Y,Z,A,B,C) & 08 & Calculated axis speed too high, \\
-                     &    & based on feed rate in NC \\
+                     &    & based on feed rate in MC \\
     (X,Y,Z,A,B,C) & 09 & Dynamic following error exceeded \\
     (X,Y,Z,A,B,C) & 10 & Linear compensation: Correction values sum > 200 increments \\
     (X,Y,Z,A,B,C) & 11 & Linear compensation: Support point distance < 100 increments \\
@@ -634,7 +634,9 @@
     I62 & Gear stage not in defined position \\
     I63 & Limit switch oriented spindle stop on 0-signal \\
     I64 & Limit switch oriented spindle stop off 0-signal \\
-    I65 & Spindle halt during feed \\
+    I65 & Spindle halt during feed. Input n-actual = n-set has 0-signal. \\
+        & Milling spindle has not reached the programmed speed. \\
+        & Input n < n-min has 1-signal \\
     I66 & Infrared measuring probe: measuring path interrupted or battery replacement required \\
     I67 & MC 560 = 0 or 3 during automatic tool change \\
     I68 & Feedback n-actual = n-set missing \\
