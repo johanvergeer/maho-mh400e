@@ -41,14 +41,14 @@ with a dead drive belongs to #4.
 
 ## Safety and faults
 
-| Function                                                    | Original                 | New                        | Decision                                                     |
-|-------------------------------------------------------------|--------------------------|----------------------------|--------------------------------------------------------------|
-| Emergency stop `S1`                                         | 07                       | 22                         | Replaced by a safety relay                                   |
-| Start button and "machine on" light `3SH1`                  | 07, 21                   | 22: reset button, no light | Light taken over: C19                                        |
-| Guard switch on the spindle cap, added by hand              | 15                       | 22: only a to-do           | Later: [ADR-0008](../adr/0008-guard-switches-later.md)       |
-| Faults stop the whole machine in hardware                   | 07, 09, 15               | None                       | Replaced by software                                         |
-| Low lubrication oil stops spindle and feed, through the CNC | 14                       | 09: input                  | Kept, in software                                            |
-| Suppression of coils and motors                             | 01, 02, 07 to 11, 15, 16 | 15: only `-V1`             | [#27](https://github.com/johanvergeer/maho-mh400e/issues/27) |
+| Function                                                    | Original                 | New                        | Decision                                                              |
+|-------------------------------------------------------------|--------------------------|----------------------------|-----------------------------------------------------------------------|
+| Emergency stop `S1`                                         | 07                       | 22                         | Replaced by a safety relay                                            |
+| Start button and "machine on" light `3SH1`                  | 07, 21                   | 22: reset button, no light | Light taken over: C19                                                 |
+| Guard switch on the spindle cap, added by hand              | 15                       | 22: only a to-do           | Later: [ADR-0008](../adr/0008-guard-switches-later.md)                |
+| Faults stop the whole machine in hardware                   | 07, 09, 15               | None                       | Replaced by software                                                  |
+| Low lubrication oil stops spindle and feed, through the CNC | 14                       | 09: input                  | Warning in software: [finding](philips-432-monitoring.md#lubrication) |
+| Suppression of coils and motors                             | 01, 02, 07 to 11, 15, 16 | 15: only `-V1`             | [#27](https://github.com/johanvergeer/maho-mh400e/issues/27)          |
 
 In the original, these faults dropped the supply of the spindle, axes and pumps: a limit switch,
 the thermal contacts of the axis motors and of `7T1`, a drive that was not ready, and a trip of

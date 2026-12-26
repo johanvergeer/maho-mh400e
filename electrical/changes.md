@@ -108,6 +108,25 @@ schematic sheet and in no wire. Without 24 V no Beckhoff module works. Feed it f
 output 8 is unused (sheet 11), and not through the safety relay, so that it stays on in an emergency
 stop.
 
+#### C23: Two thermostats in the cabinet
+
+Sheet 21. The heat exchanger runs all the time, and nothing notices when it fails.
+
+- The first thermostat switches the heat exchanger directly, not through LinuxCNC, so that the cabinet
+  is also cooled while the PC is off. Place it high in the cabinet, near the opening where the heat
+  exchanger takes in the warm air, and not in the stream of cooled air.
+- The second reacts at a higher temperature and only warns, through a new input. It opens when it is
+  too hot, so that a broken wire also warns. Place it beside the drives, at the hottest one. It must
+  not share a part with the first, or a defect would stay hidden.
+
+Neither may touch a hot part, such as a brake resistor. These places follow from what the parts do:
+no source prescribes them. Delta advises to stay below 45 °C for long use, and allows 55 °C at most
+beneath and beside the drive (`Manual_ASDA-B3.pdf` in `suppliers.documents`, PDF 46, printed 2-3).
+
+Types and temperatures are open and follow from the heat calculation. The input is part of
+[#24](https://github.com/johanvergeer/maho-mh400e/issues/24). See
+[the finding](docs/findings/philips-432-monitoring.md).
+
 ### Lubrication
 
 #### C14: Separate strip for the lubrication signals
@@ -227,3 +246,15 @@ The number of spindle motor `=F1+L3-M1` must be `UD 1609/1854124-001-003`, not
 #### C10: Ignore the cabinet layout
 
 Sheet 23. The layout is an abandoned draft. Do not take positions, dimensions or parts from it.
+
+#### C24: STO wires of one drive in the wire list
+
+Wire list, sheets 36 and 37. The wires `STO-A-006`, `STO-A-RT-005`, `STO-B-006` and `STO-B-RT-005` of
+drive `=F7=F3+L1-G1` end at `CN2 (Encoder)`, pins 3 to 6. They must end at `CN10 (STO)`, pins 3 to 6,
+as sheet 17 draws them and as on the other two drives.
+
+Do not wire this drive from the wire list: 24 V would go to the encoder connector, and STO would not
+work on this axis.
+
+`STO-A-RT-005` and `STO-B-RT-005` are also used for drive `=F7=F2`. Give the wires of `=F7=F3` the free
+number `006`, so that each wire has its own number.
