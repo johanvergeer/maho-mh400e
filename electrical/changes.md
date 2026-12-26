@@ -7,17 +7,21 @@ where the real design differs from it. Read both: where they disagree, this file
 - **Design**: the design itself changes, so parts or wiring change too.
 - **Label**: only a name, description or number is wrong.
 
+Both are grouped by subject. A change keeps its number, and a new one gets the next free number.
+
 Once a change is in the schematic, name the export that contains it under the entry.
 
 ## Design
 
-### C1: One contactor for the spindle brake, not two
+### Spindle and tool clamp
+
+#### C1: One contactor for the spindle brake, not two
 
 Sheet 07. The coil is drawn as `=F1+L1-K2` (column 7) and the contacts that switch the brake as
 `=F1+L1-K3` (column 9). They are the same contactor, `-K2`. `-K3` disappears, so the bill of
 materials needs three `LP1K0601BD` instead of four.
 
-### C2: The VFD controls the spindle brake
+#### C2: The VFD controls the spindle brake
 
 Sheet 07. `-K2` must be controlled by a signal from the VFD. As drawn, LinuxCNC controls it through
 output O2 of the EL2002 (`DO_SPINDL_BREAK`). The brake is spring-applied, so it engages at any speed
@@ -25,7 +29,36 @@ when that output drops, for example after a software or EtherCAT fault.
 
 How the VFD does that is open: [#2](https://github.com/johanvergeer/maho-mh400e/issues/2).
 
-### C3: Brake resistor for the vertical axis
+#### C18: Interlock between spindle and tool clamp
+
+Sheets 07 and 08. Add a hardware interlock in both directions, as in the
+[original](docs/findings/original-functions.md#the-tool-clamp-interlock): the hydraulic pump can only
+start while the spindle is stopped, and the spindle cannot start while the pump runs. As drawn, only
+software prevents a tool from being released while the spindle turns.
+
+Where the signal "spindle stopped" comes from is open:
+[#2](https://github.com/johanvergeer/maho-mh400e/issues/2). The "zero speed" output of the VFD is not
+enough, because it can switch on while the spindle still coasts
+([ADR-0009](docs/adr/0009-spindle-with-vfd.md)).
+
+#### C22: Shielded cable for the spindle motor, and a separate one for its brake
+
+Sheets 07 and 47. Cable `W1` has no type yet, and carries both the motor and the 110 V supply of the
+brake.
+
+- `W1` becomes a shielded motor cable with its own PE conductor, with the shield grounded at both
+  ends and at most 20 m long. The output of the VFD causes interference, which can disturb the
+  encoders and EtherCAT. The manual asks for shielded wire or conduit (`Manual_MS300.pdf` in
+  `suppliers.documents`, PDF 41, printed 32), and rates the drive for EMC class C2 up to 20 m (PDF
+  104, printed 95).
+- The brake gets a cable of its own. In `W1` its wires (`W1\4` and `W1\5`) run next to the motor
+  wires, and can carry the interference into the cabinet.
+
+Type and cross-section of both cables are open.
+
+### Axes
+
+#### C3: Brake resistor for the vertical axis
 
 Sheet 15. The drive `=F7=F2+L1-G1` is wired to a brake resistor `=F7=F2+L1-R1`, but no type has been
 selected, so it is missing from the bill of materials. It goes in the transformer compartment, so its
@@ -33,7 +66,7 @@ location becomes `+L1+L2`.
 
 Which resistor is open: [#3](https://github.com/johanvergeer/maho-mh400e/issues/3).
 
-### C13: Limit switch override selectors on the door
+#### C13: Limit switch override selectors on the door
 
 Sheets 14, 16 and 18. The selectors `=F7=F1-S2`, `=F7=F2-S2` and `=F7=F3-S2` (`XB5AD25`) move from
 inside the cabinet to the door, so their location becomes `+L1+L3`. Inside the cabinet, someone would
@@ -46,7 +79,38 @@ clearly when an override is on.
 What the control allows while an override is on is open:
 [#8](https://github.com/johanvergeer/maho-mh400e/issues/8).
 
-### C14: Separate strip for the lubrication signals
+### Safety circuit
+
+#### C19: Reset button with a light
+
+Sheet 22. Reset button `-S3` gets a built-in light that shows that the drives are released. The safety
+relay switches it, not LinuxCNC. The button stays a physical button: a key on the keyboard would make
+the PC part of the safety circuit. The type is open:
+[#21](https://github.com/johanvergeer/maho-mh400e/issues/21).
+
+#### C20: Terminals for guard switches, setting mode and a second emergency stop
+
+Sheet 22. Add terminals in the safety circuit for the guard switches, the key switch for the setting
+mode and the emergency stop of a hand control unit. Labelled jumpers close them until the parts are
+fitted. See [ADR-0008](docs/adr/0008-guard-switches-later.md).
+
+### Supply and cooling
+
+#### C11: Protective earth of the heat exchanger
+
+Sheet 21. The heat exchanger `=F26+L1+L3-M1` has a protective earth, but its `PE` terminal is drawn
+unconnected and cable `W20` is listed without a PE conductor (2x0.75 mm²).
+
+#### C17: 24 V supply for the EtherCAT coupler
+
+The coupler `=F16+L1-N1` (`EK1100`) is in the bill of materials and the cabinet layout, but on no
+schematic sheet and in no wire. Without 24 V no Beckhoff module works. Feed it from `=F6+L1-Q2`, whose
+output 8 is unused (sheet 11), and not through the safety relay, so that it stays on in an emergency
+stop.
+
+### Lubrication
+
+#### C14: Separate strip for the lubrication signals
 
 Sheets 09 and 31. Terminal strip `=F4+L1-X430` carries both the 110 V supply of the lubrication pump
 and its 24 V signals. The signals move to a new strip `-X220`, next to the other 24 V signals.
@@ -62,39 +126,9 @@ and its 24 V signals. The signals move to a new strip `-X220`, next to the other
 As drawn, one cable, `W3`, carries all five wires to the pump. Whether the signals get a cable of
 their own is not decided yet. This change still has to be reviewed.
 
-### C17: 24 V supply for the EtherCAT coupler
+### Later phase
 
-The coupler `=F16+L1-N1` (`EK1100`) is in the bill of materials and the cabinet layout, but on no
-schematic sheet and in no wire. Without 24 V no Beckhoff module works. Feed it from `=F6+L1-Q2`, whose
-output 8 is unused (sheet 11), and not through the safety relay, so that it stays on in an emergency
-stop.
-
-### C18: Interlock between spindle and tool clamp
-
-Sheets 07 and 08. Add a hardware interlock in both directions, as in the
-[original](docs/findings/original-functions.md#the-tool-clamp-interlock): the hydraulic pump can only
-start while the spindle is stopped, and the spindle cannot start while the pump runs. As drawn, only
-software prevents a tool from being released while the spindle turns.
-
-Where the signal "spindle stopped" comes from is open:
-[#2](https://github.com/johanvergeer/maho-mh400e/issues/2). The "zero speed" output of the VFD is not
-enough, because it can switch on while the spindle still coasts
-([ADR-0009](docs/adr/0009-spindle-with-vfd.md)).
-
-### C19: Reset button with a light
-
-Sheet 22. Reset button `-S3` gets a built-in light that shows that the drives are released. The safety
-relay switches it, not LinuxCNC. The button stays a physical button: a key on the keyboard would make
-the PC part of the safety circuit. The type is open:
-[#21](https://github.com/johanvergeer/maho-mh400e/issues/21).
-
-### C20: Terminals for guard switches, setting mode and a second emergency stop
-
-Sheet 22. Add terminals in the safety circuit for the guard switches, the key switch for the setting
-mode and the emergency stop of a hand control unit. Labelled jumpers close them until the parts are
-fitted. See [ADR-0008](docs/adr/0008-guard-switches-later.md).
-
-### C21: Room for parts of a later phase
+#### C21: Room for parts of a later phase
 
 Not in the schematic. Reserve terminals, cabinet space and I/O, and fit the parts later:
 
@@ -113,24 +147,11 @@ is connected, so the tool clamp interlock (C18) must work without it.
 
 Which modules this takes is open: [#24](https://github.com/johanvergeer/maho-mh400e/issues/24).
 
-### C22: Shielded cable for the spindle motor, and a separate one for its brake
-
-Sheets 07 and 47. Cable `W1` has no type yet, and carries both the motor and the 110 V supply of the
-brake.
-
-- `W1` becomes a shielded motor cable with its own PE conductor, with the shield grounded at both
-  ends and at most 20 m long. The output of the VFD causes interference, which can disturb the
-  encoders and EtherCAT. The manual asks for shielded wire or conduit (`Manual_MS300.pdf` in
-  `suppliers.documents`, PDF 41, printed 32), and rates the drive for EMC class C2 up to 20 m (PDF
-  104, printed 95).
-- The brake gets a cable of its own. In `W1` its wires (`W1\4` and `W1\5`) run next to the motor
-  wires, and can carry the interference into the cabinet.
-
-Type and cross-section of both cables are open.
-
 ## Label
 
-### C4: Swap the axis names Y and Z
+### Names, numbers and wire colors
+
+#### C4: Swap the axis names Y and Z
 
 All sheets. The schematic appears to use the names of the original Maho documentation: the motor
 with the brake is on `=F7=F2`, "Y-axis". In this project the vertical axis is Z. This affects sheet
@@ -139,12 +160,12 @@ titles, functions, locations `+L5` and `+L6`, signals, cables, terminal strips a
 Until then, check at the machine which axis a drive, cable or limit switch belongs to before
 connecting it.
 
-### C5: `CN1_COM` signals of two drives
+#### C5: `CN1_COM` signals of two drives
 
 Sheets 15 and 17. `=F7=F2` (Y-axis) carries `Z_AXIS_CN1_COM`, and `=F7=F3` (Z-axis) carries
 `Y_AXIS_CN1_COM`. These two already match the new axis names. Leave them as they are when you do C4.
 
-### C6: Control transformer signals
+#### C6: Control transformer signals
 
 Sheet 10. The names of the input and the output are swapped, and one has a typo.
 
@@ -153,12 +174,36 @@ Sheet 10. The names of the input and the output are swapped, and one has a typo.
 | `DO_TRF_CRTL` | EL1002, input  | `control-trafo.power-ok`     | `DI_TRF_CTRL` |
 | `DI_TRF_CTRL` | EL2002, output | `control-trafo.power-enable` | `DO_TRF_CTRL` |
 
-### C7: "Break" instead of "brake"
+#### C7: "Break" instead of "brake"
 
 Sheet 07. `DO_SPINDL_BREAK` becomes `DO_SPINDL_BRAKE`, and the HAL pin `spindle.break-release`
 becomes `spindle.brake-release`.
 
-### C8: Cable list
+#### C12: Supply wires of the heat exchanger
+
+Sheet 21. The heat exchanger runs on 220 V, and is fed from L3 and N. Wires `P110-001` and
+`P110-009` are named and colored as 110 V. They are mains phase L3: name them as `L3` wires and make
+them black, as in [ADR-0004](docs/adr/0004-wire-colors-as-in-the-schematic.md).
+
+Source for the voltage: the nameplate, `heat_exchanger/20261223_164717.jpg` in `photos.machine`.
+
+#### C15: Signal wire of the control transformer named as 0 V
+
+Sheet 10, column 9. Wire `U0-007` runs from contact `-K1:13` to input `I1` of the EL1002. It is named
+and colored as 0 V (`DBWH`), but it carries 24 V when `-K1` closes, because `-K1:14` is connected to
+the 24 V supply `U24-014`. Give it a free `U24` number and the color of the other 24 V wires, dark
+blue (`DB`).
+
+Do not connect this wire to 0 V by its name: closing `-K1` would then short-circuit the 24 V supply.
+
+#### C16: Location of the X-axis limit switch
+
+Sheet 14, column 2. Limit switch `=F7=F1+L4-S1` is drawn in a frame with location `+L5`. The frame
+must say `+L4`, the X-axis: the switch itself is named that way, and its cable `W10` runs to `+L4`.
+
+### Lists and layout
+
+#### C8: Cable list
 
 - `W9` and `W10` (to `+L4`, X-axis) and `W17` and `W18` (to `+L6`, Z-axis) are all described as
   "Limit switch Y-axis".
@@ -167,7 +212,7 @@ becomes `spindle.brake-release`.
 - Some cables look like leftovers, because the same connection is listed again: `W7` and `W26`,
   `W8` and `W27`, `W15` and `W23`, `W16` and `W24`.
 
-### C9: Part numbers
+#### C9: Part numbers
 
 | Now              | Should be        |
 |------------------|------------------|
@@ -179,33 +224,6 @@ The number of spindle motor `=F1+L3-M1` must be `UD 1609/1854124-001-003`, not
 `UD 1609/1954124-001-003`. Source: the nameplate, `spindlemotor/20250315_150102.jpg` in
 `photos.machine`.
 
-### C10: Ignore the cabinet layout
+#### C10: Ignore the cabinet layout
 
 Sheet 23. The layout is an abandoned draft. Do not take positions, dimensions or parts from it.
-
-### C11: Protective earth of the heat exchanger
-
-Sheet 21. The heat exchanger `=F26+L1+L3-M1` has a protective earth, but its `PE` terminal is drawn
-unconnected and cable `W20` is listed without a PE conductor (2x0.75 mm²).
-
-### C12: Supply wires of the heat exchanger
-
-Sheet 21. The heat exchanger runs on 220 V, and is fed from L3 and N. Wires `P110-001` and
-`P110-009` are named and colored as 110 V. They are mains phase L3: name them as `L3` wires and make
-them black, as in [ADR-0004](docs/adr/0004-wire-colors-as-in-the-schematic.md).
-
-Source for the voltage: the nameplate, `heat_exchanger/20261223_164717.jpg` in `photos.machine`.
-
-### C15: Signal wire of the control transformer named as 0 V
-
-Sheet 10, column 9. Wire `U0-007` runs from contact `-K1:13` to input `I1` of the EL1002. It is named
-and colored as 0 V (`DBWH`), but it carries 24 V when `-K1` closes, because `-K1:14` is connected to
-the 24 V supply `U24-014`. Give it a free `U24` number and the color of the other 24 V wires, dark
-blue (`DB`).
-
-Do not connect this wire to 0 V by its name: closing `-K1` would then short-circuit the 24 V supply.
-
-### C16: Location of the X-axis limit switch
-
-Sheet 14, column 2. Limit switch `=F7=F1+L4-S1` is drawn in a frame with location `+L5`. The frame
-must say `+L4`, the X-axis: the switch itself is named that way, and its cable `W10` runs to `+L4`.
