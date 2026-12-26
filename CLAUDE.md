@@ -41,6 +41,10 @@ For facts about a part, check the manufacturer's documents in `suppliers.documen
 before you search the internet. `electrical/parts/manufacturer_part_references.yaml` lists the file
 and useful pages per part. Search online only for what is missing there, and say what was missing.
 
+Suppliers take documents offline. Before you rely on one found online, save it unchanged in the
+folder of its manufacturer in `suppliers.documents`, and add it to
+`manufacturer_part_references.yaml`. Cite the saved file, not the link.
+
 ## Where a point goes
 
 What we know about it decides the place, without exceptions:
