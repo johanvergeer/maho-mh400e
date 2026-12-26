@@ -76,8 +76,10 @@ Sheets 07 and 08. Add a hardware interlock in both directions, as in the
 start while the spindle is stopped, and the spindle cannot start while the pump runs. As drawn, only
 software prevents a tool from being released while the spindle turns.
 
-Where the signal "spindle stopped" comes from depends on
-[#12](https://github.com/johanvergeer/maho-mh400e/issues/12).
+Where the signal "spindle stopped" comes from is open:
+[#2](https://github.com/johanvergeer/maho-mh400e/issues/2). The "zero speed" output of the VFD is not
+enough, because it can switch on while the spindle still coasts
+([ADR-0009](docs/adr/0009-spindle-with-vfd.md)).
 
 ### C19: Reset button with a light
 
@@ -96,13 +98,18 @@ fitted. See [ADR-0008](docs/adr/0008-guard-switches-later.md).
 
 Not in the schematic. Reserve terminals, cabinet space and I/O, and fit the parts later:
 
-| Part                       | Reserve                                                                  |
-|----------------------------|--------------------------------------------------------------------------|
-| Coolant pump (M8)          | Output, contactor, motor protection, its share of the B16                |
-| Valve of a mist unit (M7)  | 24 V output that drops in an emergency stop, for a normally closed valve |
-| Buttons for pump and mist  | Two inputs, and two outputs for their lights                             |
-| LED machine light, 24 V DC | Protected supply that stays on in an emergency stop                      |
-| Hand control unit          | Cable entry, 8 inputs, module for the handwheel                          |
+| Part                              | Reserve                                                                  |
+|-----------------------------------|--------------------------------------------------------------------------|
+| Coolant pump (M8)                 | Output, contactor, motor protection, its share of the B16                |
+| Valve of a mist unit (M7)         | 24 V output that drops in an emergency stop, for a normally closed valve |
+| Buttons for pump and mist         | Two inputs, and two outputs for their lights                             |
+| LED machine light, 24 V DC        | Protected supply that stays on in an emergency stop                      |
+| Hand control unit                 | Cable entry, 8 inputs, module for the handwheel                          |
+| Pulse sensor on the spindle motor | Input `MI7` of the VFD and a cable entry                                 |
+
+The pulse sensor is optional: it measures the real motor speed, which the VFD cannot do while the
+spindle coasts ([ADR-0009](docs/adr/0009-spindle-with-vfd.md)). The maintainer decides when the motor
+is connected, so the tool clamp interlock (C18) must work without it.
 
 Which modules this takes is open: [#24](https://github.com/johanvergeer/maho-mh400e/issues/24).
 
@@ -152,6 +159,10 @@ becomes `spindle.brake-release`.
 | `NF-10-IPH-DLC`  | `NF-10-1PH-DLC`  |
 | `ES-B3-01-050+A` | `ES-B3-01-050-A` |
 | `ES-B3-01-030+A` | `ES-B3-01-030-A` |
+
+The number of spindle motor `=F1+L3-M1` must be `UD 1609/1854124-001-003`, not
+`UD 1609/1954124-001-003`. Source: the nameplate, `spindlemotor/20250315_150102.jpg` in
+`photos.machine`.
 
 ### C10: Ignore the cabinet layout
 

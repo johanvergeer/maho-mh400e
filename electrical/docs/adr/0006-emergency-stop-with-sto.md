@@ -13,8 +13,9 @@ Recovery takes a deliberate action by the operator.
 Only the vertical axis (Z) has a brake. How it engages in an emergency stop is not decided yet. It has
 to meet two requirements at once: the table must not drop, and the servo motor must not be damaged.
 
-The spindle brake is a holding brake: it is not the main way to stop the spindle, because engaging at
-high speed can damage it.
+In a normal stop the VFD slows the spindle down and the brake only holds it
+([ADR-0009](0009-spindle-with-vfd.md)). MDR-S2 said that engaging at high speed can damage the brake.
+That is wrong: it may stop the spindle from full speed ([finding](../findings/spindle-motor.md)).
 
 ## Needs review
 
