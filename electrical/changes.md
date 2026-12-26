@@ -113,6 +113,21 @@ is connected, so the tool clamp interlock (C18) must work without it.
 
 Which modules this takes is open: [#24](https://github.com/johanvergeer/maho-mh400e/issues/24).
 
+### C22: Shielded cable for the spindle motor, and a separate one for its brake
+
+Sheets 07 and 47. Cable `W1` has no type yet, and carries both the motor and the 110 V supply of the
+brake.
+
+- `W1` becomes a shielded motor cable with its own PE conductor, with the shield grounded at both
+  ends and at most 20 m long. The output of the VFD causes interference, which can disturb the
+  encoders and EtherCAT. The manual asks for shielded wire or conduit (`Manual_MS300.pdf` in
+  `suppliers.documents`, PDF 41, printed 32), and rates the drive for EMC class C2 up to 20 m (PDF
+  104, printed 95).
+- The brake gets a cable of its own. In `W1` its wires (`W1\4` and `W1\5`) run next to the motor
+  wires, and can carry the interference into the cabinet.
+
+Type and cross-section of both cables are open.
+
 ## Label
 
 ### C4: Swap the axis names Y and Z
