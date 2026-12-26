@@ -37,6 +37,10 @@ to put in them. Decisions that cross domains go in the root `docs/adr/`.
 Before researching a question or opening a PDF, search `docs/findings/`. Write or correct a finding
 with the `finding` skill.
 
+For facts about a part, check the manufacturer's documents in `suppliers.documents` in the data folder
+before you search the internet. `electrical/parts/manufacturer_part_references.yaml` lists the file
+and useful pages per part. Search online only for what is missing there, and say what was missing.
+
 ## Where a point goes
 
 What we know about it decides the place, without exceptions:
