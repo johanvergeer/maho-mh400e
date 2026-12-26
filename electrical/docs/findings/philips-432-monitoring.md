@@ -130,15 +130,7 @@ several. The maintainer accepts that.
 
 ## Tests on the machine
 
-At the first start, cause every fault once, with the spindle empty and the axes away from their
-limits:
-
-- unplug a linear encoder at standstill;
-- set the limit between linear and motor encoder low, and move the axis;
-- disconnect the EtherCAT cable while the spindle turns slowly;
-- cause a VFD fault during a feed move in air;
-- disconnect the signals of lubrication pressure and oil level;
-- warm up the thermostat.
+Every fault above is caused once: see [`commissioning.md`](../../commissioning.md), stages 3, 5 and 6.
 
 ## Unknown
 

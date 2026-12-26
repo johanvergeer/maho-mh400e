@@ -49,13 +49,14 @@ folder of its manufacturer in `suppliers.documents`, and add it to
 
 What we know about it decides the place, without exceptions:
 
-| What we know                            | Place                   |
-|-----------------------------------------|-------------------------|
-| Not known yet, or still to be done      | GitHub issue            |
-| Worked out, with source and page number | `docs/findings/`        |
-| Chosen, and why                         | ADR in `docs/adr/`      |
-| The schematic must differ               | `electrical/changes.md` |
-| What a term means                       | `GLOSSARY.md`           |
+| What we know                            | Place                         |
+|-----------------------------------------|-------------------------------|
+| Not known yet, or still to be done      | GitHub issue                  |
+| Worked out, with source and page number | `docs/findings/`              |
+| Chosen, and why                         | ADR in `docs/adr/`            |
+| The schematic must differ               | `electrical/changes.md`       |
+| Has to be tested on the machine         | `electrical/commissioning.md` |
+| What a term means                       | `GLOSSARY.md`                 |
 
 Correct a finding in place when it is wrong. Replace an ADR with a new one when the choice changes.
 
@@ -64,6 +65,18 @@ issue instead of repeating its questions. Close an issue with a link to where th
 
 Issues: propose title and gist, and create one only after the user's approval. Give each one a
 domain label and `question` or `task`. Add `safety` or `at-machine` where it applies.
+
+### Tests on the machine
+
+`electrical/commissioning.md` lists every test for connecting and starting the machine. Keep it up to
+date without being asked:
+
+- When anything comes up that has to be tested or measured on the machine, add it in the same change,
+  also when it comes up in a conversation or belongs to another subject.
+- Every entry in `electrical/changes.md` needs a test there, or a reason why not.
+- A ticket is done only when its tests are in the list. When a decision changes, update its tests.
+- Give each test an expected result and a source, and link to it from elsewhere instead of repeating
+  it.
 
 ## Code
 
@@ -106,7 +119,7 @@ A safety decision becomes `accepted` with all three:
 
 1. a source with page number: a standard or the manufacturer's manual;
 2. the user's approval, after you actively searched for ways it can fail;
-3. a described test on the machine.
+3. a described test on the machine, in `electrical/commissioning.md`.
 
 The user may overrule this. Push back when that cuts a corner, then record the reason and use the
 status `accepted with risk`.

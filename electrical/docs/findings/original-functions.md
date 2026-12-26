@@ -82,7 +82,8 @@ cooling unit `29M1` (sheet 02).
 
 LinuxCNC now guards the gear change and stops the machine after a fault. The maintainer requires
 unit tests that cover this logic completely. Tests cannot show that a switch, wire or terminal
-works, so every fault and every gear change is also tested on the machine at the first start:
+works, so every fault and every gear change is also tested on the machine
+([`commissioning.md`](../../commissioning.md), stage 6):
 
 - Change gear only while the spindle is stopped, and release the spindle only when the position
   switches report a valid position.
