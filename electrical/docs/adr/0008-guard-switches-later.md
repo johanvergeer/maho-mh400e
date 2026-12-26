@@ -1,0 +1,32 @@
+---
+status: accepted with risk
+date: 2026-12-26
+---
+
+# Fit the guard switches in a later phase
+
+The original machine had a switch on the spindle cap, added later because of occupational safety
+rules ([finding](../findings/original-functions.md)). The new machine starts without switches on the
+spindle cap and the other guards. The maintainer wants a working machine first, knows that it does
+not meet the occupational safety rules until then, and accepts that risk.
+
+**The risk:** nothing prevents the spindle or an axis from moving while a guard is open, also after
+a program error or with a bystander present.
+
+## Until the switches are fitted
+
+- Guards stay closed while cutting.
+- With a guard open: only setting up, at low speed, hands away from moving parts, and nobody else at
+  the machine.
+- Hands near the spindle only with the emergency stop pressed.
+- The emergency stop and STO work from the first power-up. This decision does not postpone them.
+
+## Consequences
+
+- The safety circuit gets terminals for the guard switches now, closed by labelled jumpers (C20 in
+  [`changes.md`](../../changes.md)).
+- The guard switches need a setting mode, because an edge finder turns while the operator stands at
+  the open guard. A key switch selects it. It allows jogging only, at low axis and spindle speed,
+  and no program.
+- STO cannot limit a speed, and a limit in LinuxCNC is not personal safety. What enforces the low
+  speed is open: [#20](https://github.com/johanvergeer/maho-mh400e/issues/20).

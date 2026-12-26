@@ -22,6 +22,9 @@ high speed can damage it.
   the brake with a timer, but then the table can drop as soon as the motor loses its torque.
 - **Spindle brake:** find out in the original schematic whether a timer was used, and how to connect
   the brake now that there is a VFD: [#2](https://github.com/johanvergeer/maho-mh400e/issues/2).
+- **Braking of the axes:** the original short-circuited the axis motors, which braked them
+  ([finding](../findings/original-functions.md)). The axes must brake actively again, at a cost that
+  fits a hobby machine. How is open: [#20](https://github.com/johanvergeer/maho-mh400e/issues/20).
 - MDR-S2 reasoned that STO allows a controlled deceleration, and that this is enough to stop the
   spindle. That is wrong: STO removes the torque at once, so an axis or spindle coasts. A controlled
   stop before the torque is removed is SS1.

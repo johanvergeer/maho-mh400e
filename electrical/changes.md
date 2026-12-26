@@ -62,6 +62,50 @@ and its 24 V signals. The signals move to a new strip `-X220`, next to the other
 As drawn, one cable, `W3`, carries all five wires to the pump. Whether the signals get a cable of
 their own is not decided yet. This change still has to be reviewed.
 
+### C17: 24 V supply for the EtherCAT coupler
+
+The coupler `=F16+L1-N1` (`EK1100`) is in the bill of materials and the cabinet layout, but on no
+schematic sheet and in no wire. Without 24 V no Beckhoff module works. Feed it from `=F6+L1-Q2`, whose
+output 8 is unused (sheet 11), and not through the safety relay, so that it stays on in an emergency
+stop.
+
+### C18: Interlock between spindle and tool clamp
+
+Sheets 07 and 08. Add a hardware interlock in both directions, as in the
+[original](docs/findings/original-functions.md#the-tool-clamp-interlock): the hydraulic pump can only
+start while the spindle is stopped, and the spindle cannot start while the pump runs. As drawn, only
+software prevents a tool from being released while the spindle turns.
+
+Where the signal "spindle stopped" comes from depends on
+[#12](https://github.com/johanvergeer/maho-mh400e/issues/12).
+
+### C19: Reset button with a light
+
+Sheet 22. Reset button `-S3` gets a built-in light that shows that the drives are released. The safety
+relay switches it, not LinuxCNC. The button stays a physical button: a key on the keyboard would make
+the PC part of the safety circuit. The type is open:
+[#21](https://github.com/johanvergeer/maho-mh400e/issues/21).
+
+### C20: Terminals for guard switches, setting mode and a second emergency stop
+
+Sheet 22. Add terminals in the safety circuit for the guard switches, the key switch for the setting
+mode and the emergency stop of a hand control unit. Labelled jumpers close them until the parts are
+fitted. See [ADR-0008](docs/adr/0008-guard-switches-later.md).
+
+### C21: Room for parts of a later phase
+
+Not in the schematic. Reserve terminals, cabinet space and I/O, and fit the parts later:
+
+| Part                       | Reserve                                                                  |
+|----------------------------|--------------------------------------------------------------------------|
+| Coolant pump (M8)          | Output, contactor, motor protection, its share of the B16                |
+| Valve of a mist unit (M7)  | 24 V output that drops in an emergency stop, for a normally closed valve |
+| Buttons for pump and mist  | Two inputs, and two outputs for their lights                             |
+| LED machine light, 24 V DC | Protected supply that stays on in an emergency stop                      |
+| Hand control unit          | Cable entry, 8 inputs, module for the handwheel                          |
+
+Which modules this takes is open: [#24](https://github.com/johanvergeer/maho-mh400e/issues/24).
+
 ## Label
 
 ### C4: Swap the axis names Y and Z
