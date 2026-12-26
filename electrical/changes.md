@@ -91,8 +91,9 @@ the PC part of the safety circuit. The type is open:
 #### C20: Terminals for guard switches, setting mode and a second emergency stop
 
 Sheet 22. Add terminals in the safety circuit for the guard switches, the key switch for the setting
-mode and the emergency stop of a hand control unit. Labelled jumpers close them until the parts are
-fitted. See [ADR-0008](docs/adr/0008-guard-switches-later.md).
+mode, and the emergency stop and enabling switch of a hand control unit. Labelled jumpers close the
+stop circuits until the parts are fitted. The enabling switch gets no jumper: without it, moving with
+a guard open is not released. See [ADR-0008](docs/adr/0008-guard-switches-later.md).
 
 ### Supply and cooling
 
@@ -151,14 +152,27 @@ their own is not decided yet. This change still has to be reviewed.
 
 Not in the schematic. Reserve terminals, cabinet space and I/O, and fit the parts later:
 
-| Part                              | Reserve                                                                  |
-|-----------------------------------|--------------------------------------------------------------------------|
-| Coolant pump (M8)                 | Output, contactor, motor protection, its share of the B16                |
-| Valve of a mist unit (M7)         | 24 V output that drops in an emergency stop, for a normally closed valve |
-| Buttons for pump and mist         | Two inputs, and two outputs for their lights                             |
-| LED machine light, 24 V DC        | Protected supply that stays on in an emergency stop                      |
-| Hand control unit                 | Cable entry, 8 inputs, module for the handwheel                          |
-| Pulse sensor on the spindle motor | Input `MI7` of the VFD and a cable entry                                 |
+| Part                                | Reserve                                                                  |
+|-------------------------------------|--------------------------------------------------------------------------|
+| Coolant pump (M8)                   | Output, contactor, motor protection, its share of the B16                |
+| Valve of a mist unit (M7)           | 24 V output that drops in an emergency stop, for a normally closed valve |
+| Buttons for pump and mist           | Two inputs, and two outputs for their lights                             |
+| LED machine light, 24 V DC          | Protected supply that stays on in an emergency stop                      |
+| Hand control unit                   | Cable entry, 8 inputs, module for the handwheel                          |
+| Tool setter, to measure tool length | 2 inputs, 24 V and a cable entry                                         |
+| Pulse sensor on the spindle motor   | Input `MI7` of the VFD and a cable entry                                 |
+
+Choose a hand control unit with an emergency stop and an enabling switch, a control that the operator
+holds down to allow movement. With a guard open, letting go must stop the spindle and the axes
+([finding](docs/findings/legal-requirements.md)). Both must be wired to the safety circuit: a signal
+that only reaches LinuxCNC, for example over USB, does not count
+([ADR-0005](docs/adr/0005-hardwired-personal-safety.md)). The type and the wiring depend on the
+safety functions: [#20](https://github.com/johanvergeer/maho-mh400e/issues/20).
+
+The tool setter is a switch on the table that the tool touches with the spindle stopped. LinuxCNC
+then reads the position of the vertical axis, so nobody holds a piece of paper under the tool. The
+second input is for a contact that warns when the switch is pressed in too far, if the chosen type has
+one.
 
 The pulse sensor is optional: it measures the real motor speed, which the VFD cannot do while the
 spindle coasts ([ADR-0009](docs/adr/0009-spindle-with-vfd.md)). The maintainer decides when the motor
