@@ -20,13 +20,22 @@ a program error or with a bystander present.
   the machine.
 - Hands near the spindle only with the emergency stop pressed.
 - The emergency stop and STO work from the first power-up. This decision does not postpone them.
+- **Private use only: no paid work on the machine.** That starts after the guards and their switches
+  are fitted, and the owner has completed the CE assessment. The law allows this order for private
+  use from 20 January 2027, so the machine is not used for work before that date
+  ([finding](../findings/legal-requirements.md)).
 
 ## Consequences
 
+- The design follows Annex III of Regulation (EU) 2023/1230 now, and the technical file grows with
+  it. Otherwise paid work or a sale could need a new design later.
 - The safety circuit gets terminals for the guard switches now, closed by labelled jumpers (C20 in
   [`changes.md`](../../changes.md)).
 - The guard switches need a setting mode, because an edge finder turns while the operator stands at
   the open guard. A key switch selects it. It allows jogging only, at low axis and spindle speed,
   and no program.
+- For the CE assessment, spindle and axes may then move only while the operator holds a control
+  ([finding](../findings/legal-requirements.md)). How to build that belongs to
+  [#20](https://github.com/johanvergeer/maho-mh400e/issues/20).
 - STO cannot limit a speed, and a limit in LinuxCNC is not personal safety. What enforces the low
   speed is open: [#20](https://github.com/johanvergeer/maho-mh400e/issues/20).
