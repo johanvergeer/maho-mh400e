@@ -3,8 +3,8 @@
 Every hazard the electrical design has to control. **This list is never complete**: add to it as soon
 as something new comes up. A hazard keeps its number, and a new one gets the next free number.
 
-Electric shock and fire belong here too, but are worked out in the tickets on earthing
-([#15](https://github.com/johanvergeer/maho-mh400e/issues/15)), residual current protection
+Electric shock and fire belong here too. Earthing is worked out in H10 and H11. Still open are the
+tickets on residual current protection
 ([#16](https://github.com/johanvergeer/maho-mh400e/issues/16)) and circuit protection
 ([#18](https://github.com/johanvergeer/maho-mh400e/issues/18)). Flying chips and workpieces belong to
 the guards ([ADR-0008](docs/adr/0008-guard-switches-later.md)).
@@ -26,6 +26,8 @@ Level is the performance level needed: [ADR-0010](docs/adr/0010-safety-functions
 | H7  | A bystander is near the machine or operates it                                                 | The operator: see [Bystanders](#bystanders)                                                                                                                                                                                                                    | None, it is a rule          |                                |                                                                                                                          |
 | H8  | Someone touches a live part in the cabinet after an emergency stop, which does not isolate     | Main switch, off and locked before work in the cabinet. Then wait until the drives and VFD are discharged                                                                                                                                                      | None, it is a rule          | T11, T15                       | [#16](https://github.com/johanvergeer/maho-mh400e/issues/16)                                                             |
 | H9  | The belt of the vertical axis breaks: the brake is before the belt, so nothing holds the table | Nobody under the table without a support, and a check of the belt [every 3 months](commissioning.md#every-3-months). LinuxCNC stops when the motor encoder and the linear encoder disagree, but that does not hold the table. The maintainer accepts this risk | None, it is a rule          | T44                            | Belt type and tension                                                                                                    |
+| H10 | Metal parts are live after a fault, or through the leakage of the drives when a PE wire breaks | One earth bar, two PE wires per servo drive, and a check of the plug and PE [every 3 months](commissioning.md#every-3-months): [ADR-0012](docs/adr/0012-one-earth-bar-and-earthed-secondary-circuits.md)                                                       | None, no safety function    | T4, T6, T83 to T85             | Residual current protection: [#16](https://github.com/johanvergeer/maho-mh400e/issues/16)                                |
+| H11 | Earth faults in the 110 V or 24 V circuits release a brake or start something                  | One side of each circuit is linked to earth, so the first fault switches off: [ADR-0012](docs/adr/0012-one-earth-bar-and-earthed-secondary-circuits.md)                                                                                                        | None, no safety function    | T6, T82                        |                                                                                                                          |
 
 ## What an emergency stop switches off
 

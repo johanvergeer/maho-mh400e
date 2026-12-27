@@ -59,18 +59,18 @@ runs on for a moment, which can break a tool or a workpiece.
 
 ## Supply and accessories
 
-| Function                                                    | Original            | New                             | Decision                                                     |
-|-------------------------------------------------------------|---------------------|---------------------------------|--------------------------------------------------------------|
-| Main switch `Q1`                                            | 01                  | None                            | [#16](https://github.com/johanvergeer/maho-mh400e/issues/16) |
-| Shared 16 A protection `Q2`                                 | 01                  | None: upstream B16              | [#18](https://github.com/johanvergeer/maho-mh400e/issues/18) |
-| Earth links on the 24 V, 110 V and 220 V secondary circuits | 03                  | None on 10 and 11               | [#15](https://github.com/johanvergeer/maho-mh400e/issues/15) |
-| Supply of the control                                       | 07                  | None for the PC or the `EK1100` | PC outside the cabinet with its own supply. Coupler: C17     |
-| Coolant pump `2M1`, M8                                      | 02, 07, 10          | None                            | Later: C21                                                   |
-| Second coolant output, M7                                   | 10, only a terminal | None                            | Reused for the valve of a mist unit: C21                     |
-| Machine light `6H1`                                         | 03                  | None                            | Later: C21                                                   |
-| Hand control unit, optional                                 | 14, 25              | None                            | Later: C21                                                   |
-| Lubrication pump                                            | 08, 12, 14          | 09                              | Kept                                                         |
-| Heat exchanger `29M2`                                       | 03                  | 21                              | Kept                                                         |
+| Function                                                    | Original            | New                             | Decision                                                                                                      |
+|-------------------------------------------------------------|---------------------|---------------------------------|---------------------------------------------------------------------------------------------------------------|
+| Main switch `Q1`                                            | 01                  | None                            | [#16](https://github.com/johanvergeer/maho-mh400e/issues/16)                                                  |
+| Shared 16 A protection `Q2`                                 | 01                  | None: upstream B16              | [#18](https://github.com/johanvergeer/maho-mh400e/issues/18)                                                  |
+| Earth links on the 24 V, 110 V and 220 V secondary circuits | 03                  | None on 10 and 11               | Taken over for 110 V and 24 V: C33, C34, [finding](protective-earthing.md#earth-links). The 220 V is not used |
+| Supply of the control                                       | 07                  | None for the PC or the `EK1100` | PC outside the cabinet with its own supply. Coupler: C17                                                      |
+| Coolant pump `2M1`, M8                                      | 02, 07, 10          | None                            | Later: C21                                                                                                    |
+| Second coolant output, M7                                   | 10, only a terminal | None                            | Reused for the valve of a mist unit: C21                                                                      |
+| Machine light `6H1`                                         | 03                  | None                            | Later: C21                                                                                                    |
+| Hand control unit, optional                                 | 14, 25              | None                            | Later: C21                                                                                                    |
+| Lubrication pump                                            | 08, 12, 14          | 09                              | Kept                                                                                                          |
+| Heat exchanger `29M2`                                       | 03                  | 21                              | Kept                                                                                                          |
 
 Dropped, because they belonged to the Philips control or were options: M and T address, BCD digits,
 NC start, read enable, program running, memory locks, test mode, B axis and 5th axis (sheets 09 to

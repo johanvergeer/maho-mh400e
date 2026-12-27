@@ -45,6 +45,24 @@ _Avoid_: Holding brake, Z brake
 Braking a servo motor by short-circuiting its windings. It has no effect at standstill.
 _Avoid_: Motor brake, which is the mechanical brake
 
+**Protective earth (PE)**:
+The green/yellow conductor that connects metal parts to earth, so that a fault to such a part switches
+off the supply instead of making it live.
+_Avoid_: Ground, GND, mass
+
+**Earth bar**:
+The one place in the cabinet where all protective earth wires come together.
+_Avoid_: Earth block, PE rail
+
+**Earth link**:
+The connection between one side of a low-voltage circuit and protective earth. It can be opened for
+measuring.
+_Avoid_: Earthing bridge, jumper
+
+**Leakage current**:
+Current that flows to earth in normal use, without a fault, for example through a mains filter.
+_Avoid_: Fault current
+
 **Enabling switch**:
 A control that allows movement only while the operator holds it halfway.
 _Avoid_: Dead man's switch

@@ -180,7 +180,64 @@ The order of all modules is part of [#24](https://github.com/johanvergeer/maho-m
 #### C11: Protective earth of the heat exchanger
 
 Sheet 21. The heat exchanger `=F26+L1+L3-M1` has a protective earth, but its `PE` terminal is drawn
-unconnected and cable `W20` is listed without a PE conductor (2x0.75 mm²).
+unconnected and cable `W20` is listed without a PE conductor (2x0.75 mm²). `W20` becomes a cable
+with a PE conductor, through a PE terminal on `-X440` to the earth bar (C30).
+
+#### C30: One earth bar instead of block `-X5`
+
+Sheet 06. Distribution block `=F0+L1-X5` (`PTFIX 12X4 GN`) disappears. A copper earth bar on the
+mounting plate replaces it, with one screw per wire: about 28 now, plus spare ones for C21. The PE
+of the supply goes from `-X001` to this bar. Every earth symbol in the schematic means a wire of
+its own to the bar, and no part gets its earth through another part
+([ADR-0012](docs/adr/0012-one-earth-bar-and-earthed-secondary-circuits.md)).
+
+The type of the bar is part of [#26](https://github.com/johanvergeer/maho-mh400e/issues/26).
+
+#### C31: Protective earth of the servo drives and their filters
+
+Sheets 13, 15 and 17, and the wire list. As drawn, each drive gets its earth through its filter.
+
+- Each drive gets two wires of 4 mm² to the bar: one on each of its two earth screws. The PE of the
+  motor cable shares the second screw. This deviates from Delta, which asks for one wire of 10 mm²
+  ([ADR-0012](docs/adr/0012-one-earth-bar-and-earthed-secondary-circuits.md)).
+- Each filter gets its own wire of 4 mm² to the bar.
+- The wire list ends the PE of `=F7=F1+L1-G1` on `CN1 (I/O)` and that of `=F7=F2+L1-G1` on
+  `CN2 (Encoder)`. Both must end on the earth screws. Do not wire them from the list.
+
+#### C32: Protective earth of the other parts
+
+Each of these gets a wire of its own to the bar, or a PE terminal that does:
+
+| Sheet     | Part                                                                                 | PE                                                              |
+|-----------|--------------------------------------------------------------------------------------|-----------------------------------------------------------------|
+| 07        | VFD `=F1+L1-J1`                                                                      | 4 mm²                                                           |
+| 07        | Brake resistor `=F1+L1+L2-R1`                                                        | 4 mm²                                                           |
+| 15        | Brake resistor `=F7=F2+L1-R1`                                                        | 2.5 mm², or as thick as its wires                               |
+| 08        | Hydraulic pump, terminal `-X420-4`                                                   | 2.5 mm², and the PE wire in `W2`                                |
+| 09        | Lubrication pump, new PE terminal on `-X430`                                         | 2.5 mm², and the PE wire in `W3`                                |
+| 10        | Transformer `=F6+L1+L2-T1`, both `GND` terminals                                     | 2.5 mm² each                                                    |
+| 11        | 24 V supplies `=F6+L1-G1` and `-G2`                                                  | 2.5 mm² each                                                    |
+| Not drawn | Mounting plate, cabinet, door, transformer compartment, control panel, machine frame | At least 2.5 mm² in a duct, 4 mm² outside; flexible to the door |
+
+The metal parts keep their earth bolts, with bare metal under the lug, and their original wires when
+these are undamaged. The gearbox motors run on 24 V and get no wire of their own.
+
+#### C33: One side of the 110 V linked to earth
+
+Sheet 10. Not in the schematic. Link block `=F6+L1-X1`, the side of transformer terminals 11 and
+13, to the earth bar with a labelled link that can be opened for measuring. An earth fault in the
+other wire then switches off `=F6+L1-F1`. Block `-X1` comes before the contactors, so the link
+always works. The original had this link too
+([finding](docs/findings/protective-earthing.md#earth-links)).
+
+Cover the unused terminals 4 to 10 of the transformer: they are live.
+
+#### C34: 0 V of the 24 V linked to earth
+
+Sheet 11. Not in the schematic. Link block `=F6+L1-X3` to the earth bar with a labelled link that
+can be opened for measuring, and nowhere else. The 0 V of `=F6+L1-G2` must get its earth through
+`-G1` and not have a link of its own. How they are connected is part of
+[#19](https://github.com/johanvergeer/maho-mh400e/issues/19).
 
 #### C17: 24 V supply for the EtherCAT coupler
 

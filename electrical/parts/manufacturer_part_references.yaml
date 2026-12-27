@@ -1,5 +1,34 @@
 # yaml-language-server: $schema=./.schemas/manufacturer_parts_schema.json
 manufacturers:
+  - name: ABB
+    website: abb.com
+    parts:
+      - reference: ACS880-01
+        description: Not used on this machine. The manual explains the earthing rules of IEC 61800-5-1
+        manufacturer_url: https://library.e.abb.com/public/0bac1275fc4d4228b00d195737643433/EN_ACS880-01_HW_V.pdf
+        files:
+          - type: manual
+            filename: EN_ACS880-01_HW_V.pdf
+            sections:
+              - pdf_page: 88
+                topic: Size of the protective earth conductor, also behind a connector
+  - name: Bender
+    website: bender.de
+    parts:
+      - reference: Earthed and unearthed control circuits
+        description: Articles about control circuits and insulation. Not a part
+        manufacturer_url: https://www.bender-group.com/fileadmin/user_upload/Steuerstromkreise_HSellner_EN.pdf
+        files:
+          - type: manual
+            filename: Steuerstromkreise_HSellner_EN.pdf
+            sections:
+              - pdf_page: 2
+                topic: Earthed or unearthed control circuits
+          - type: manual
+            filename: Isolationswiderstand_pruefen_messen_ueberwachen_de_m_Literaturhinweis.pdf
+            sections:
+              - pdf_page: 2
+                topic: Test voltage and minimum insulation resistance (table 2)
   - name: Beckhoff
     website: beckhoff.com/nl-nl
     parts:
@@ -183,6 +212,9 @@ manufacturers:
           - type: manual
             filename: Manual_MS300.pdf
             sections:
+              - doc_page: 32
+                pdf_page: 41
+                topic: Size of the earth wire, and type of residual current device
               - pdf_page: 23
                 doc_page: 14
                 topic: frame
@@ -271,6 +303,12 @@ manufacturers:
           - type: manual
             filename: Manual_ASDA-B3.pdf
             sections:
+              - pdf_page: 5
+                topic: Leakage current and size of the earth wire
+              - pdf_page: 39
+                topic: Earth screws of the drive
+              - pdf_page: 58
+                topic: Residual current device and maximum fault loop impedance
               - pdf_page: 79
                 topic: Wiring method for single-phase power supply
               - pdf_page: 48
@@ -319,6 +357,12 @@ manufacturers:
           - type: manual
             filename: Manual_ASDA-B3.pdf
             sections:
+              - pdf_page: 5
+                topic: Leakage current and size of the earth wire
+              - pdf_page: 39
+                topic: Earth screws of the drive
+              - pdf_page: 58
+                topic: Residual current device and maximum fault loop impedance
               - pdf_page: 121
                 topic: Limits of the digital outputs (40 mA)
               - pdf_page: 434
