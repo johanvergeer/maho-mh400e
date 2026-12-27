@@ -18,4 +18,5 @@ technical benefit.
 ## Consequences
 
 - The cabinet keeps a legacy voltage, so its wiring and documentation need extra care.
-- The transformer can still be replaced if it fails.
+- The transformer can still be replaced if it fails, or if it trips the supply breaker or gives the
+  spindle brake too little voltage ([finding](../findings/supply-load.md#when-the-control-transformer-has-to-go)).

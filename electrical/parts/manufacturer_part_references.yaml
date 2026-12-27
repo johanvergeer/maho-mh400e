@@ -12,6 +12,17 @@ manufacturers:
             sections:
               - pdf_page: 88
                 topic: Size of the protective earth conductor, also behind a connector
+      - reference: DS203NC B16 A30
+        description: Breaker with residual current device in the distribution board, 30 mA, type A
+        properties:
+          amperage: 16A
+          voltage: 400-415V AC
+        files:
+          - type: datasheet
+            filename: DS203NC_B16_A30_2CSR256140R1165.pdf
+            sections:
+              - pdf_page: 1
+                topic: Ratings, and three protected poles out of four
       - reference: BW425TPSN
         description: Enclosed main switch, 25 A, three phases and switched neutral. Already on the wall
         manufacturer_url: https://search.abb.com/library/Download.aspx?DocumentID=1SCC340015C0201&LanguageCode=en&DocumentPartId=&Action=Launch
@@ -720,11 +731,31 @@ manufacturers:
         files:
           - type: datasheet
             filename: db_en_trio_ps_2g_1ac_24dc_10_105901_en_00.pdf
+            sections:
+              - pdf_page: 3
+                topic: Input current and inrush current
           - type: drawing
             filename: pxc_2903149_06_01_TRIO-PS-2G-1AC-24DC-10_2D.pdf
   - name: Schneider Electric
     website: https://www.se.com/nl/nl/
     parts:
+      - reference: Selection of breakers and contactors
+        description: General advice in the catalogs. Not a part
+        files:
+          - type: catalog
+            filename: tesys_catalog_2025.pdf
+            sections:
+              - pdf_page: 310
+                topic: Inrush current of transformers, 20 to 40 times the rated current
+          - type: catalog
+            filename: Laagspanningssystemen en -componenten 2013.pdf
+            sections:
+              - pdf_page: 46
+                topic: Tripping curves B, C and D
+              - pdf_page: 47
+                topic: Unwanted tripping, and current in the neutral conductor
+              - pdf_page: 735
+                topic: Factor 0.8 for breakers side by side
       - reference: A9F74102
         description: iC60N - Miniature circuit breaker 1P - In=2A - C curve
         manufacturer_url: https://www.se.com/nl/nl/product/A9F74102/ic60n-installatieautomaat-1p-in2a-ckarakteristiek/
