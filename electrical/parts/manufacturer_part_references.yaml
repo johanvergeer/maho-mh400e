@@ -331,6 +331,10 @@ manufacturers:
           - type: manual
             filename: Manual_ASDA-B3.pdf
             sections:
+              - pdf_page: 112
+                topic: Pins of CN1 on the -E model (26 pins)
+              - pdf_page: 457
+                topic: Function of the digital outputs (P2.018, P2.019)
               - pdf_page: 5
                 topic: Leakage current and size of the earth wire
               - pdf_page: 39
@@ -366,6 +370,8 @@ manufacturers:
           - type: catalog
             filename: Catalog_ASDA_B3.pdf
             sections:
+              - pdf_page: 75
+                topic: Wiring diagram of the B3A-E, with the pins of CN1
               - pdf_page: 34
                 topic: Servo Drive Model Information
               - pdf_page: 35
@@ -385,6 +391,10 @@ manufacturers:
           - type: manual
             filename: Manual_ASDA-B3.pdf
             sections:
+              - pdf_page: 112
+                topic: Pins of CN1 on the -E model (26 pins)
+              - pdf_page: 457
+                topic: Function of the digital outputs (P2.018, P2.019)
               - pdf_page: 5
                 topic: Leakage current and size of the earth wire
               - pdf_page: 39
@@ -408,6 +418,8 @@ manufacturers:
           - type: catalog
             filename: Catalog_ASDA_B3.pdf
             sections:
+              - pdf_page: 75
+                topic: Wiring diagram of the B3A-E, with the pins of CN1
               - pdf_page: 34
                 topic: Servo Drive Model Information
               - pdf_page: 35

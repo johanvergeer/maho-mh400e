@@ -110,7 +110,8 @@ down:
   brake released. Relay `RSB1A120BDPV` takes 0.45 W, about 19 mA, and switches 12 A at 28 V DC. The
   brake takes 21.5 W, 0.9 A (the catalog, p. 47).
 - **One fault is enough to drop the table.** Only output `DO3` of the drive controls that contactor
-  (sheet 15), and the 24 V does not pass the safety relay (sheets 11 and 15). When the output or the
+  (sheet 15; our drive has no `DO3`, so it becomes `DO2`:
+  [finding](voltage-separation.md#the-output-for-the-brake)), and the 24 V does not pass the safety relay (sheets 11 and 15). When the output or the
   contactor sticks, STO removes the torque while the brake stays released.
 - **As drawn, the brake cannot be tested.** The drive releases the brake whenever it is switched on
   (p. 70), while the test needs a closed brake and a motor that pushes.

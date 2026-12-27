@@ -110,10 +110,24 @@ Sheets 11 and 15. Not in the schematic.
 - **Two inputs**, on both brake terminals of `-X450`. With the brake released the first must be 24 V
   and the second 0 V. One input is not enough: it sees only one of the two contacts. They also show
   a stuck contact and a broken wire to the brake.
-- For these inputs the 0 V of `=F6+L1-G2` must be connected to that of `=F6+L1-G1`. Where is part of
-  [#19](https://github.com/johanvergeer/maho-mh400e/issues/19).
+- For these inputs the 0 V of `=F6+L1-G2` is connected to that of `=F6+L1-G1`: C43.
 
 The modules are part of [#24](https://github.com/johanvergeer/maho-mh400e/issues/24).
+
+#### C42: Pins of `CN1` on the servo drives
+
+Sheets 13, 15 and 17. The sheets use the pins of the `-L` model, but our drives are the `-E` model
+([finding](docs/findings/voltage-separation.md#the-wrong-pins-on-cn1)). **Do not wire `CN1` as drawn:
+24 V then reaches the wrong pins, which probably destroys the drive.**
+
+| Signal                                             | Drawn       | Becomes                          |
+|----------------------------------------------------|-------------|----------------------------------|
+| `COM+`, to 0 V                                     | 11          | 5                                |
+| `DI2`, limit switch                                | 10          | 7                                |
+| Brake relay `=F7=F2+L1-K1`, only the vertical axis | `DO3`, 3, 2 | `DO2`, 17 for `+` and 18 for `-` |
+| `GND`, not connected                               | 19          | 10, not connected                |
+
+`DO2` needs the setting `P2.019` = `0x0108`. Set and measure it before the relay is connected (T95).
 
 #### C13: Limit switch override selectors on the door
 
@@ -309,9 +323,14 @@ Cover the unused terminals 4 to 10 of the transformer: they are live. C36 covers
 #### C34: 0 V of the 24 V linked to earth
 
 Sheet 11. Not in the schematic. Link block `=F6+L1-X3` to the earth bar with a labelled link that
-can be opened for measuring, and nowhere else. The 0 V of `=F6+L1-G2` must get its earth through
-`-G1` and not have a link of its own. How they are connected is part of
-[#19](https://github.com/johanvergeer/maho-mh400e/issues/19).
+can be opened for measuring, and nowhere else. The 0 V of `=F6+L1-G2` gets its earth through the wire
+of C43, and has no link of its own.
+
+#### C43: One 0 V for both 24 V supplies
+
+Sheet 11. Not in the schematic. A wire of 1.5 mm² runs from `-` of `=F6+L1-G2` to block
+`=F6+L1-X3`, so that LinuxCNC can measure the brake (C29). The +24 V of the two supplies are never
+connected ([finding](docs/findings/voltage-separation.md#the-0-v-of-the-two-24-v-supplies)).
 
 #### C17: 24 V supply for the EtherCAT coupler
 
@@ -355,8 +374,9 @@ and its 24 V signals. The signals move to a new strip `-X220`, next to the other
 | `-X430-4` | `U24-012`  | Lubrication reservoir level | `-X220-2` |
 | `-X430-5` | `U24-011`  | 24 V supply of the signals  | `-X220-3` |
 
-As drawn, one cable, `W3`, carries all five wires to the pump. Whether the signals get a cable of
-their own is not decided yet. This change still has to be reviewed.
+Cable `W3` stays. It is the original one, and it carried 110 V and 24 V then too. Its insulation is
+measured first (T94), and it is replaced when that fails
+([finding](docs/findings/voltage-separation.md#different-voltages-in-one-cable-or-strip)).
 
 ### Later phase
 
@@ -432,16 +452,39 @@ them black, as in [ADR-0004](docs/adr/0004-wire-colors-as-in-the-schematic.md).
 
 Source for the voltage: the nameplate, `heat_exchanger/20261223_164717.jpg` in `photos.machine`.
 
-#### C15: Signal wire of the control transformer named as 0 V
+#### C15: Signal wires named as 0 V
 
-Sheet 10, column 9. Wire `U0-007` runs from contact `-K1:13` to input `I1` of the EL1002. It is named
-and colored as 0 V (`DBWH`), but it carries 24 V when `-K1` closes, because `-K1:14` is connected to
-the 24 V supply `U24-014`. Give it a free `U24` number and the color of the other 24 V wires, dark
-blue (`DB`).
+These wires are named and colored as 0 V (`DBWH`), but carry 24 V when a contact closes:
 
-The wire now starts at the relay of C41 instead of `-K1`.
+| Sheet | Wires                | From                                                                   |
+|-------|----------------------|------------------------------------------------------------------------|
+| 08    | `U0-003`, `U0-004`   | Contacts of the hydraulic pump, to the `EL1002`                        |
+| 10    | `U0-007`             | Relay of C41, drawn as contact `-K1:13`, to input `I1` of the `EL1002` |
+| 20    | `U0-019` to `U0-033` | The gearbox switches, to the `EL1809`                                  |
 
-Do not connect this wire to 0 V by its name: closing the contact would then short-circuit the 24 V.
+Give each a free `U24` number and the color of the other 24 V wires, dark blue (`DB`).
+
+Do not connect them to 0 V by their name: a closing contact would then short-circuit the 24 V.
+
+#### C44: Wires of the gearbox motors and the spindle brake
+
+- **Sheet 19:** `P0-002`, `P0-003` and `P0-004` are named and colored as 0 V, but carry 24 V when the
+  motor turns the other way. Give each a free `P24` number and the color dark blue (`DB`). Do not
+  connect them to 0 V.
+- **Sheet 07, column 10:** `N110-001` is the DC wire from rectifier `=F1+L3-E1` to the coil of the
+  spindle brake, not the return of the 110 V. Give it a name of its own, and do not connect it to the
+  other `N110` wires.
+
+#### C45: Labels and colors of the distribution blocks
+
+Sheets 06, 10, 11 and 22. `-X1`, `-X2` and `-X3` each occur in more than one function: `-X3` is L3 on
+sheet 06 and 0 V DC on sheet 11
+([finding](docs/findings/voltage-separation.md#blocks-that-look-alike)).
+
+- The label on each block has the full name and the voltage, such as `=F6-X3 / 0 V DC`.
+- `=F0+L1-X4`, the N, becomes `PTFIX 12X4 BU`. The parts list has it in brown, like L2.
+- `=F6+L1-X3`, the 0 V, gets another color than the blue of the N. Blue/white matches its wires. The
+  type is part of [#26](https://github.com/johanvergeer/maho-mh400e/issues/26).
 
 #### C16: Location of the X-axis limit switch
 
