@@ -60,6 +60,7 @@ What we know about it decides the place, without exceptions:
 | Chosen, and why                         | ADR in `docs/adr/`            |
 | The schematic must differ               | `electrical/changes.md`       |
 | Has to be tested on the machine         | `electrical/commissioning.md` |
+| Can injure someone                      | `electrical/hazards.md`       |
 | What a term means                       | `GLOSSARY.md`                 |
 
 Correct a finding in place when it is wrong. Replace an ADR with a new one when the choice changes.
@@ -69,6 +70,12 @@ issue instead of repeating its questions. Close an issue with a link to where th
 
 Issues: propose title and gist, and create one only after the user's approval. Give each one a
 domain label and `question` or `task`. Add `safety` or `at-machine` where it applies.
+
+### Hazards
+
+`electrical/hazards.md` lists every hazard the electrical design controls, and what an emergency stop
+switches off. Neither list is ever complete. When something new comes up, also in a conversation or
+in another subject, add it in the same change and tell the user.
 
 ### Tests on the machine
 

@@ -26,14 +26,14 @@ project: the vertical axis is Z.
 
 ## Axes
 
-| Function                                                    | Original | New            | Decision                                                                                                                                          |
-|-------------------------------------------------------------|----------|----------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
-| Drives, tachogenerators, chokes, transformer `7T1`          | 04, 05   | 13, 15, 17     | Replaced by servo drives                                                                                                                          |
-| Axis motors short-circuited over 1 ohm in an emergency stop | 05, 07   | None: STO only | Active braking required: [#20](https://github.com/johanvergeer/maho-mh400e/issues/20), [#4](https://github.com/johanvergeer/maho-mh400e/issues/4) |
-| Brake of the vertical axis `9Y1`                            | 06       | 15             | [#4](https://github.com/johanvergeer/maho-mh400e/issues/4)                                                                                        |
-| Switch `7S1`, releases that brake and enables the drives    | 06, 09   | None           | Dropped. A forgotten switch can let the axis drop                                                                                                 |
-| Limit switches                                              | 15, 20   | 13 to 18       | Kept, but they stop only their own axis                                                                                                           |
-| Linear encoders                                             | 24       | 12             | Kept: [#23](https://github.com/johanvergeer/maho-mh400e/issues/23)                                                                                |
+| Function                                                    | Original | New            | Decision                                                                                                                                                 |
+|-------------------------------------------------------------|----------|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Drives, tachogenerators, chokes, transformer `7T1`          | 04, 05   | 13, 15, 17     | Replaced by servo drives                                                                                                                                 |
+| Axis motors short-circuited over 1 ohm in an emergency stop | 05, 07   | None: STO only | Horizontal axes may coast: [ADR-0006](../adr/0006-emergency-stop-with-sto.md). Vertical axis: [#4](https://github.com/johanvergeer/maho-mh400e/issues/4) |
+| Brake of the vertical axis `9Y1`                            | 06       | 15             | [#4](https://github.com/johanvergeer/maho-mh400e/issues/4)                                                                                               |
+| Switch `7S1`, releases that brake and enables the drives    | 06, 09   | None           | Dropped. A forgotten switch can let the axis drop                                                                                                        |
+| Limit switches                                              | 15, 20   | 13 to 18       | Kept, but they stop only their own axis                                                                                                                  |
+| Linear encoders                                             | 24       | 12             | Kept: [#23](https://github.com/johanvergeer/maho-mh400e/issues/23)                                                                                       |
 
 The maintainer adds that `7S1` also served to turn an axis off its limit switch by hand. The
 override selectors (C13) replace that, but only while the drive works. Moving the vertical axis
@@ -114,7 +114,7 @@ being released. This agrees with sheet 07 and with the equipment list, which nam
 
 ## Unknown
 
-- Whether the Delta drives brake the motor themselves when STO acts. Their manual should say.
-- The order of the Beckhoff modules. It is not on sheets 06 to 22. Modules behind the `EL9100` lose
-  their 24 V in an emergency stop. If the input `ESTOP_ACTIVE` (sheet 22) is one of them, it cannot
-  report the emergency stop, because the module supplies its contact.
+- Whether the Delta drives brake the motor themselves when STO acts. Their manual does not say
+  clearly: [finding](stopping-the-axes.md).
+- The order of the Beckhoff modules. It is not on sheets 06 to 22. What it has to
+  meet is in C27.

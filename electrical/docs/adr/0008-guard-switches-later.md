@@ -35,7 +35,10 @@ a program error or with a bystander present.
   the open guard. A key switch selects it. It allows jogging only, at low axis and spindle speed,
   and no program.
 - For the CE assessment, spindle and axes may then move only while the operator holds a control
-  ([finding](../findings/legal-requirements.md)). How to build that belongs to
-  [#20](https://github.com/johanvergeer/maho-mh400e/issues/20).
-- STO cannot limit a speed, and a limit in LinuxCNC is not personal safety. What enforces the low
-  speed is open: [#20](https://github.com/johanvergeer/maho-mh400e/issues/20).
+  ([finding](../findings/legal-requirements.md)). An enabling switch does that. It is wired to STO:
+  letting go or squeezing it fully stops everything.
+- STO cannot limit a speed, and the manuals of the drives and the VFD describe no safely limited speed.
+  LinuxCNC limits the speed, for private use only. **The risk:** after a software fault the machine
+  moves too fast until the operator lets go. The maintainer accepts that.
+- Keep room for a safety relay that watches the speed, with its sensors. Whether paid work needs it
+  is decided in the CE assessment.

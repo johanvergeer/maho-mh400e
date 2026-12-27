@@ -28,7 +28,7 @@ Axis names are those of this project: the vertical axis is Z. The list calls it 
 
 | Codes                  | Monitored by the Philips                                   | Now                                                                                                |
 |------------------------|------------------------------------------------------------|----------------------------------------------------------------------------------------------------|
-| `*05`, `I01`, `I05`    | Emergency stop, or interface without power                 | Safety relay: [#20](https://github.com/johanvergeer/maho-mh400e/issues/20)                         |
+| `*05`, `I01`, `I05`    | Emergency stop, or interface without power                 | Safety relay: [ADR-0006](../adr/0006-emergency-stop-with-sto.md)                                   |
 | `*03`                  | Control warmer than 65 °C                                  | Drives and VFD guard themselves, a thermostat guards the cabinet: C23                              |
 | Axis `01` to `03`      | Linear encoder: early warning, fault, power supply         | `EL5021` and LinuxCNC, [see below](#linear-encoders)                                               |
 | Axis `04`, `07`, `09`  | Axis does not follow, or moves while it should stand still | LinuxCNC, and the drive as a second check, [see below](#axis-does-not-follow)                      |
@@ -134,9 +134,9 @@ Every fault above is caused once: see [`commissioning.md`](../../commissioning.m
 
 ## Unknown
 
-- Whether the drives brake the motor after `AL180` and `AL3E3`, or let it coast. Belongs to
-  [#20](https://github.com/johanvergeer/maho-mh400e/issues/20) and
-  [#22](https://github.com/johanvergeer/maho-mh400e/issues/22).
+- Whether the drives brake the motor after `AL180` and `AL3E3`, or let it coast. Setting `605Bh` should
+  decide it ([finding](stopping-the-axes.md)), and the bench test shows it:
+  [#28](https://github.com/johanvergeer/maho-mh400e/issues/28).
 - Whether the lubrication signals show a broken wire as a fault. Can be measured on the pump.
 - Whether the `EL5021` can read these linear encoders at all:
   [#23](https://github.com/johanvergeer/maho-mh400e/issues/23).

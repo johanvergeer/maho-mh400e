@@ -219,6 +219,9 @@ manufacturers:
               - doc_page: 194
                 pdf_page: 203
                 topic:  Specifications 460V models three-phase
+              - doc_page: 774
+                pdf_page: 783
+                topic: Safe Torque Off, performance level
           - filename: Catalog_MS300.pdf
             type: catalog
           - filename: Software_VFD-Explorer-Lite_V1.00.zip
@@ -282,6 +285,18 @@ manufacturers:
                 topic: Alarm when EtherCAT data stops (P3.022)
               - pdf_page: 882
                 topic: Alarm list
+              - pdf_page: 31
+                topic: Dynamic brake when the drive loses power
+              - pdf_page: 160
+                topic: Risks of STO, and the test every 3 months
+              - pdf_page: 161
+                topic: Safety parameters of STO (PL, category)
+              - pdf_page: 178
+                topic: Validation test of STO
+              - pdf_page: 430
+                topic: Motor stop mode, dynamic brake or coasting (P1.032)
+              - pdf_page: 779
+                topic: Motor stop mode over EtherCAT (605Bh)
           - type: catalog
             filename: Catalog_ASDA_B3.pdf
             sections:

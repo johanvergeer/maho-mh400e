@@ -66,6 +66,16 @@ location becomes `+L1+L2`.
 
 Which resistor is open: [#3](https://github.com/johanvergeer/maho-mh400e/issues/3).
 
+#### C25: The safety relay can also apply the brake of the vertical axis
+
+Sheets 11 and 15. Brake contactor `=F7=F2+L1-K1` is controlled only by output `DO3` of the drive. When
+that output or the contactor sticks, an emergency stop removes the torque while the brake stays
+released, and the table can fall ([finding](docs/findings/stopping-the-axes.md)).
+
+The safety relay must be able to cut the supply of the brake by itself, so that one fault cannot keep
+the brake released. How, and at which moment, is open:
+[#4](https://github.com/johanvergeer/maho-mh400e/issues/4).
+
 #### C13: Limit switch override selectors on the door
 
 Sheets 14, 16 and 18. The selectors `=F7=F1-S2`, `=F7=F2-S2` and `=F7=F3-S2` (`XB5AD25`) move from
@@ -94,6 +104,34 @@ Sheet 22. Add terminals in the safety circuit for the guard switches, the key sw
 mode, and the emergency stop and enabling switch of a hand control unit. Labelled jumpers close the
 stop circuits until the parts are fitted. The enabling switch gets no jumper: without it, moving with
 a guard open is not released. See [ADR-0008](docs/adr/0008-guard-switches-later.md).
+
+#### C26: Two test buttons for the STO channels
+
+Sheet 22. Add a push button with a normally closed contact in channel A, between contact `-S1:24` and
+distribution block `-X1`, and one in channel B, between contact `-S1:34` and block `-X2`. Each button
+interrupts one channel of all drives and the VFD at once. It cannot bridge a channel.
+
+An emergency stop always opens both channels, so it hides a channel that no longer works. The buttons
+make the [test every 3 months](commissioning.md#every-3-months) possible without touching the wiring.
+They go inside the cabinet if everything there is safe to touch while it is live, and otherwise
+behind a lockable cover on the door. Type and place are part of
+[#21](https://github.com/johanvergeer/maho-mh400e/issues/21).
+
+#### C27: Which modules lose their 24 V in an emergency stop
+
+Sheets 07, 14, 16, 18 and 22. The modules behind the `EL9100` lose their 24 V in an emergency stop.
+The schematic does not show which those are. They must match the
+[list of what an emergency stop switches off](hazards.md#what-an-emergency-stop-switches-off):
+
+- **Behind the `EL9100`:** the outputs of the hydraulic pump, the lubrication pump and the gearbox
+  motors.
+- **Before it:** all inputs, including `ESTOP_ACTIVE`, and the outputs of the contactors for the mains
+  of the drives (`EL2004`, `=F7-N1-N6`), the VFD (`=F1+L1-K1`) and the control transformer.
+- **Conflict on sheet 07:** the spindle brake and the mains contactor of the VFD are on the same
+  `EL2002`. The mains stays on, but the brake has to engage. C2 moves the control of the brake to the
+  VFD, which solves this. If that changes, the two need separate modules.
+
+The order of all modules is part of [#24](https://github.com/johanvergeer/maho-mh400e/issues/24).
 
 ### Supply and cooling
 
@@ -166,8 +204,8 @@ Choose a hand control unit with an emergency stop and an enabling switch, a cont
 holds down to allow movement. With a guard open, letting go must stop the spindle and the axes
 ([finding](docs/findings/legal-requirements.md)). Both must be wired to the safety circuit: a signal
 that only reaches LinuxCNC, for example over USB, does not count
-([ADR-0005](docs/adr/0005-hardwired-personal-safety.md)). The type and the wiring depend on the
-safety functions: [#20](https://github.com/johanvergeer/maho-mh400e/issues/20).
+([ADR-0005](docs/adr/0005-hardwired-personal-safety.md)). The type and the wiring are
+part of [#21](https://github.com/johanvergeer/maho-mh400e/issues/21).
 
 The tool setter is a switch on the table that the tool touches with the spindle stopped. LinuxCNC
 then reads the position of the vertical axis, so nobody holds a piece of paper under the tool. The
