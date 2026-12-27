@@ -33,6 +33,14 @@ How unlikely it is that a safety function fails when it is needed, from `a` (low
 Safe Torque Off. Removes the torque of a motor. It does not brake, hold or isolate.
 _Avoid_: Safe stop, power off
 
+**SS1**:
+Safe Stop 1. The motor first brakes itself to a standstill, and then STO removes the torque.
+_Avoid_: Soft stop, delayed STO
+
+**Motor brake**:
+The mechanical brake inside the motor of the vertical axis. It closes without power, and is for holding.
+_Avoid_: Holding brake, Z brake
+
 **Dynamic brake**:
 Braking a servo motor by short-circuiting its windings. It has no effect at standstill.
 _Avoid_: Motor brake, which is the mechanical brake
@@ -44,3 +52,8 @@ _Avoid_: Dead man's switch
 **Setting mode**:
 The operating mode for setting up a workpiece with a guard open, with only slow movement by hand.
 _Avoid_: Manual mode, override
+
+**DGUV**:
+Deutsche Gesetzliche Unfallversicherung, the umbrella organisation of the German statutory accident
+insurers. Its information sheets are expert advice, not law.
+_Avoid_: The standard, the DGUV norm

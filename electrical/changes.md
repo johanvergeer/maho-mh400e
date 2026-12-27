@@ -19,7 +19,7 @@ Once a change is in the schematic, name the export that contains it under the en
 
 Sheet 07. The coil is drawn as `=F1+L1-K2` (column 7) and the contacts that switch the brake as
 `=F1+L1-K3` (column 9). They are the same contactor, `-K2`. `-K3` disappears, so the bill of
-materials needs three `LP1K0601BD` instead of four.
+materials needs three `LP1K0601BD` instead of four, and two after C28.
 
 #### C2: The VFD controls the spindle brake
 
@@ -66,15 +66,53 @@ location becomes `+L1+L2`.
 
 Which resistor is open: [#3](https://github.com/johanvergeer/maho-mh400e/issues/3).
 
-#### C25: The safety relay can also apply the brake of the vertical axis
+#### C25: The safety relay stops the vertical axis with a delay, and can apply its brake
 
-Sheets 11 and 15. Brake contactor `=F7=F2+L1-K1` is controlled only by output `DO3` of the drive. When
-that output or the contactor sticks, an emergency stop removes the torque while the brake stays
-released, and the table can fall ([finding](docs/findings/stopping-the-axes.md)).
+Sheets 11, 15 and 22. In an emergency stop the motor stops this axis first, and the torque goes away
+after that ([ADR-0011](docs/adr/0011-controlled-stop-for-the-vertical-axis.md)). As drawn, STO acts
+at once, and one stuck contact keeps the brake released.
 
-The safety relay must be able to cut the supply of the brake by itself, so that one fault cannot keep
-the brake released. How, and at which moment, is open:
-[#4](https://github.com/johanvergeer/maho-mh400e/issues/4).
+- Both STO channels of drive `=F7=F2+L1-G1` come from delayed contacts of the safety relay, no
+  longer from blocks `-X1` and `-X2`.
+- A third contact with the same delay goes in the +24 V wire of the brake itself, between
+  `=F6+L1-G2` and `-X450`. In the wire of the coil it would not help when the contact of `-K1`
+  sticks.
+- The relay on sheet 22 has two delayed contacts, so it does not fit. Which one replaces it is open:
+  [#21](https://github.com/johanvergeer/maho-mh400e/issues/21).
+
+When the cost gets out of hand, the fallback is STO and brake at once. The relay on sheet 22 is then
+enough: STO keeps its contacts, and one delayed contact goes in the wire of the brake.
+
+#### C28: A small relay switches the brake of the vertical axis
+
+Sheet 15. Contactor `=F7=F2+L1-K1` (`LP1K0601BD`) becomes relay `RSB1A120BDPV`, because the drive
+cannot switch the coil of the contactor
+([finding](docs/findings/stopping-the-axes.md#control-of-the-brake)).
+
+- Its contact goes in the 0 V wire of the brake, and the contact of the safety relay in the +24 V
+  wire (C25). Each of them can apply the brake by itself, also when one wire of the brake has a
+  short circuit to 24 V or 0 V.
+- Module `=F7=F2+L1-V1` disappears: the relay has its own protection. Check the polarity of its coil
+  before connecting it.
+- The coil of the brake itself has no suppression in the schematic. That is part of
+  [#27](https://github.com/johanvergeer/maho-mh400e/issues/27), because a plain diode makes the
+  brake slower.
+
+#### C29: LinuxCNC can apply the brake of the vertical axis, and sees its supply
+
+Sheets 11 and 15. Not in the schematic.
+
+- **One output** feeds the coil of `-K1`, instead of `=F6+L1-Q2`. The brake then releases only when
+  the drive and LinuxCNC both ask for it. LinuxCNC can apply it, for the brake test, but never
+  release it alone. This output stays on in an emergency stop, so its module goes before the
+  `EL9100` (C27).
+- **Two inputs**, on both brake terminals of `-X450`. With the brake released the first must be 24 V
+  and the second 0 V. One input is not enough: it sees only one of the two contacts. They also show
+  a stuck contact and a broken wire to the brake.
+- For these inputs the 0 V of `=F6+L1-G2` must be connected to that of `=F6+L1-G1`. Where is part of
+  [#19](https://github.com/johanvergeer/maho-mh400e/issues/19).
+
+The modules are part of [#24](https://github.com/johanvergeer/maho-mh400e/issues/24).
 
 #### C13: Limit switch override selectors on the door
 
@@ -107,9 +145,11 @@ a guard open is not released. See [ADR-0008](docs/adr/0008-guard-switches-later.
 
 #### C26: Two test buttons for the STO channels
 
-Sheet 22. Add a push button with a normally closed contact in channel A, between contact `-S1:24` and
-distribution block `-X1`, and one in channel B, between contact `-S1:34` and block `-X2`. Each button
-interrupts one channel of all drives and the VFD at once. It cannot bridge a channel.
+Sheet 22. Add a push button with a normally closed contact in channel A, between contact `-S1:24`
+and distribution block `-X1`, and one in channel B, between contact `-S1:34` and block `-X2`. Each
+button interrupts one channel of all drives and the VFD at once. It cannot bridge a channel. The STO
+wires of the vertical axis no longer pass these blocks (C25), so each button needs a second contact
+for them.
 
 An emergency stop always opens both channels, so it hides a channel that no longer works. The buttons
 make the [test every 3 months](commissioning.md#every-3-months) possible without touching the wiring.
@@ -125,8 +165,10 @@ The schematic does not show which those are. They must match the
 
 - **Behind the `EL9100`:** the outputs of the hydraulic pump, the lubrication pump and the gearbox
   motors.
-- **Before it:** all inputs, including `ESTOP_ACTIVE`, and the outputs of the contactors for the mains
-  of the drives (`EL2004`, `=F7-N1-N6`), the VFD (`=F1+L1-K1`) and the control transformer.
+- **Before it:** all inputs, including `ESTOP_ACTIVE`, and the outputs of the contactors for the
+  mains of the drives (`EL2004`, `=F7-N1-N6`), the VFD (`=F1+L1-K1`) and the control transformer.
+  Also the output for the brake of the vertical axis (C29): the brake must not close while the motor
+  still stops the axis.
 - **Conflict on sheet 07:** the spindle brake and the mains contactor of the VFD are on the same
   `EL2002`. The mains stays on, but the brake has to engage. C2 moves the control of the brake to the
   VFD, which solves this. If that changes, the two need separate modules.

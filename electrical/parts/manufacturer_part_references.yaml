@@ -319,6 +319,16 @@ manufacturers:
           - type: manual
             filename: Manual_ASDA-B3.pdf
             sections:
+              - pdf_page: 121
+                topic: Limits of the digital outputs (40 mA)
+              - pdf_page: 434
+                topic: Timing of the brake at Servo Off (P1.043)
+              - pdf_page: 497
+                topic: Alarm when EtherCAT data stops (P3.022)
+              - pdf_page: 777
+                topic: Quick stop over EtherCAT
+              - pdf_page: 785
+                topic: Target torque over EtherCAT (6071h), for the brake test
               - pdf_page: 79
                 topic: Wiring method for single-phase power supply
               - pdf_page: 48
@@ -377,6 +387,8 @@ manufacturers:
           - type: manual
             filename: Manual_ASDA-B3.pdf
             sections:
+              - pdf_page: 50
+                topic: The brake is for holding, and the motor has no replaceable parts
               - pdf_page: 70
                 topic: The use of electromagnetic brake
               - pdf_page: 71
@@ -754,6 +766,16 @@ manufacturers:
                 topic: D.O.L. starters, non-reversing
               - pdf_page: 529
                 topic: dimensions
+      - reference: RSB1A120BDPV
+        description: Harmony RSB, plug-in relay with socket and protection module, 1 CO, 12 A, coil 24 V DC
+        files:
+          - type: datasheet
+            filename: Schneider Electric_Harmony-Elektromechanische-Relais_RSB1A120BDPV.pdf
+            sections:
+              - pdf_page: 1
+                topic: Contact ratings and operating time
+              - pdf_page: 2
+                topic: Coil consumption, 0.45 W
       - reference: GB2CD20
         description: TeSys GB2 - Control circuit breaker 1P+N - 12A
         manufacturer_url: https://www.se.com/nl/nl/product/GB2CD20/tesys-gb2-stuurstroomautomaat-1p+n-12a/

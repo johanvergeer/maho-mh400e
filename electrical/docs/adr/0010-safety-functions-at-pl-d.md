@@ -39,4 +39,4 @@ are near the spindle depends on the project, so we do not rely on "seldom". We l
 - The brake of the vertical axis has no calculated level. An automatic brake test takes its place
   ([finding](../findings/stopping-the-axes.md)).
 - Before paid work, the level is assessed again.
-- Tests: T24 to T32 and T68 to T74 in [`commissioning.md`](../../commissioning.md).
+- Tests: T24 to T32, T68 to T74 and T75 to T78 in [`commissioning.md`](../../commissioning.md).

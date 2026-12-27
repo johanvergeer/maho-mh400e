@@ -15,29 +15,30 @@ Level is the performance level needed: [ADR-0010](docs/adr/0010-safety-functions
 "Protection" means machine protection, without a required level
 ([ADR-0005](docs/adr/0005-hardwired-personal-safety.md)).
 
-| No. | Hazard                                                                                     | Controlled by                                                                                                             | Level                       | Tests                          | Still open                                                                                                               |
-|-----|--------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------|-----------------------------|--------------------------------|--------------------------------------------------------------------------------------------------------------------------|
-| H1  | Spindle or axis starts unexpectedly, also after a power failure or a reset                 | STO in two channels, and the [reset rules](#reset-and-start)                                                              | PL d                        | T25 to T32, T35, T39, T68, T74 | [#21](https://github.com/johanvergeer/maho-mh400e/issues/21)                                                             |
-| H2  | Spindle or axis does not stop, or coasts                                                   | STO in two channels. The axes coast a few centimetres ([finding](docs/findings/stopping-the-axes.md)), the spindle brakes | PL d                        | T24, T38, T48, T73             | Spindle brake: [#2](https://github.com/johanvergeer/maho-mh400e/issues/2)                                                |
-| H3  | The table sinks or falls                                                                   | [Brake of the vertical axis](#the-vertical-axis), also applied by the safety relay (C25)                                  | Brake test, none calculated | T40, T69, T70                  | [#4](https://github.com/johanvergeer/maho-mh400e/issues/4)                                                               |
-| H4  | The tool comes loose while the spindle turns                                               | Interlock in hardware (C18). One fault, in software or hardware, must not release the tool                                | PL d                        | T53, T54, T71                  | [#2](https://github.com/johanvergeer/maho-mh400e/issues/2), [#21](https://github.com/johanvergeer/maho-mh400e/issues/21) |
-| H5  | Movement is too fast with a guard open (later phase)                                       | Enabling switch on STO. LinuxCNC limits the speed: [ADR-0008](docs/adr/0008-guard-switches-later.md)                      | Switch PL d, speed none     | When it is fitted              | [#21](https://github.com/johanvergeer/maho-mh400e/issues/21)                                                             |
-| H6  | The PC or EtherCAT fails during movement                                                   | [Drives, VFD and outputs switch off by themselves](#when-the-pc-or-ethercat-fails)                                        | Protection                  | T34, T49, T72                  |                                                                                                                          |
-| H7  | A bystander is near the machine or operates it                                             | The operator: see [Bystanders](#bystanders)                                                                               | None, it is a rule          |                                |                                                                                                                          |
-| H8  | Someone touches a live part in the cabinet after an emergency stop, which does not isolate | Main switch, off and locked before work in the cabinet. Then wait until the drives and VFD are discharged                 | None, it is a rule          | T11, T15                       | [#16](https://github.com/johanvergeer/maho-mh400e/issues/16)                                                             |
+| No. | Hazard                                                                                         | Controlled by                                                                                                                                                                                                                                                  | Level                       | Tests                          | Still open                                                                                                               |
+|-----|------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------|--------------------------------|--------------------------------------------------------------------------------------------------------------------------|
+| H1  | Spindle or axis starts unexpectedly, also after a power failure or a reset                     | STO in two channels, and the [reset rules](#reset-and-start)                                                                                                                                                                                                   | PL d                        | T25 to T32, T35, T39, T68, T74 | [#21](https://github.com/johanvergeer/maho-mh400e/issues/21)                                                             |
+| H2  | Spindle or axis does not stop, or coasts                                                       | STO in two channels. The horizontal axes coast a few centimetres ([finding](docs/findings/stopping-the-axes.md)), the motor stops the [vertical axis](#the-vertical-axis), the spindle brakes                                                                  | PL d                        | T24, T38, T48, T73, T75, T76   | Spindle brake: [#2](https://github.com/johanvergeer/maho-mh400e/issues/2)                                                |
+| H3  | The table sinks or falls                                                                       | [Brake of the vertical axis](#the-vertical-axis), also applied by the safety relay (C25), and a brake test                                                                                                                                                     | Brake test, none calculated | T40, T69, T70, T75 to T79      | [#21](https://github.com/johanvergeer/maho-mh400e/issues/21)                                                             |
+| H4  | The tool comes loose while the spindle turns                                                   | Interlock in hardware (C18). One fault, in software or hardware, must not release the tool                                                                                                                                                                     | PL d                        | T53, T54, T71                  | [#2](https://github.com/johanvergeer/maho-mh400e/issues/2), [#21](https://github.com/johanvergeer/maho-mh400e/issues/21) |
+| H5  | Movement is too fast with a guard open (later phase)                                           | Enabling switch on STO. LinuxCNC limits the speed: [ADR-0008](docs/adr/0008-guard-switches-later.md)                                                                                                                                                           | Switch PL d, speed none     | When it is fitted              | [#21](https://github.com/johanvergeer/maho-mh400e/issues/21)                                                             |
+| H6  | The PC or EtherCAT fails during movement                                                       | [Drives, VFD and outputs switch off by themselves](#when-the-pc-or-ethercat-fails)                                                                                                                                                                             | Protection                  | T34, T49, T72                  |                                                                                                                          |
+| H7  | A bystander is near the machine or operates it                                                 | The operator: see [Bystanders](#bystanders)                                                                                                                                                                                                                    | None, it is a rule          |                                |                                                                                                                          |
+| H8  | Someone touches a live part in the cabinet after an emergency stop, which does not isolate     | Main switch, off and locked before work in the cabinet. Then wait until the drives and VFD are discharged                                                                                                                                                      | None, it is a rule          | T11, T15                       | [#16](https://github.com/johanvergeer/maho-mh400e/issues/16)                                                             |
+| H9  | The belt of the vertical axis breaks: the brake is before the belt, so nothing holds the table | Nobody under the table without a support, and a check of the belt [every 3 months](commissioning.md#every-3-months). LinuxCNC stops when the motor encoder and the linear encoder disagree, but that does not hold the table. The maintainer accepts this risk | None, it is a rule          | T44                            | Belt type and tension                                                                                                    |
 
 ## What an emergency stop switches off
 
 This list is never complete either. Sort every new part into it.
 
-| Off                                     | Stays on                                                                             |
-|-----------------------------------------|--------------------------------------------------------------------------------------|
-| Torque of the spindle motor             | Mains supply of the drives and the VFD                                               |
-| Torque of all axes                      | PC, EtherCAT and all inputs                                                          |
-| Hydraulic pump                          | Linear encoders and motor encoders                                                   |
-| Gearbox motors                          | Heat exchanger                                                                       |
-| Lubrication pump                        | Later: machine light                                                                 |
-| Later: coolant pump and mist unit       |                                                                                      |
+| Off                                                                      | Stays on                               |
+|--------------------------------------------------------------------------|----------------------------------------|
+| Torque of the spindle motor                                              | Mains supply of the drives and the VFD |
+| Torque of all axes, the vertical one after a [delay](#the-vertical-axis) | PC, EtherCAT and all inputs            |
+| Hydraulic pump                                                           | Linear encoders and motor encoders     |
+| Gearbox motors                                                           | Heat exchanger                         |
+| Lubrication pump                                                         | Later: machine light                   |
+| Later: coolant pump and mist unit                                        |                                        |
 
 - Without the pump, the springs clamp the tool.
 - What stays on keeps the position, and shows why the machine stopped.
@@ -54,13 +55,47 @@ looked at again.
 
 ## The vertical axis
 
+- **Emergency stop:** the motor stops the axis, the brake closes, and after a fixed time the safety
+  relay removes the torque ([ADR-0011](docs/adr/0011-controlled-stop-for-the-vertical-axis.md)).
 - The table does not fall after an emergency stop, a power failure or **one fault in the control of
-  the brake**. When the brake must engage is open:
-  [#4](https://github.com/johanvergeer/maho-mh400e/issues/4), which may still choose SS1 for this axis.
-- LinuxCNC tests the brake at each start and at least every 8 hours, at 1.3 times the load.
+  the brake**. When the power fails, the brake closes by itself.
 - This is enough because nobody can get under the table with the whole body, only briefly with hands,
   arms or feet.
-- Support the table mechanically before any work under it.
+- Support the table mechanically before any work under it, and before the belt or the motor comes
+  off.
+
+### The brake test
+
+LinuxCNC closes the brake (C29) and lets the motor push down against it, up to 5 Nm at the motor.
+The axis may not move. The German accident insurers ask for 1.3 times the load, about 0.7 Nm, but a
+brake that has lost 90% of its 10 Nm still passes that ([finding](docs/findings/stopping-the-axes.md)).
+
+- **When:** at each start, at least every 8 hours, and after the brake has stopped a moving axis. A
+  running program may finish, but a new one does not start without a passed test.
+- **Start:** the operator starts it with a button of its own, with nobody near the table. A reset
+  does not start it.
+- **After it:** the brake releases and the axis moves slowly over a short distance. High torque then
+  means that the brake still drags.
+- **When it fails:** the motor holds the table and lowers it slowly to the lowest position. Nothing
+  can be used until a test passes.
+
+### A brake that stays closed
+
+A motor that turns against a closed brake wears it down unnoticed. This is machine protection:
+LinuxCNC stops the axis when the inputs on the brake (C29) do not match the command, and when the
+torque stays above a limit. That limit lies between the 6.7 Nm that cutting, weight and acceleration
+need together (`calculations/servomotorCalculations.ipynb`) and the 10 Nm of the brake: about 8 Nm
+until it is measured (T79).
+
+### Releasing the brake by hand
+
+Only when the drive is dead. There is no fixed button, because a mistake or a defect could then drop
+the table. The new motors cannot be turned by hand either.
+
+1. Put a jack under the table that carries its whole weight.
+2. Switch the main switch off and lock it.
+3. Connect a separate 24 V supply to `-X450`, through a push button that has to be held down.
+4. Hold the button and move the table slowly with the jack. Letting go closes the brake.
 
 ## Reset and start
 
