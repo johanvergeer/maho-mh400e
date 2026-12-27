@@ -59,6 +59,14 @@ The connection between one side of a low-voltage circuit and protective earth. I
 measuring.
 _Avoid_: Earthing bridge, jumper
 
+**Overload**:
+Somewhat more current than a wire or part may carry, for a long time, without a fault in the wiring.
+_Avoid_: Overcurrent, which also covers a short circuit
+
+**Short circuit**:
+A connection with almost no resistance between two points of different voltage, with a very high current.
+_Avoid_: Overload
+
 **Leakage current**:
 Current that flows to earth in normal use, without a fault, for example through a mains filter.
 _Avoid_: Fault current

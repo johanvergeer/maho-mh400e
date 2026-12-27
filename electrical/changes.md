@@ -64,7 +64,8 @@ Sheet 15. The drive `=F7=F2+L1-G1` is wired to a brake resistor `=F7=F2+L1-R1`, 
 selected, so it is missing from the bill of materials. It goes in the transformer compartment, so its
 location becomes `+L1+L2`.
 
-Which resistor is open: [#3](https://github.com/johanvergeer/maho-mh400e/issues/3).
+Which resistor is open: [#3](https://github.com/johanvergeer/maho-mh400e/issues/3). It needs its own
+thermal overload relay, as in C40.
 
 #### C25: The safety relay stops the vertical axis with a delay, and can apply its brake
 
@@ -236,6 +237,65 @@ Each of these gets a wire of its own to the bar, or a PE terminal that does:
 The metal parts keep their earth bolts, with bare metal under the lug, and their original wires when
 these are undamaged. The gearbox motors run on 24 V and get no wire of their own.
 
+#### C36: The mains only on `U`, `V` and `W` of the control transformer
+
+Sheet 10. The wires to terminals `1`, `2` and `3` of `=F6+L1+L2-T1` disappear. As drawn, they
+short-circuit part of the winding ([finding](docs/findings/circuit-protection.md#the-control-transformer)).
+
+Cover terminals `1` to `3` and the ±5% terminals: they are not used, but are live.
+
+#### C37: Settings of the breakers
+
+| Sheet      | Breaker                                       | Setting                      |
+|------------|-----------------------------------------------|------------------------------|
+| 07         | VFD, in `=F1+L1-K1`                           | 10 A, instead of 12 A        |
+| 10         | Control transformer, `=F6+L1-Q1`              | 6 A, no setting on the sheet |
+| 13, 15, 17 | Servo drives, `-Q1` of `=F7=F1`, `=F2`, `=F3` | 10 A, instead of 12 A        |
+
+The types stay the same ([finding](docs/findings/circuit-protection.md)).
+
+#### C38: Outputs of the 24 V protection `=F6+L1-Q2`
+
+Sheets 11, 13, 15, 17 and 22. The outputs get this order and these settings:
+
+| Output | Feeds                                                                             | Setting |
+|--------|-----------------------------------------------------------------------------------|---------|
+| 1      | Safety relay                                                                      | 0.5 A   |
+| 2, 3   | STO channel A and channel B                                                       | 0.5 A   |
+| 4      | Limit switches of all three axes. As drawn, each axis has its own output          | 0.5 A   |
+| 5      | EtherCAT coupler, field side (C17)                                                | 2 A     |
+| 6      | Spare, for example for the machine light (C21)                                    | 0.5 A   |
+| 7      | Contact 13/14 of the safety relay, and then the `EL9100` (C27). Free through C29  | 4 A     |
+| 8      | EtherCAT coupler, electronics (C17)                                               | 2 A     |
+
+- **Output 7:** as drawn, the contact is fed straight from `=F6+L1-G1`, and a short circuit can weld
+  it ([finding](docs/findings/circuit-protection.md#24-v-with-the-protection-at-the-end)). Protection `=F0+L1-X130`
+  (`PTCB E1 24DC/4A NO`) disappears.
+- **Output 4:** when it fails, all axes see a limit switch, and stop.
+- The 2 A is provisional: [#24](https://github.com/johanvergeer/maho-mh400e/issues/24).
+
+#### C39: Protection of the brake of the vertical axis at the supply
+
+Sheets 11 and 15. The `PTCB E1 24DC/4A NO` moves from `-X450` to directly behind `=F6+L1-G2`, before
+the contact of the safety relay (C25). As drawn, the wires and that contact have no protection.
+`-X450` becomes an ordinary terminal. When the protection trips, the brake closes.
+
+#### C40: Thermal overload relay for the brake resistor of the VFD
+
+Sheet 07. Not in the schematic. A thermal overload relay in the circuit of `=F1+L1+L2-R1`, set to
+about 2.2 A. Its contact goes in the wire of the coil of `=F1+L1-K1`, so it switches off the mains of
+the VFD also without LinuxCNC. Without it, a fault in the VFD can set the resistor on fire
+([finding](docs/findings/circuit-protection.md#the-brake-resistor-of-the-vfd)).
+
+The type is part of [#25](https://github.com/johanvergeer/maho-mh400e/issues/25). The brake resistor of the vertical axis (C3) needs the same.
+
+#### C41: LinuxCNC sees the 110 V and a tripped 24 V output
+
+- **Sheet 10:** a relay with a 110 V AC coil on blocks `=F6+L1-X1` and `-X2`, so behind `-F1`. Its
+  contact takes the place of contact 13/14 of `=F6+L1-K1` on input `I1`. Without 110 V LinuxCNC stops
+  the spindle, because its brake then closes. The type is part of [#25](https://github.com/johanvergeer/maho-mh400e/issues/25).
+- **Sheet 11:** signal contact 13/14 of `=F6+L1-Q2` goes to a new input, part of [#24](https://github.com/johanvergeer/maho-mh400e/issues/24).
+
 #### C33: One side of the 110 V linked to earth
 
 Sheet 10. Not in the schematic. Link block `=F6+L1-X1`, the side of transformer terminals 11 and
@@ -244,7 +304,7 @@ other wire then switches off `=F6+L1-F1`. Block `-X1` comes before the contactor
 always works. The original had this link too
 ([finding](docs/findings/protective-earthing.md#earth-links)).
 
-Cover the unused terminals 4 to 10 of the transformer: they are live.
+Cover the unused terminals 4 to 10 of the transformer: they are live. C36 covers the other side.
 
 #### C34: 0 V of the 24 V linked to earth
 
@@ -256,9 +316,10 @@ can be opened for measuring, and nowhere else. The 0 V of `=F6+L1-G2` must get i
 #### C17: 24 V supply for the EtherCAT coupler
 
 The coupler `=F16+L1-N1` (`EK1100`) is in the bill of materials and the cabinet layout, but on no
-schematic sheet and in no wire. Without 24 V no Beckhoff module works. Feed it from `=F6+L1-Q2`, whose
-output 8 is unused (sheet 11), and not through the safety relay, so that it stays on in an emergency
-stop.
+schematic sheet and in no wire. Without 24 V no Beckhoff module works. Feed it from `=F6+L1-Q2`, and
+not through the safety relay, so that it stays on in an emergency stop: its electronics from output
+8, and its field side from output 5 (C38). A short circuit in one sensor wire then does not take down
+all of EtherCAT.
 
 #### C23: Two thermostats in the cabinet
 
@@ -378,7 +439,9 @@ and colored as 0 V (`DBWH`), but it carries 24 V when `-K1` closes, because `-K1
 the 24 V supply `U24-014`. Give it a free `U24` number and the color of the other 24 V wires, dark
 blue (`DB`).
 
-Do not connect this wire to 0 V by its name: closing `-K1` would then short-circuit the 24 V supply.
+The wire now starts at the relay of C41 instead of `-K1`.
+
+Do not connect this wire to 0 V by its name: closing the contact would then short-circuit the 24 V.
 
 #### C16: Location of the X-axis limit switch
 

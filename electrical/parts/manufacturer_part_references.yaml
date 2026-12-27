@@ -252,6 +252,9 @@ manufacturers:
               - doc_page: 55
                 pdf_page: 64
                 topic: Brake Resistors and Brake Units Used in AC Motor Drives
+              - doc_page: 56
+                pdf_page: 65
+                topic: Thermal overload relay for the brake resistor
               - doc_page: 59
                 pdf_page: 68
                 topic: Magnetic Contactor / Air Circuit Breaker and Non-fuse Circuit Breaker
@@ -664,6 +667,11 @@ manufacturers:
           - type: datasheet
             filename: phoenix-contact-2905744-en.pdf
             description: This datasheet was downloaded with the "show product details" function on the website
+            sections:
+              - pdf_page: 2
+                topic: Settings per output and current limitation
+              - pdf_page: 3
+                topic: Shutdown time and signal contact
           - type: drawing
             filename: pxc_2905744_27_06_CBM-E8-24DC-0-5-10A-NO-R_2D.pdf
       - reference: PSR-SCP-24DC/ESD/5X1/1X2/300
@@ -675,6 +683,9 @@ manufacturers:
             description: Safety characteristics of Phoenix Contact safety products
           - type: datasheet
             filename: db_en_psr_24dc_esd_5x1_1x2_300_102104_en_06.pdf
+            sections:
+              - pdf_page: 5
+                topic: Contact ratings and the fuse they need
           - type: software
             filename: PhoenixContact_VDMA66413_3.02.20230113.zip
           - type: drawing
@@ -734,6 +745,8 @@ manufacturers:
             sections:
               - pdf_page: 3
                 topic: Input current and inrush current
+              - pdf_page: 4
+                topic: Output current, 15 A for 5 seconds
           - type: drawing
             filename: pxc_2903149_06_01_TRIO-PS-2G-1AC-24DC-10_2D.pdf
   - name: Schneider Electric
@@ -754,6 +767,8 @@ manufacturers:
                 topic: Tripping curves B, C and D
               - pdf_page: 47
                 topic: Unwanted tripping, and current in the neutral conductor
+              - pdf_page: 566
+                topic: GV2ME, setting ranges and magnetic trip currents
               - pdf_page: 735
                 topic: Factor 0.8 for breakers side by side
       - reference: A9F74102
@@ -916,3 +931,23 @@ manufacturers:
             sections:
               - pdf_page: 57
                 topic: References
+  - name: Siemens
+    website: https://www.siemens.com/
+    parts:
+      - reference: Control panels compliant with IEC standards
+        description: Reference manual that quotes IEC 60204-1. Not a part
+        manufacturer_url: https://assets.new.siemens.com/siemens/assets/api/uuid:3c7f5528-3e77-4e3b-ad34-04574843f984/iecstandards-technicalguide-icp-us.pdf
+        files:
+          - type: manual
+            filename: iecstandards-technicalguide-icp-us_2017-10.pdf
+            sections:
+              - pdf_page: 121
+                topic: Thinner wire without protection at its start, up to 3 m
+              - pdf_page: 123
+                topic: Selection of overcurrent protection, also for contacts
+              - pdf_page: 140
+                topic: Current that a wire may carry
+              - pdf_page: 142
+                topic: Factors for circuits that lie together
+              - pdf_page: 153
+                topic: Protection of control circuits and transformers
