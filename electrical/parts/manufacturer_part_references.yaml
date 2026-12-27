@@ -12,6 +12,20 @@ manufacturers:
             sections:
               - pdf_page: 88
                 topic: Size of the protective earth conductor, also behind a connector
+      - reference: BW425TPSN
+        description: Enclosed main switch, 25 A, three phases and switched neutral. Already on the wall
+        manufacturer_url: https://search.abb.com/library/Download.aspx?DocumentID=1SCC340015C0201&LanguageCode=en&DocumentPartId=&Action=Launch
+        properties:
+          amperage: 25A
+          ip_rating: IP65
+        files:
+          - type: catalog
+            filename: 1SCC340015C0201_enclosed_switches_catalog_en.pdf
+            sections:
+              - pdf_page: 5
+                topic: Features of the BW series, such as the padlock in the off position
+              - pdf_page: 21
+                topic: Ratings and dimensions
   - name: Bender
     website: bender.de
     parts:
@@ -448,6 +462,36 @@ manufacturers:
                 topic: Motor dimensions
           - type: software
             filename: Software_ASDA-Soft_V6.5.0.0.zip
+  - name: Doepke
+    website: doepke.de
+    parts:
+      - reference: "09948104"
+        description: Candidate, not chosen. DRCBO 4 B16/0,03/3N-B SK, breaker with residual current device type B
+        manufacturer_url: https://www.doepke.de/uploads/tx_doepkeproducts/datenblatt/doepke_09948104_dbl_de.pdf
+        properties:
+          amperage: 16A
+          voltage: 230/400V
+        files:
+          - type: datasheet
+            filename: doepke_09948104_dbl_de.pdf
+            sections:
+              - pdf_page: 1
+                topic: Use with frequency converters, tripping curve SK and inrush current
+              - pdf_page: 2
+                topic: Ratings, connections and dimensions
+      - reference: Residual current devices for smooth direct current
+        description: Guide to type B residual current devices. Not a part
+        manufacturer_url: https://doepke.de/fileadmin//user_upload/doepke_5962509_allstromfibel_web_en.pdf
+        files:
+          - type: manual
+            filename: doepke_5962509_allstromfibel_web_en.pdf
+            sections:
+              - pdf_page: 15
+                topic: Highest leakage current in normal use, 0.3 times the rated residual current
+              - pdf_page: 22
+                topic: Why type A does not suit smooth direct current
+              - pdf_page: 38
+                topic: Type B behind type A, and the 6 mA limit
   - name: EPA
     website: https://epa.de/
     parts:

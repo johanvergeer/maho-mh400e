@@ -177,6 +177,20 @@ The order of all modules is part of [#24](https://github.com/johanvergeer/maho-m
 
 ### Supply and cooling
 
+#### C35: Main switch on the wall
+
+Sheet 06. Not in the schematic. The main switch is an ABB `BW425TPSN` of 25 A, between the CEE plug
+and the cabinet. It is there already. It switches L1, L2, L3 and N, and PE runs through on its own
+terminal. It can be padlocked in the off position
+(`1SCC340015C0201_enclosed_switches_catalog_en.pdf` in `suppliers.documents`, PDF 5 and 21).
+
+It is on the wall because the cabinet is not always within reach, so the cabinet can be opened while
+it is live. The maintainer accepts that ([H8](hazards.md#hazards)) on three conditions:
+
+- the door opens only with a key or a tool;
+- a label on the door says: switch off, padlock, and wait until the drives are discharged;
+- parts that are live with the door open are covered against touch.
+
 #### C11: Protective earth of the heat exchanger
 
 Sheet 21. The heat exchanger `=F26+L1+L3-M1` has a protective earth, but its `PE` terminal is drawn
