@@ -84,6 +84,24 @@ The gearbox has an idle position (operator manual, sheet 3.01-1, read in our tra
 `manuals/operator-manual/`). The spindle can then probably be turned by hand with the brake
 closed, so a separate button to release the brake is not needed.
 
+## The load on the gearbox
+
+A brake that closes 0.5 s earlier does not brake harder: the spring decides the torque, not the
+switching. The spindle hardly slows down in that 0.5 s, so the brake grips at almost the same speed.
+With AC switching the torque may build up more gradually, but we found no figure for that.
+
+- The brake gives 32 Nm at low speed and about 74% of that, 24 Nm, near 3000 rpm (brake manual, p.
+  22 and 24). The rated torque of the motor is 7.3 Nm (our calculation: 2.2 kW at 2880 rpm). So
+  the brake gives 3 to 4 times that.
+- The gearbox does not get all of it: part of the torque stops the rotor of the motor itself. The
+  rest grows with the inertia of the tool.
+- The original braked this way at every stop, from full speed. The new design does so only in an
+  emergency stop, a power failure and some faults. In a normal stop the VFD slows down first.
+- **But motor and brake are not the original ones** ([finding](spindle-motor.md)). The torque of the
+  original brake is not known, so it may have been lower.
+- A brake of type E has a ring that lowers the torque, about 1.3 Nm per step (p. 22 and 64). That
+  makes it close somewhat later (p. 30).
+
 ## The relay
 
 | Property                               | Needed                               | `LP1K0601BD`, as drawn           | `CAD32BL`                                    |
@@ -132,6 +150,9 @@ contact.
 - Whether the rectifier on the motor is the same version as the data sheet of 2024. Its label
   shows the type: T106.
 - What `RY1` does during STO, at speed 0, after a fault and without mains. T99 shows it.
+- What torque the gearbox and the milling head can take, and the torque of the original brake. T48
+  builds up the braking step by step.
+- Whether the brake is of type E, with the adjustment ring. Can be checked at the machine.
 - How long the spindle coasts without the brake. T103 shows it.
 - Whether the two contacts in the STO wires of the VFD open close enough together. If not, it
   reports `STL1` or `STL2`, which only a power cycle clears (VFD manual, PDF 790). T105 shows it.
