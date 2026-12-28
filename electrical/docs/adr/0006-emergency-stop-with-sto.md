@@ -22,14 +22,13 @@ required level is PL d ([ADR-0010](0010-safety-functions-at-pl-d.md)).
 The motor stops the vertical axis before STO removes its torque, with a fixed delay in the safety
 relay: [ADR-0011](0011-controlled-stop-for-the-vertical-axis.md).
 
-In a normal stop the VFD slows the spindle down and the brake only holds it
-([ADR-0009](0009-spindle-with-vfd.md)). MDR-S2 said that engaging at high speed can damage the brake.
+In an emergency stop the spindle brake closes at once
+([ADR-0013](0013-spindle-brake-closes-at-once.md)). In a normal stop the VFD slows the spindle down and
+the brake only holds it ([ADR-0009](0009-spindle-with-vfd.md)). MDR-S2 said that engaging at high speed can damage the brake.
 That is wrong: it may stop the spindle from full speed ([finding](../findings/spindle-motor.md)).
 
 ## Needs review
 
-- **Spindle brake:** find out in the original schematic whether a timer was used, and how to connect
-  the brake now that there is a VFD: [#2](https://github.com/johanvergeer/maho-mh400e/issues/2).
 - MDR-S2 reasoned that STO allows a controlled deceleration, and that this is enough to stop the
   spindle. That is wrong: STO removes the torque at once, so an axis or spindle coasts. A controlled
   stop before the torque is removed is SS1.

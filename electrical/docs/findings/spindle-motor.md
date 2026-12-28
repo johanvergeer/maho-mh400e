@@ -64,7 +64,8 @@ The original did not jog the motor on 380 V. Contactors `11K1` and `11K2` connec
 
 ## Unknown
 
-- The energy of one stop. The inertia of motor, belt and gearbox is not known.
+- The energy of one stop. The inertia of motor, belt and gearbox is not known. The limit is far away:
+  [finding](spindle-brake-control.md#the-brake).
 - The lining of the brake and its wear. Can be checked at the machine.
 - The voltage at the brake under load. Can be measured once the transformer is connected.
 - Whether the fan is on the motor shaft. Can be checked at the machine.

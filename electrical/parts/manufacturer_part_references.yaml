@@ -4,7 +4,7 @@ manufacturers:
     website: abb.com
     parts:
       - reference: ACS880-01
-        description: Not used on this machine. The manual explains the earthing rules of IEC 61800-5-1
+        description: Not used on this machine. The manual explains the earthing rules of IEC 61800-5-1, and uses of STO
         manufacturer_url: https://library.e.abb.com/public/0bac1275fc4d4228b00d195737643433/EN_ACS880-01_HW_V.pdf
         files:
           - type: manual
@@ -12,6 +12,8 @@ manufacturers:
             sections:
               - pdf_page: 88
                 topic: Size of the protective earth conductor, also behind a connector
+              - pdf_page: 363
+                topic: STO for emergency stop and for prevention of unexpected start-up
       - reference: DS203NC B16 A30
         description: Breaker with residual current device in the distribution board, 30 mA, type A
         properties:
@@ -282,6 +284,18 @@ manufacturers:
               - doc_page: 774
                 pdf_page: 783
                 topic: Safe Torque Off, performance level
+              - doc_page: 50
+                pdf_page: 59
+                topic: Ratings of the outputs, such as relay RY1
+              - doc_page: 318
+                pdf_page: 327
+                topic: Functions of the outputs, such as RUN
+              - doc_page: 779
+                pdf_page: 788
+                topic: Timing of STO
+              - doc_page: 781
+                pdf_page: 790
+                topic: STO on one channel, STL1 and STL2
           - filename: Catalog_MS300.pdf
             type: catalog
           - filename: Software_VFD-Explorer-Lite_V1.00.zip
@@ -636,6 +650,15 @@ manufacturers:
             sections:
               - pdf_page: 7
                 topic: Technical data, service and holding brake
+      - reference: BEG-161-270
+        description: INTORQ 6-pole bridge rectifier of the spindle brake, in the terminal box of the motor
+        manufacturer_url: https://www.kendrion.com/en/productfinder/group/product/electronic-modules-for-brakes/beg-161-270
+        files:
+          - type: datasheet
+            filename: datasheet-electronic-modules-rectifiers-6-pole-BEG-16x-270-2024.04.pdf
+            sections:
+              - pdf_page: 1
+                topic: Connection for normal and shortened braking times, and built-in spark suppressor
   - name: Misumi
     parts:
       - reference: XBW-44C2-22-22
@@ -821,6 +844,24 @@ manufacturers:
                 topic: Schemes
               - pdf_page: 529
                 topic: dimensions
+      - reference: CAD32BL
+        description: TeSys Deca control relay, 3 NO + 2 NC, mechanically linked, coil 24 V DC low consumption
+        properties:
+          voltage: 24V DC
+        files:
+          - type: catalog
+            filename: tesys_catalog_2025.pdf
+            sections:
+              - pdf_page: 609
+                topic: Product references
+              - pdf_page: 623
+                topic: Coil and switching times
+              - pdf_page: 624
+                topic: Mechanically linked contacts
+              - pdf_page: 625
+                topic: Ratings of the contacts for AC and DC
+              - pdf_page: 626
+                topic: Dimensions
       - reference: GVAD0110
         description: Fault signal contact NC + auxiliary contact NO - TeSys GV2 accessory
         manufacturer_url: https://www.se.com/nl/nl/product/GVAD0110/foutsignaalcontact-n-c-+-hulpcontact-n-o-accessoires-tesys-gv2/

@@ -49,6 +49,9 @@ supply of 1K7 (sheet 03, path 45). 1K7 then drops out at once, without the delay
 
 ## What this means for the new design
 
+The choices that followed are in [ADR-0013](../adr/0013-spindle-brake-closes-at-once.md) and
+[ADR-0014](../adr/0014-tool-clamp-interlock-by-time-and-sto.md).
+
 - The original gives no example of a delayed brake.
 - The brake must also be released while the motor jogs for a gear change, not only while milling.
 - The original disconnected the motor when the brake engaged. With a VFD that is not a given.

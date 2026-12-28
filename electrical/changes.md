@@ -18,28 +18,52 @@ Once a change is in the schematic, name the export that contains it under the en
 #### C1: One contactor for the spindle brake, not two
 
 Sheet 07. The coil is drawn as `=F1+L1-K2` (column 7) and the contacts that switch the brake as
-`=F1+L1-K3` (column 9). They are the same contactor, `-K2`. `-K3` disappears, so the bill of
-materials needs three `LP1K0601BD` instead of four, and two after C28.
+`=F1+L1-K3` (column 9). They are the same contactor, `-K2`. `-K3` disappears. `-K2` becomes a
+control relay `CAD32BL` (C46). Of the four `LP1K0601BD` in the bill of materials one is left after
+C28: `=F6+L1-K1`.
 
-#### C2: The VFD controls the spindle brake
+#### C2: The VFD and the safety relay control the spindle brake
 
-Sheet 07. `-K2` must be controlled by a signal from the VFD. As drawn, LinuxCNC controls it through
-output O2 of the EL2002 (`DO_SPINDL_BREAK`). The brake is spring-applied, so it engages at any speed
-when that output drops, for example after a software or EtherCAT fault.
+Sheets 07 and 22 ([ADR-0013](docs/adr/0013-spindle-brake-closes-at-once.md)). As drawn, LinuxCNC
+controls `-K2` through output O2 of the `EL2002` (`DO_SPINDL_BREAK`).
 
-How the VFD does that is open: [#2](https://github.com/johanvergeer/maho-mh400e/issues/2).
+- The coil of `-K2` gets its 24 V from the wire that also feeds the `EL9100`, behind contact 13/14
+  of the safety relay (C27, C38), and then through contact `RA`-`RC` of `RY1` on the VFD.
+  `Pr.02-13` becomes 1.
+- Output O2 becomes spare.
+- One normally closed contact of `-K2` goes to a new input, so that LinuxCNC sees whether the
+  brake is released. Part of [#24](https://github.com/johanvergeer/maho-mh400e/issues/24).
+
+#### C46: The spindle brake is also switched on the DC side
+
+Sheet 07. As drawn, `-K2` only switches the 110 V AC before rectifier `=F1+L3-E1`, as the original
+did. The brake then closes about 0.5 s later, and the manufacturer does not allow that for
+emergency braking ([finding](docs/findings/spindle-brake-control.md#the-brake)).
+
+- Two contacts of `-K2` stay in the 110 V AC, to terminals 2 and 3 of the rectifier.
+- The third one switches the DC. It goes on terminals 5 and 6, in the place of the link "BRIDGE".
+  Remove that link. The wires from the rectifier to the brake stay as they are.
+- `-K2` becomes a control relay `CAD32BL`. For the `LP1K0601BD` there is no rating for DC.
+- No separate spark suppressor: the rectifier has one inside, on terminals 5 and 6.
+
+This takes two more wires to the motor (C22), and two terminals on `-X410`.
 
 #### C18: Interlock between spindle and tool clamp
 
-Sheets 07 and 08. Add a hardware interlock in both directions, as in the
-[original](docs/findings/original-functions.md#the-tool-clamp-interlock): the hydraulic pump can only
-start while the spindle is stopped, and the spindle cannot start while the pump runs. As drawn, only
-software prevents a tool from being released while the spindle turns.
+Sheets 07, 08 and 22. Not in the schematic. As drawn, only software prevents a tool from being
+released while the spindle turns
+([ADR-0014](docs/adr/0014-tool-clamp-interlock-by-time-and-sto.md)).
 
-Where the signal "spindle stopped" comes from is open:
-[#2](https://github.com/johanvergeer/maho-mh400e/issues/2). The "zero speed" output of the VFD is not
-enough, because it can switch on while the spindle still coasts
-([ADR-0009](docs/adr/0009-spindle-with-vfd.md)).
+- **Pump:** a time relay with a delay on switching on. The other normally closed contact of `-K2`
+  feeds it from the 24 V that stays on in an emergency stop, so it counts while the brake is
+  closed. Its contact goes between output O1 of the `EL2002` and coil `=F3+L1-K1`. A second
+  contact goes to a new input.
+- **Spindle:** two normally closed contacts on `=F3+L1-K1`, one between block `-X1` and `S1` of
+  the VFD, and one between block `-X2` and `S2`. The servo drives are not affected.
+
+The types are part of [#25](https://github.com/johanvergeer/maho-mh400e/issues/25), the input of
+[#24](https://github.com/johanvergeer/maho-mh400e/issues/24). Whether a second time relay or a
+safety module is needed is part of [#21](https://github.com/johanvergeer/maho-mh400e/issues/21).
 
 #### C22: Shielded cable for the spindle motor, and a separate one for its brake
 
@@ -52,7 +76,7 @@ brake.
   `suppliers.documents`, PDF 41, printed 32), and rates the drive for EMC class C2 up to 20 m (PDF
   104, printed 95).
 - The brake gets a cable of its own. In `W1` its wires (`W1\4` and `W1\5`) run next to the motor
-  wires, and can carry the interference into the cabinet.
+  wires, and can carry the interference into the cabinet. It needs four wires and PE (C46).
 
 Type and cross-section of both cables are open.
 
@@ -185,8 +209,8 @@ The schematic does not show which those are. They must match the
   Also the output for the brake of the vertical axis (C29): the brake must not close while the motor
   still stops the axis.
 - **Conflict on sheet 07:** the spindle brake and the mains contactor of the VFD are on the same
-  `EL2002`. The mains stays on, but the brake has to engage. C2 moves the control of the brake to the
-  VFD, which solves this. If that changes, the two need separate modules.
+  `EL2002`. The mains stays on, but the brake has to engage. C2 solves this: the brake no longer
+  runs through this module.
 
 The order of all modules is part of [#24](https://github.com/johanvergeer/maho-mh400e/issues/24).
 

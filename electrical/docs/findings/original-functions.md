@@ -14,15 +14,15 @@ project: the vertical axis is Z.
 
 ## Spindle, tool clamp and gearbox
 
-| Function                                                                 | Original | New                       | Decision                                                                                                 |
-|--------------------------------------------------------------------------|----------|---------------------------|----------------------------------------------------------------------------------------------------------|
-| Spindle motor, both directions, overload protection `1Q1`                | 01, 08   | 07: VFD and motor starter | Replaced by a VFD: [ADR-0009](../adr/0009-spindle-with-vfd.md)                                           |
-| Spindle brake `1Y1`                                                      | 08       | 07, change C2             | [#2](https://github.com/johanvergeer/maho-mh400e/issues/2), see [the finding](original-spindle-brake.md) |
-| Signal "spindle stopped", `1K6` and `1K7`                                | 08, 15   | None                      | Needed for C18, source is open: [#2](https://github.com/johanvergeer/maho-mh400e/issues/2)               |
-| Interlock between spindle and tool clamp                                 | 09, 10   | None                      | Taken over in hardware: C18                                                                              |
-| Hydraulic pump `3M1` with `3Q1`                                          | 02, 07   | 08                        | Kept                                                                                                     |
-| Gearbox motors and position switches                                     | 13, 16   | 19, 20                    | Kept. Motor drive: [#1](https://github.com/johanvergeer/maho-mh400e/issues/1)                            |
-| No normal spindle run during a gear change, jogging only from standstill | 08       | None                      | Replaced by software                                                                                     |
+| Function                                                                 | Original | New                       | Decision                                                                                              |
+|--------------------------------------------------------------------------|----------|---------------------------|-------------------------------------------------------------------------------------------------------|
+| Spindle motor, both directions, overload protection `1Q1`                | 01, 08   | 07: VFD and motor starter | Replaced by a VFD: [ADR-0009](../adr/0009-spindle-with-vfd.md)                                        |
+| Spindle brake `1Y1`                                                      | 08       | 07, change C2             | [ADR-0013](../adr/0013-spindle-brake-closes-at-once.md), see [the finding](original-spindle-brake.md) |
+| Signal "spindle stopped", `1K6` and `1K7`                                | 08, 15   | None                      | Time relay on the brake relay: C18, [ADR-0014](../adr/0014-tool-clamp-interlock-by-time-and-sto.md)   |
+| Interlock between spindle and tool clamp                                 | 09, 10   | None                      | Taken over in hardware: C18                                                                           |
+| Hydraulic pump `3M1` with `3Q1`                                          | 02, 07   | 08                        | Kept                                                                                                  |
+| Gearbox motors and position switches                                     | 13, 16   | 19, 20                    | Kept. Motor drive: [#1](https://github.com/johanvergeer/maho-mh400e/issues/1)                         |
+| No normal spindle run during a gear change, jogging only from standstill | 08       | None                      | Replaced by software                                                                                  |
 
 ## Axes
 

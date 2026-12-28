@@ -17,8 +17,8 @@ Sources, with IDs from [`data/index.toml`](../../../data/index.toml):
 Answers [#13](https://github.com/johanvergeer/maho-mh400e/issues/13).
 
 **Two things had no replacement in the design: a cabinet that gets too hot, for which a thermostat is
-added (C23), and the signal that the spindle has stopped, which is still open
-([#2](https://github.com/johanvergeer/maho-mh400e/issues/2)). The new parts can detect the other
+added (C23), and the signal that the spindle has stopped, for which a time relay is added
+([ADR-0014](../adr/0014-tool-clamp-interlock-by-time-and-sto.md)). The new parts can detect the other
 faults, but most checks only work once LinuxCNC uses the signal, so they are requirements for the
 software.**
 
@@ -36,7 +36,7 @@ Axis names are those of this project: the vertical axis is Z. The list calls it 
 | Axis `06`, `08`        | Calculated axis speed too high                             | LinuxCNC: `MAX_VELOCITY` limits the speed                                                          |
 | `I62`, `I92`           | Gears not in a valid position                              | LinuxCNC, from the position switches: [decided earlier](original-functions.md)                     |
 | `I65`, `I68`           | Spindle stops during feed, or does not reach its speed     | VFD and LinuxCNC, [see below](#spindle-stops-during-feed)                                          |
-| `I87`                  | No signal that the spindle has stopped                     | Open: [#2](https://github.com/johanvergeer/maho-mh400e/issues/2)                                   |
+| `I87`                  | No signal that the spindle has stopped                     | Time relay on the brake relay: [ADR-0014](../adr/0014-tool-clamp-interlock-by-time-and-sto.md)     |
 | `I35`                  | Hold spindle and feed: low lubrication oil                 | LinuxCNC, [see below](#lubrication)                                                                |
 | `I100`, `I101`, `I117` | Lubrication pressure does not drop, or does not come up    | LinuxCNC, [see below](#lubrication)                                                                |
 | `I160`                 | Door contact                                               | Later: [ADR-0008](../adr/0008-guard-switches-later.md). The original schematic has no input for it |

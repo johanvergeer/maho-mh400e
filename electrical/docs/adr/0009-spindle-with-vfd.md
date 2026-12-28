@@ -32,12 +32,13 @@ The VFD:
 
 ## Consequences
 
-- STO removes the torque but does not brake. What the brake does in an emergency stop is open:
-  [#2](https://github.com/johanvergeer/maho-mh400e/issues/2).
+- STO removes the torque but does not brake. The brake closes at the same moment
+  ([ADR-0013](0013-spindle-brake-closes-at-once.md)).
 - The "zero speed" outputs of the VFD follow its output frequency (functions 33 and 34, PDF 329,
   printed 320). It can also estimate the motor speed, but the manual does not say that this works
   while the output is off. After STO it can report zero while the spindle still coasts, so this must
-  not be the only signal for the tool clamp interlock (C18). A pulse sensor on input `MI7` would
+  not be the only signal for the tool clamp interlock
+  ([ADR-0014](0014-tool-clamp-interlock-by-time-and-sto.md)). A pulse sensor on input `MI7` would
   measure the real speed (`Pr.02-47` and `Pr.10-00`, PDF 334 and 440, printed 325 and 431).
 - Residual current protection must be Type B (PDF 41, printed 32):
   [#16](https://github.com/johanvergeer/maho-mh400e/issues/16).

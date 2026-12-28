@@ -41,6 +41,11 @@ _Avoid_: Soft stop, delayed STO
 The mechanical brake inside the motor of the vertical axis. It closes without power, and is for holding.
 _Avoid_: Holding brake, Z brake
 
+**Spindle brake**:
+The mechanical brake inside the spindle motor. It closes without power, and may stop the spindle from
+full speed.
+_Avoid_: Motor brake, which is the one of the vertical axis
+
 **Dynamic brake**:
 Braking a servo motor by short-circuiting its windings. It has no effect at standstill.
 _Avoid_: Motor brake, which is the mechanical brake
