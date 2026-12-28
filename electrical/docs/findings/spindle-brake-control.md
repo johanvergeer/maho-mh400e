@@ -152,7 +152,7 @@ contact.
 - What `RY1` does during STO, at speed 0, after a fault and without mains. T99 shows it.
 - What torque the gearbox and the milling head can take, and the torque of the original brake. T48
   builds up the braking step by step.
-- Whether the brake is of type E, with the adjustment ring. Can be checked at the machine.
+- Whether the brake is of type E, with the adjustment ring: T107.
 - How long the spindle coasts without the brake. T103 shows it.
 - Whether the two contacts in the STO wires of the VFD open close enough together. If not, it
   reports `STL1` or `STL2`, which only a power cycle clears (VFD manual, PDF 790). T105 shows it.
