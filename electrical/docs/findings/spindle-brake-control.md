@@ -135,15 +135,15 @@ contact.
 
 ## How it can fail
 
-| Fault                                              | What happens                                                                                                                                                              |
-|----------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `RY1` stays closed                                 | The safety relay still closes the brake in an emergency stop. After a normal stop the brake stays open                                                                    |
-| `RY1` does not close, or a wire of the coil breaks | The brake stays closed. LinuxCNC sees that `-K2` is off and gives no speed                                                                                                |
-| `RY1` is back on function 11                       | LinuxCNC refuses to start. In an emergency stop the brake closes anyway                                                                                                   |
-| A contact of `-K2` welds                           | The brake can stay open. STO still removes the torque, and the spindle coasts. The normally closed contacts stay open: LinuxCNC sees it, and the tool clamp stays blocked |
-| 110 V or a wire of the brake is lost               | The brake closes against the motor. LinuxCNC sees the loss of 110 V (C41), but not a broken wire to the brake                                                             |
-| The brake is worn                                  | The spindle coasts. The time in the tool clamp interlock is longer than that                                                                                              |
-| The VFD loses its mains while turning              | `RY1` should open and the brake close: T99                                                                                                                                |
+| Fault                                              | What happens                                                                                                                                                                             |
+|----------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `RY1` stays closed                                 | The safety relay still closes the brake in an emergency stop. After a normal stop the brake stays open                                                                                   |
+| `RY1` does not close, or a wire of the coil breaks | The brake stays closed. LinuxCNC sees that `-K2` is off and gives no speed                                                                                                               |
+| `RY1` is back on function 11                       | LinuxCNC refuses to start. In an emergency stop the brake closes anyway                                                                                                                  |
+| A contact of `-K2` welds                           | The brake can stay open. STO still removes the torque, and the spindle coasts. The normally closed contacts stay open: LinuxCNC refuses the next start, and the tool clamp stays blocked |
+| 110 V or a wire of the brake is lost               | The brake closes against the motor. LinuxCNC sees the loss of 110 V (C41), but not a broken wire to the brake                                                                            |
+| The brake is worn                                  | The spindle coasts. The time in the tool clamp interlock is longer than that                                                                                                             |
+| The VFD loses its mains while turning              | `RY1` should open and the brake close: T99                                                                                                                                               |
 
 ## Unknown
 

@@ -33,6 +33,15 @@ How unlikely it is that a safety function fails when it is needed, from `a` (low
 Safe Torque Off. Removes the torque of a motor. It does not brake, hold or isolate.
 _Avoid_: Safe stop, power off
 
+**EDM**:
+External Device Monitoring. An output of a servo drive that closes only when both STO channels are off.
+_Avoid_: STO output
+
+**Feedback loop**:
+The circuit through which a safety relay checks, before it switches on, that external contactors have
+dropped out.
+_Avoid_: Safety loop, reset circuit
+
 **SS1**:
 Safe Stop 1. The motor first brakes itself to a standstill, and then STO removes the torque.
 _Avoid_: Soft stop, delayed STO

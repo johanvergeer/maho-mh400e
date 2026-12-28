@@ -16,9 +16,8 @@ never inhibit or replace it.
 
 ## Considered options
 
-- **Use the feedback circuit Y1/Y2 of the safety relay:** rejected in MDR-S3, because it would add
-  wiring and complexity without meaningful safety, and could create false assumptions about the
-  state.
+- **Use the feedback circuit Y1/Y2 of the safety relay:** rejected in MDR-S3. It monitors contactors,
+  not limit switches: [ADR-0015](0015-no-feedback-loop-on-the-safety-relay.md).
 
 ## Consequences
 
@@ -27,7 +26,5 @@ never inhibit or replace it.
 
 ## Needs review
 
-The schematic does use Y1/Y2. In the wire list of export `2025-12-29_1526`, the loop from
-`=F36+L1-S1:Y1` to `:Y2` runs through the STO connectors of the three servo drives and the VFD, with
-signal name `SAFETY_FEEDBACK`. Which of the two has to
-change is open: [#6](https://github.com/johanvergeer/maho-mh400e/issues/6).
+What the control allows while an override is on is open:
+[#8](https://github.com/johanvergeer/maho-mh400e/issues/8).

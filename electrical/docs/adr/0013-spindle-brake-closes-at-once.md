@@ -36,9 +36,10 @@ Either one closes the brake. Sources are in [the finding](../findings/spindle-br
 - `-K2` also switches the DC side of the brake. Otherwise it closes about 0.5 s later. The original
   switched only the AC side, but the manufacturer does not allow that for emergency braking.
 - `-K2` is a `CAD32BL`: it is rated for that DC, and its contacts are mechanically linked.
-- LinuxCNC starts the spindle in steps: enable the VFD at speed 0, wait until `-K2` reports that
-  it is on, wait 0.2 s, and only then give a speed. Without that report within 0.5 s, or when it
-  goes away while turning, it stops the spindle with a fault.
+- LinuxCNC starts the spindle in steps: check that `-K2` reports that it is off, enable the VFD at
+  speed 0, wait until `-K2` reports that it is on, wait 0.2 s, and only then give a speed. When `-K2`
+  is on too early, it refuses to start: the relay may be welded. Without the second report within
+  0.5 s, or when it goes away while turning, it stops the spindle with a fault.
 - LinuxCNC takes the VFD out of RUN when the spindle stands still, because the brake is open until
   then.
 - LinuxCNC checks at each start that `Pr.02-13` is 1. The factory setting would release the brake
@@ -49,6 +50,6 @@ Either one closes the brake. Sources are in [the finding](../findings/spindle-br
 ## Accepted risk
 
 When a contact of `-K2` welds, the spindle can coast in an emergency stop. STO still removes the
-torque, and LinuxCNC reports the fault.
+torque, and LinuxCNC refuses the next start.
 
-Tests: T47, T48 and T99 to T102 in [`commissioning.md`](../../commissioning.md).
+Tests: T47, T48, T99 to T102 and T110 in [`commissioning.md`](../../commissioning.md).

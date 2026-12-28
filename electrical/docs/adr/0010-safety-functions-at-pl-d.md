@@ -34,8 +34,9 @@ are near the spindle depends on the project, so we do not rely on "seldom". We l
 
 - PL d is the goal, not yet the result. The calculation follows once the parts are chosen in
   [#21](https://github.com/johanvergeer/maho-mh400e/issues/21).
-- Each STO channel is tested on its own every 3 months, because a normal emergency stop hides a broken
-  channel. Two test buttons make that possible without touching the wiring (C26).
+- Each STO channel is tested on its own every 3 months, because an emergency stop opens both at
+  once and does not prove that each one works alone. Two test buttons make that possible without
+  touching the wiring (C26).
 - The brake of the vertical axis has no calculated level. An automatic brake test takes its place
   ([finding](../findings/stopping-the-axes.md)).
 - Before paid work, the level is assessed again.

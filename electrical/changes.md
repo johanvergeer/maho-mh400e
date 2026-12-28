@@ -32,7 +32,8 @@ controls `-K2` through output O2 of the `EL2002` (`DO_SPINDL_BREAK`).
   `Pr.02-13` becomes 1.
 - Output O2 becomes spare.
 - One normally closed contact of `-K2` goes to a new input, so that LinuxCNC sees whether the
-  brake is released. Part of [#24](https://github.com/johanvergeer/maho-mh400e/issues/24).
+  brake is released. LinuxCNC checks before each start that it is not, because a welded `-K2` always
+  reports "released". Part of [#24](https://github.com/johanvergeer/maho-mh400e/issues/24).
 
 #### C46: The spindle brake is also switched on the DC side
 
@@ -190,11 +191,23 @@ button interrupts one channel of all drives and the VFD at once. It cannot bridg
 wires of the vertical axis no longer pass these blocks (C25), so each button needs a second contact
 for them.
 
-An emergency stop always opens both channels, so it hides a channel that no longer works. The buttons
-make the [test every 3 months](commissioning.md#every-3-months) possible without touching the wiring.
+An emergency stop opens both channels at once, so it does not prove that each one works alone. The
+drives and the VFD do report a channel that stays at 24 V
+([finding](docs/findings/safety-relay-feedback-loop.md)). The buttons make the
+[test every 3 months](commissioning.md#every-3-months) possible without touching the wiring.
 They go inside the cabinet if everything there is safe to touch while it is live, and otherwise
 behind a lockable cover on the door. Type and place are part of
 [#21](https://github.com/johanvergeer/maho-mh400e/issues/21).
+
+#### C47: A bridge on `Y1`/`Y2` instead of the feedback loop
+
+Sheet 22. The loop through the three servo drives and the VFD, wires `SR24-001` to `SR24-005`,
+disappears. A wire bridge connects `Y1` to `Y2` on `=F36+L1-S1`: without it the relay never switches
+on. Pins 7 and 8 of `CN10` on the drives stay empty, and the contact drawn for the VFD does not exist
+([ADR-0015](docs/adr/0015-no-feedback-loop-on-the-safety-relay.md)).
+
+When [#21](https://github.com/johanvergeer/maho-mh400e/issues/21) chooses a relay with a contact
+extension, the contacts of that extension go here instead of the bridge.
 
 #### C27: Which modules lose their 24 V in an emergency stop
 

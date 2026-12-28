@@ -375,8 +375,18 @@ manufacturers:
                 topic: Risks of STO, and the test every 3 months
               - pdf_page: 161
                 topic: Safety parameters of STO (PL, category)
+              - pdf_page: 164
+                topic: Alarms when one STO channel is lost (AL501, AL502)
+              - pdf_page: 175
+                topic: Ratings of the EDM output
               - pdf_page: 178
                 topic: Validation test of STO
+              - pdf_page: 186
+                topic: STO and EDM of several drives on one safety relay
+              - pdf_page: 819
+                topic: Error codes over EtherCAT (603Fh)
+              - pdf_page: 937
+                topic: How to clear the STO alarms
               - pdf_page: 430
                 topic: Motor stop mode, dynamic brake or coasting (P1.032)
               - pdf_page: 779
@@ -721,6 +731,8 @@ manufacturers:
             sections:
               - pdf_page: 5
                 topic: Contact ratings and the fuse they need
+              - pdf_page: 17
+                topic: Start and feedback circuit (Y1/Y2)
           - type: software
             filename: PhoenixContact_VDMA66413_3.02.20230113.zip
           - type: drawing
